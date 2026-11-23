@@ -20,13 +20,13 @@ export interface DiplomaData {
   eventName: string;
   /** «congreso virtual de mentalidad, dinero y marketing para manicuristas» */
   kind: string;
-  /** «domingo 4 de julio de 2027» */
+  /** «domingo 27 de junio de 2027» */
   date: string;
   /** The speakers' names. */
   speakers: string[];
   /** Her ticket's code, «3F9K2L1Q». */
   code: string;
-  /** The day in the seal, «04 · 07 · 2027». */
+  /** The day in the seal, «27 · 06 · 2027». */
   stamp: string;
   /** The brands that support it (the cover's «Con el apoyo de»), up to four: each one's name and its logo's address. */
   sponsors: { name: string; url: string }[];

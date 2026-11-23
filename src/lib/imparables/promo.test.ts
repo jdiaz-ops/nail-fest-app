@@ -17,8 +17,8 @@ const congress = (id: string, slug: string) => ({
   format: "VIRTUAL",
   venueName: null,
   city: null,
-  startsAt: new Date("2027-07-04T13:00:00Z"),
-  endsAt: new Date("2027-07-04T23:30:00Z"),
+  startsAt: new Date("2027-06-27T13:00:00Z"),
+  endsAt: new Date("2027-06-27T23:30:00Z"),
   scheduleDays: null,
 });
 const nailFest = { slug: "bogota-2026", theme: "NAIL_FEST", imparablesTicketBanner: true };
@@ -34,7 +34,7 @@ describe("the congress the banners send people to", () => {
   it("is the next published one still to come whose sales haven't closed, with its day", async () => {
     db.event.findMany.mockResolvedValue([congress("c0", "imparables-cerrado"), congress("c1", "imparables")]);
     getActiveStage.mockImplementation(async (event: { id: string }) => ({ mode: event.id === "c0" ? "closed" : "waitlist" }));
-    expect(await imparablesPromo(new Date("2026-11-04T12:00:00Z"))).toEqual({ slug: "imparables", date: "4 de julio 2027", note: "Congreso virtual en vivo" });
+    expect(await imparablesPromo(new Date("2026-11-04T12:00:00Z"))).toEqual({ slug: "imparables", date: "27 de junio 2027", note: "Congreso virtual en vivo" });
     expect(db.event.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { theme: "IMPARABLES", status: "PUBLISHED", startsAt: { gt: new Date("2026-11-04T12:00:00Z") } } }));
   });
 
@@ -47,7 +47,7 @@ describe("the congress the banners send people to", () => {
 describe("an event's tickets' banner", () => {
   it("opens the congress's page, tagged as coming from this event's ticket", async () => {
     const banner = await ticketBannerFor(nailFest);
-    expect(banner).toEqual({ url: expect.any(String), date: "4 de julio 2027", note: "Congreso virtual en vivo" });
+    expect(banner).toEqual({ url: expect.any(String), date: "27 de junio 2027", note: "Congreso virtual en vivo" });
     const url = new URL(banner!.url);
     expect(url.origin + url.pathname).toBe("https://nailfest.lat/imparables");
     expect(Object.fromEntries(url.searchParams)).toEqual({ utm_source: "nailfest", utm_medium: "pdf_entrada", utm_campaign: "bogota-2026", utm_content: "banner_imparables" });

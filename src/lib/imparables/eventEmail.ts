@@ -19,8 +19,8 @@ import { PILLARS } from "./schedule";
 export interface ImparablesEventEmailFrame {
   /** «Manicuristas Imparables» */
   eventName: string;
-  /** Under the cover: «Domingo 4 de julio de 2027 · En vivo por Zoom». */
-  /** Under the cover's mark: «4 de julio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
+  /** Under the cover: «Domingo 27 de junio de 2027 · En vivo por Zoom». */
+  /** Under the cover's mark: «27 de junio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
   cover: { date: string; note: string };
   /** «¿Conoces a una colega que lo necesita?»: its line and WhatsApp with the event's invitation written. */
   share: { line: string; url: string };

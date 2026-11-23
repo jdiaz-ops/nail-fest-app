@@ -170,7 +170,7 @@ export interface MesaAdminData {
   keyReady: boolean;
   /** El Consultorio goes in the editions (it's public). */
   consultorioOn: boolean;
-  /** The Manicuristas Imparables congress on sale, «4 de julio 2027 · Congreso virtual en vivo»; null with none (the
+  /** The Manicuristas Imparables congress on sale, «27 de junio 2027 · Congreso virtual en vivo»; null with none (the
    * banner shows nowhere). */
   imparablesOpen: string | null;
 }

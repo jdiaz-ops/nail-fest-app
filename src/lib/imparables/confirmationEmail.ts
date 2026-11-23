@@ -14,18 +14,18 @@ import { PILLARS } from "./schedule";
 // Nothing here touches the database.
 
 export interface ImparablesConfirmation {
-  /** Under the cover's mark, with the pillars: «4 de julio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
+  /** Under the cover's mark, with the pillars: «27 de junio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
   cover: { date: string; note: string };
   /** Her first name as it's said; "" when there's none. */
   firstName: string;
   eventName: string;
-  /** "Domingo 4 de julio de 2027" */
+  /** "Domingo 27 de junio de 2027" */
   date: string;
   /** "8:00 a. m. a 7:00 p. m.", when every day keeps the same hours. */
   hours: string | null;
   /** "hora Colombia" */
   zone: string;
-  /** "4 de julio": the day her Zoom link arrives. */
+  /** "27 de junio": the day her Zoom link arrives. */
   day: string;
   /** "8:00 a. m." */
   start: string | null;

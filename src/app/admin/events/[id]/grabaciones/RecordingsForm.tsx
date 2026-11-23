@@ -21,10 +21,10 @@ export default function RecordingsForm({
   /** The program's talks, to bring back the ones missing. */
   talks: RecordingItem[];
   initialUntil: string | null;
-  /** "2027-08-03": 30 days after the congress. */
+  /** "2027-07-27": 30 days after the congress. */
   defaultUntil: string;
   defaultUntilWords: string;
-  /** "domingo 4 de julio": the congress's day. */
+  /** "domingo 27 de junio": the congress's day. */
   opensWords: string;
   /** Nothing saved yet: the rows are the program's. */
   fromProgram: boolean;

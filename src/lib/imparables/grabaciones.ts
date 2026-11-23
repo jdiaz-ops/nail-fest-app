@@ -21,7 +21,7 @@ export interface RecordingItem {
 }
 
 export interface Recordings {
-  /** The last day they can be watched, "2027-08-03", where the event happens; null: 30 days after the congress. */
+  /** The last day they can be watched, "2027-07-27", where the event happens; null: 30 days after the congress. */
   until: string | null;
   items: RecordingItem[];
 }
@@ -128,7 +128,7 @@ export function instagramUrl(handle: string | undefined): string {
   return name ? `https://www.instagram.com/${name}/` : "";
 }
 
-/** "2027-07-04" and 30 → "2027-08-03" */
+/** "2027-06-27" and 30 → "2027-07-27" */
 export function addDays(day: string, days: number): string {
   return new Date(Date.parse(`${day}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 }
@@ -136,7 +136,7 @@ export function addDays(day: string, days: number): string {
 const WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
-/** "2027-08-03" → "martes 3 de agosto" */
+/** "2027-07-27" → "martes 27 de julio" */
 export function dayWords(day: string): string {
   const date = new Date(`${day}T12:00:00Z`);
   return `${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} de ${MONTHS[date.getUTCMonth()]}`;
@@ -145,9 +145,9 @@ export function dayWords(day: string): string {
 export interface CongressTimes {
   /** When the congress ends: the recordings and the diploma open then. */
   ends: Date;
-  /** Its (last) day, "2027-07-04". */
+  /** Its (last) day, "2027-06-27". */
   lastDay: string;
-  /** The recordings' last day, "2027-08-03", and the moment it's over. */
+  /** The recordings' last day, "2027-07-27", and the moment it's over. */
   recordingsUntil: string;
   recordingsClose: Date;
 }

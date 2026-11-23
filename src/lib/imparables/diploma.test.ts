@@ -24,8 +24,8 @@ describe("diplomaName", () => {
 const event = {
   name: "Manicuristas Imparables 2027",
   publicName: null,
-  startsAt: new Date("2027-07-04T13:00:00Z"),
-  endsAt: new Date("2027-07-04T23:30:00Z"),
+  startsAt: new Date("2027-06-27T13:00:00Z"),
+  endsAt: new Date("2027-06-27T23:30:00Z"),
   scheduleDays: null,
   landingBlocks: [
     // The brands, in their hidden section, as the cover reads them: five, and the diploma has room for four.
@@ -57,10 +57,10 @@ describe("diplomaDataOf", () => {
       big: "Imparables",
       eventName: "Manicuristas Imparables",
       kind: "congreso virtual de mentalidad, dinero y marketing para manicuristas",
-      date: "domingo 4 de julio de 2027",
+      date: "domingo 27 de junio de 2027",
       speakers: ["Jimena Montalban", "Paula Chacón", "Oskar Garzón"],
       code: "3F9K2L1Q",
-      stamp: "04 · 07 · 2027",
+      stamp: "27 · 06 · 2027",
       sponsors: [1, 2, 3, 4].map((n) => ({ name: `Marca ${n}`, url: `/imparables/marcas/marca-${n}.png` })),
     });
   });

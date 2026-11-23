@@ -61,7 +61,7 @@ describe("the ticket's PDF (boceto 3)", () => {
   it("with Manicuristas Imparables' banner: all of it a link to the congress's page, in its faces", async () => {
     vi.stubEnv("APP_SECRET_KEY", "secreto-de-prueba");
     const url = "https://nailfest.lat/imparables?utm_source=nailfest&utm_medium=pdf_entrada&utm_campaign=cucuta&utm_content=banner_imparables";
-    const data = { ...base(), qrToken: issueQrToken("cmvlbk6ab0007dn89u4wj94y2"), imparables: { url, date: "4 de julio 2027", note: "Congreso virtual en vivo" } };
+    const data = { ...base(), qrToken: issueQrToken("cmvlbk6ab0007dn89u4wj94y2"), imparables: { url, date: "27 de junio 2027", note: "Congreso virtual en vivo" } };
     for (const ticketCount of [1, 2]) {
       const pdf = (await renderTicketPdfBuffer({ ...data, ticketCount })).toString("latin1");
       expect(pageCount(Buffer.from(pdf, "latin1"))).toBe(1);

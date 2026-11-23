@@ -32,7 +32,7 @@ const SENT_NOW = {
 const CLOSING_TEMPLATE = {
   name: "imparables_cierre",
   body: "¡Hola, {{1}}! Gracias por ser parte de Manicuristas Imparables.\n\nYa puedes ver la grabación de cada charla hasta el {{2}} y descargar tu diploma con tu nombre.\n\n¿Cómo te fue? Déjanos tu reseña aquí: {{3}}",
-  variables: ["{{1}}: su nombre", "{{2}}: el último día de las grabaciones («martes 3 de agosto»)", "{{3}}: su enlace de reseña"],
+  variables: ["{{1}}: su nombre", "{{2}}: el último día de las grabaciones («martes 27 de julio»)", "{{3}}: su enlace de reseña"],
   buttons: [
     { label: "Ver mis grabaciones", url: "https://nailfest.lat/mi-congreso/{{1}}" },
     { label: "Descargar mi diploma", url: "https://nailfest.lat/api/diploma/{{1}}" },

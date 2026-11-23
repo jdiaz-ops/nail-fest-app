@@ -68,7 +68,7 @@ export interface MesaEditionSnapshot {
   imparables?: MesaImparablesBlock | null;
 }
 
-/** The congress the banner opens — its page, /<slug> — and its day: «4 de julio 2027», «Congreso virtual en vivo». */
+/** The congress the banner opens — its page, /<slug> — and its day: «27 de junio 2027», «Congreso virtual en vivo». */
 export interface MesaImparablesBlock {
   slug: string;
   date: string;

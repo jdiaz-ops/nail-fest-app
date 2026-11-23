@@ -121,19 +121,19 @@ describe("who gives each talk", () => {
 
 describe("the days", () => {
   it("counts days and says them", () => {
-    expect(addDays("2027-07-04", 30)).toBe("2027-08-03");
+    expect(addDays("2027-06-27", 30)).toBe("2027-07-27");
     expect(addDays("2027-12-31", 1)).toBe("2028-01-01");
-    expect(dayWords("2027-08-03")).toBe("martes 3 de agosto");
-    expect(dayWords("2027-07-04")).toBe("domingo 4 de julio");
+    expect(dayWords("2027-07-27")).toBe("martes 27 de julio");
+    expect(dayWords("2027-06-27")).toBe("domingo 27 de junio");
   });
 
   it("opens the recordings when the congress ends, for 30 days, or until the day the team picks", () => {
-    const event = { startsAt: new Date("2027-07-04T13:00:00Z"), endsAt: new Date("2027-07-04T23:30:00Z"), scheduleDays: null };
+    const event = { startsAt: new Date("2027-06-27T13:00:00Z"), endsAt: new Date("2027-06-27T23:30:00Z"), scheduleDays: null };
     expect(congressTimes(event, { until: null, items: [] }, "America/Bogota")).toEqual({
-      ends: new Date("2027-07-04T23:30:00Z"),
-      lastDay: "2027-07-04",
-      recordingsUntil: "2027-08-03",
-      recordingsClose: new Date("2027-08-04T05:00:00Z"),
+      ends: new Date("2027-06-27T23:30:00Z"),
+      lastDay: "2027-06-27",
+      recordingsUntil: "2027-07-27",
+      recordingsClose: new Date("2027-07-28T05:00:00Z"),
     });
     expect(congressTimes(event, { until: "2027-08-10", items: [] }, "America/Bogota").recordingsClose).toEqual(new Date("2027-08-11T05:00:00Z"));
   });

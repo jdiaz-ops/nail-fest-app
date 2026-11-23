@@ -80,7 +80,7 @@ export interface ImpCheckoutProps {
   eventSlug: string;
   backHref: string;
   name: { pre: string; big: string };
-  /** "4 de julio de 2027" */
+  /** "27 de junio de 2027" */
   dates: string;
   /** "Congreso virtual en vivo · Zoom" */
   format: string;

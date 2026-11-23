@@ -19,9 +19,9 @@ export default function ImpBoleta({
 }: {
   /** "Manicuristas Imparables" */
   eventName: string;
-  /** "Domingo 4 de julio 2027" */
+  /** "Domingo 27 de junio 2027" */
   date: string;
-  /** "04 · 07 · 2027" */
+  /** "27 · 06 · 2027" */
   stub: string;
   price: number;
   struck: number | null;

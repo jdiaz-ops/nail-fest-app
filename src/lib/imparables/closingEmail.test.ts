@@ -4,8 +4,8 @@ import { closingSubject, imparablesClosingEmail, type ImparablesClosing } from "
 const base = (over: Partial<ImparablesClosing> = {}): ImparablesClosing => ({
   firstName: "Laura",
   eventName: "Manicuristas Imparables",
-  cover: { date: "4 de julio 2027", note: "Congreso virtual en vivo" },
-  recordings: { url: "https://nailfest.lat/mi-congreso/reg_1.firma", until: "martes 3 de agosto" },
+  cover: { date: "27 de junio 2027", note: "Congreso virtual en vivo" },
+  recordings: { url: "https://nailfest.lat/mi-congreso/reg_1.firma", until: "martes 27 de julio" },
   diploma: { url: "https://nailfest.lat/api/diploma/reg_1.firma?descargar" },
   review: { url: "https://nailfest.lat/resena/qr_1" },
   helpUrl: "https://wa.me/573001234567",
@@ -23,11 +23,11 @@ describe("Manicuristas Imparables' closing email", () => {
     expect(html).toContain("¡Gracias, Laura!");
     expect(html).toContain("GRACIAS POR SER IMPARABLE");
     expect(html).toContain('href="https://nailfest.lat/mi-congreso/reg_1.firma"');
-    expect(html).toContain("martes 3 de agosto");
+    expect(html).toContain("martes 27 de julio");
     expect(html).toContain('href="https://nailfest.lat/api/diploma/reg_1.firma?descargar"');
     expect(html).toContain("Descargar mi diploma");
     expect(html).toContain('href="https://nailfest.lat/resena/qr_1"');
-    expect(text).toContain("hasta el martes 3 de agosto: https://nailfest.lat/mi-congreso/reg_1.firma");
+    expect(text).toContain("hasta el martes 27 de julio: https://nailfest.lat/mi-congreso/reg_1.firma");
     expect(text).toContain("Déjanos tu reseña: https://nailfest.lat/resena/qr_1");
   });
 

@@ -209,7 +209,7 @@ describe("each edition's blocks, in its order (2026-11-04)", () => {
 
   it("Manicuristas Imparables' banner where the order puts it: the day, the promise, a button, all of it its page", () => {
     const email = mesaEmail(
-      snapshot({ order: ["JUEGO", "IMPARABLES", "TERMOMETRO", "OFICIO", "CONSULTORIO"], imparables: { slug: "imparables", date: "4 de julio 2027", note: "Congreso virtual en vivo" } }),
+      snapshot({ order: ["JUEGO", "IMPARABLES", "TERMOMETRO", "OFICIO", "CONSULTORIO"], imparables: { slug: "imparables", date: "27 de junio 2027", note: "Congreso virtual en vivo" } }),
       laura,
       { baseUrl: BASE },
     );
@@ -217,7 +217,7 @@ describe("each edition's blocks, in its order (2026-11-04)", () => {
     const at = html.indexOf("Nuevo de Nail Fest");
     expect(at).toBeGreaterThan(html.indexOf("Toca tu respuesta"));
     expect(at).toBeLessThan(html.indexOf("¿Cuántas clientas atiendes un sábado?"));
-    expect(html).toContain("4 de julio 2027 · Congreso virtual en vivo");
+    expect(html).toContain("27 de junio 2027 · Congreso virtual en vivo");
     expect(html).toContain("MENTALIDAD · DINERO · MARKETING");
     expect(html).toContain("Hoy tienen el negocio que&nbsp;sueñas.");
     expect(html).toContain(`${BASE}/imparables/correo-marca-clara.png`);

@@ -15,6 +15,6 @@ describe("Manicuristas Imparables' review page", () => {
     expect([IMPARABLES_REVIEW_TEXTS.rewardEyebrow, IMPARABLES_REVIEW_TEXTS.rewardTitle, IMPARABLES_REVIEW_TEXTS.rewardText]).toEqual(["", "", ""]);
     // No note under the button either (the team, 2026-11-04).
     expect(IMPARABLES_REVIEW_TEXTS.formFootnote).toBe("");
-    expect(reviewNotYet("domingo 4 de julio")).toBe("Tu reseña se abre al terminar el congreso, el domingo 4 de julio.");
+    expect(reviewNotYet("domingo 27 de junio")).toBe("Tu reseña se abre al terminar el congreso, el domingo 27 de junio.");
   });
 });

@@ -80,7 +80,7 @@ export interface EmailFrame {
 export interface CoverHeader {
   /** «Mentalidad · Dinero · Marketing» */
   pillars: string;
-  /** «4 de julio 2027» */
+  /** «27 de junio 2027» */
   date: string;
   /** «Congreso virtual en vivo» */
   note: string;

@@ -15,7 +15,7 @@ import { coverPill, eventWhen } from "./schedule";
 export interface ImparablesPromo {
   /** Its page: /<slug>. */
   slug: string;
-  /** «4 de julio 2027» */
+  /** «27 de junio 2027» */
   date: string;
   /** «Congreso virtual en vivo» */
   note: string;
