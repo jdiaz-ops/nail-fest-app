@@ -33,14 +33,15 @@ describe("the ticket's PDF (boceto 3)", () => {
     vi.unstubAllEnvs();
   });
 
-  it("one ticket, one page; an order's tickets two to a page", async () => {
+  it("one ticket a page, a phone's shape (since 2026-12-02: two to an A4 page before)", async () => {
     vi.stubEnv("APP_SECRET_KEY", "secreto-de-prueba");
     const data = { ...base(), qrToken: issueQrToken("cmvlbk6ab0007dn89u4wj94y2") };
     const one = await renderTicketPdfBuffer({ ...data, ticketCount: 1 });
     expect(one.subarray(0, 5).toString()).toBe("%PDF-");
     expect(pageCount(one)).toBe(1);
-    expect(pageCount(await renderTicketPdfBuffer({ ...data, ticketCount: 2 }))).toBe(1);
-    expect(pageCount(await renderTicketPdfBuffer({ ...data, ticketCount: 3 }))).toBe(2);
+    expect(one.toString("latin1")).toMatch(/\/MediaBox \[0 0 450 860\]/);
+    expect(pageCount(await renderTicketPdfBuffer({ ...data, ticketCount: 2 }))).toBe(2);
+    expect(pageCount(await renderTicketPdfBuffer({ ...data, ticketCount: 3 }))).toBe(3);
   });
 
   it("in the event page's faces, embedded", async () => {
@@ -55,7 +56,7 @@ describe("the ticket's PDF (boceto 3)", () => {
     const one = await renderTicketPdfBuffer({ ...base(), qrToken: "UNA-QUE-NO-VERIFICA", ticketCount: 2 });
     expect(pageCount(one)).toBe(1);
     const sample = await renderTicketPdfBuffer({ ...base(), qrToken: SAMPLE_QR_TOKEN, ticketCount: 3 });
-    expect(pageCount(sample)).toBe(2);
+    expect(pageCount(sample)).toBe(3);
   });
 
   it("with Manicuristas Imparables' banner: all of it a link to the congress's page, in its faces", async () => {
@@ -64,7 +65,9 @@ describe("the ticket's PDF (boceto 3)", () => {
     const data = { ...base(), qrToken: issueQrToken("cmvlbk6ab0007dn89u4wj94y2"), imparables: { url, date: "27 de junio 2027", note: "Congreso virtual en vivo" } };
     for (const ticketCount of [1, 2]) {
       const pdf = (await renderTicketPdfBuffer({ ...data, ticketCount })).toString("latin1");
-      expect(pageCount(Buffer.from(pdf, "latin1"))).toBe(1);
+      expect(pageCount(Buffer.from(pdf, "latin1"))).toBe(ticketCount);
+      // Under the last ticket, its page that much taller.
+      expect(pdf).toMatch(/\/MediaBox \[0 0 450 1080\]/);
       expect(pdf.match(/\/URI \(([^)]*)\)/)?.[1]).toBe(url);
       expect(pdf).toMatch(/\/BaseFont \/[A-Z]{6}\+Cinzel/);
       expect(pdf).toMatch(/\/BaseFont \/[A-Z]{6}\+Manrope/);

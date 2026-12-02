@@ -1,13 +1,15 @@
 import { readFileSync } from "fs";
 import path from "path";
 import PDFDocument from "pdfkit";
+import QRCode from "qrcode";
 import { db } from "@/lib/db";
 import { ticketNameOf } from "@/lib/imparables/tiers";
 import { getOrgSettings } from "@/lib/settings";
 import { formatDateInTz } from "@/lib/dateFormat";
 import { formatHeroDate } from "@/lib/eventHeroDate";
 import { parseScheduleDays } from "@/lib/eventSchedule";
-import { confirmationCodeFor, renderQrPngBuffer, ticketHolderName, ticketsFor, verifyQrToken } from "@/lib/ticket";
+import { confirmationCodeFor, ticketHolderName, ticketsFor, verifyQrToken } from "@/lib/ticket";
+import { QR_RENDER_OPTS } from "@/lib/qr";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { COVER_HOOK, PILLARS } from "@/lib/imparables/schedule";
 import { ticketBannerFor, type TicketImparablesBanner } from "@/lib/imparables/promo";
@@ -17,16 +19,19 @@ import { ticketBannerFor, type TicketImparablesBanner } from "@/lib/imparables/p
 // and sent by WhatsApp (/api/ticket-pdf/[token]), so someone can save or
 // print it, or show it at the door without the email. Since 2026-10-30 the
 // team's boceto 3: the ticket as a festival one — the event's teal with its
-// logo, «Nail Fest Cúcuta», the big «7 y 8», where, her name and what kind;
-// beside it the white stub with its QR, its code and whom it lets in —, then
-// when and where, and the peach line on showing the QR. No cutting marks
-// (the team). Two tickets of an order share a page (hers and her
-// companion's), two per page beyond. In the event page's faces (Fraunces
+// logo, «Nail Fest Cúcuta», the big «7 y 8» and where; past the perforation
+// the white stub with its QR, her name and what kind, its code and whom it
+// lets in —, then when and where, and the peach line on showing the QR. No
+// cutting marks (the team). Since 2026-12-02 the ticket stands and each one
+// has its own page, the shape of a phone: at Nail Fest Cúcuta's door the A4
+// page's QR came out small on the phone, whose viewer wouldn't zoom, and the
+// line slowed down. Opened on a phone the page fills its width and the QR
+// two thirds of it, drawn as squares, sharp however close it's looked at;
+// printed, the page fits a sheet whole. In the event page's faces (Fraunces
 // Black, Inter); Helvetica if they can't be read, never no ticket. Since
 // 2026-11-04, for the events the team turns it on for, Manicuristas
-// Imparables' banner under the last page's tickets (the team's boceto A),
-// all of it a link to the congress's page; those tickets a little shorter
-// to give it room.
+// Imparables' banner under the last ticket (the team's boceto A), all of it
+// a link to the congress's page; that page a little taller to give it room.
 export interface TicketPdfData {
   firstName: string;
   lastName?: string;
@@ -85,12 +90,42 @@ const INK = "#17181c";
 const GREY = "#5b5f6b";
 const LINE = "#e3e1dc";
 
-// A4 in points, the boceto's px × 0.75.
-const PAGE_W = 595.28;
-const PAGE_H = 841.89;
-const MX = 39;
+// A phone's page, in points (2026-12-02; A4 before): a ticket's whole page, as wide as the QR's two thirds allow.
+const PAGE_W = 450;
+/** The least a page is tall: the ticket, «Cuándo» and «Dónde», the notice and the footer, with the QR as big as it
+ * goes; taller only when they need it, and under Manicuristas Imparables' banner. */
+const PAGE_H = 860;
+const MX = 24;
 const CW = PAGE_W - 2 * MX;
-const STUB_W = 187.5;
+/** The QR's side: as big as the page's room allows between these. */
+const QR_MAX = 300;
+const QR_MIN = 220;
+
+/** The QR as squares (2026-12-02; a PNG before), so it stays sharp however close it's looked at: its dark modules,
+ * row by row in runs, one path filled at once — no seam between them —, two modules of white around them, inside
+ * `size`. The same code as the email's image (QR_RENDER_OPTS's correction level). */
+function drawQr(doc: PDFKit.PDFDocument, token: string, x: number, y: number, size: number) {
+  const { modules } = QRCode.create(token, { errorCorrectionLevel: QR_RENDER_OPTS.errorCorrectionLevel });
+  const n = modules.size;
+  const quiet = 2;
+  const m = size / (n + 2 * quiet);
+  doc.save();
+  doc.rect(x, y, size, size).fill("#ffffff");
+  for (let r = 0; r < n; r++) {
+    let c = 0;
+    while (c < n) {
+      if (!modules.get(r, c)) {
+        c++;
+        continue;
+      }
+      const start = c;
+      while (c < n && modules.get(r, c)) c++;
+      doc.rect(x + (quiet + start) * m, y + (quiet + r) * m, (c - start) * m, m);
+    }
+  }
+  doc.fill("#000000");
+  doc.restore();
+}
 
 // Its faces and its logo, read once (they ship with every function: next.config.js' outputFileTracingIncludes).
 type Assets = { display: Buffer; regular: Buffer; bold: Buffer; heavy: Buffer; logo: Buffer };
@@ -141,9 +176,8 @@ const IMP_LINE = "#dcd2c3";
 const IMP_GOLD = "#c9a46a";
 const IMP_BRONZE = "#8c6a3e";
 const IMP_INK = "#141414";
-/** The banner's height, and the least room it goes in. */
+/** The banner's height: the last page that much taller (and its gap). */
 const BANNER_H = 206;
-const BANNER_MIN_H = 200;
 /** The group photo's shape (src/lib/ticketPdfAssets/imparables-grupo.jpg, 640 × 350). */
 const GROUP_RATIO = 350 / 640;
 /** The tiara's star, in its 190-wide drawing. */
@@ -168,7 +202,6 @@ function whenLines(data: TicketPdfData): [string, string][] {
 
 export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer> {
   const pages = pagesFor(data);
-  const qrPngs = await Promise.all(pages.map((p) => renderQrPngBuffer(p.qrToken)));
   const attendeeName = [data.firstName, data.lastName].filter(Boolean).join(" ").trim() || "—";
   const hero = formatHeroDate(data.startsAt, data.endsAt ?? null, data.timezone, data.language);
   const year = formatDateInTz(data.startsAt, { year: "numeric" }, data.timezone, data.language);
@@ -188,7 +221,7 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
   const banner = data.imparables && art ? data.imparables : null;
 
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: "A4", margin: 0, autoFirstPage: false });
+    const doc = new PDFDocument({ size: [PAGE_W, PAGE_H], margin: 0, autoFirstPage: false });
     const chunks: Buffer[] = [];
     doc.on("data", (chunk) => chunks.push(chunk));
     doc.on("end", () => resolve(Buffer.concat(chunks)));
@@ -230,29 +263,44 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
       doc.font(font).fontSize(size).fillColor(color).text(text, x, top, { lineBreak: false, ...o });
     };
 
-    function ticket(x: number, y: number, h: number, index: number, compact: boolean, tight: boolean) {
+    // The ticket, standing (2026-12-02): the teal part on top — the logo, the event, its days, where —, then, past the
+    // perforation, the white stub: the QR as big as the page allows, whose ticket it is, what kind, its code and whom
+    // it lets in.
+    const padX = 22;
+    const padY = 18;
+    const iw = CW - 2 * padX;
+    const logoW = 66;
+    const logoH = found ? (logoW - 15) * (209 / 260) + 9 : 0;
+    const daysSize = 34.5;
+    const monthSize = 12.75;
+    doc.font(F.display).fontSize(28.5);
+    const nameSize = Math.min(28.5, (28.5 * iw) / Math.max(1, doc.widthOfString(data.eventName)));
+    const placeH = placeLine ? 10.5 * 1.25 : 0;
+    const headerH = padY + (found ? logoH : 10) + 12 + nameSize * 1.06 + daysSize + 3 + placeH + padY;
+    // The stub under the QR: perforation to QR, QR to her name, her name, its line, the pill, the bottom.
+    const qrTop = 24;
+    const holderSize0 = 18;
+    const stubExtra = qrTop + 12 + holderSize0 * 1.2 + 6 + 9.4 * 1.2 + 9 + 16.5 + 20;
+
+    function ticket(y: number, index: number, qr: number): number {
       const page = pages[index]!;
-      const mainW = CW - STUB_W;
-      const seam = x + mainW;
+      const x = MX;
+      const seamY = y + headerH;
+      const h = headerH + qr + stubExtra;
       doc.save();
       doc.roundedRect(x, y, CW, h, 15).clip();
-      doc.rect(x, y, mainW, h).fill(TEAL_DEEP);
-      doc.rect(seam, y, STUB_W, h).fill("#ffffff");
+      doc.rect(x, y, CW, headerH).fill(TEAL_DEEP);
+      doc.rect(x, seamY, CW, h - headerH).fill("#ffffff");
       doc.restore();
       doc.save();
-      doc.moveTo(seam + 1, y + 14).lineTo(seam + 1, y + h - 14).lineWidth(2).dash(5, { space: 4 }).strokeColor(LINE).stroke();
+      doc.moveTo(x + 14, seamY + 1).lineTo(x + CW - 14, seamY + 1).lineWidth(2).dash(5, { space: 4 }).strokeColor(LINE).stroke();
       doc.restore();
-      doc.circle(seam, y, 11.25).fill(PAGE_BG);
-      doc.circle(seam, y + h, 11.25).fill(PAGE_BG);
+      doc.circle(x, seamY, 11.25).fill(PAGE_BG);
+      doc.circle(x + CW, seamY, 11.25).fill(PAGE_BG);
 
       // The teal part.
-      const padX = tight ? 20 : compact ? 21 : 22.5;
-      const padY = tight ? 14 : compact ? 16.5 : 19.5;
       const ix = x + padX;
-      const iw = mainW - 2 * padX;
       let cy = y + padY;
-      const logoW = tight ? 54 : compact ? 69 : 78;
-      const logoH = found ? (logoW - 15) * (209 / 260) + 9 : 0;
       if (found) {
         doc.roundedRect(ix, cy, logoW, logoH, 10.5).fill(CREAM);
         doc.image(found.logo, ix + 7.5, cy + 4.5, { width: logoW - 15 });
@@ -261,17 +309,9 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
       doc.font(F.heavy).fontSize(9);
       const labelW = doc.widthOfString(label, { characterSpacing: 1.6 });
       onBaseline(label, F.heavy, 9, PEACH, ix + iw - labelW, cy + (found ? logoH / 2 : 0) + 3.2, { characterSpacing: 1.6 });
-      cy += (found ? logoH : 10) + (tight ? 7 : compact ? 9 : 13.5);
-
-      let nameSize = tight ? 23 : compact ? 24.75 : 28.5;
-      doc.font(F.display).fontSize(nameSize);
-      const nameW = doc.widthOfString(data.eventName);
-      if (nameW > iw) nameSize *= iw / nameW;
+      cy += (found ? logoH : 10) + 12;
       onBaseline(data.eventName, F.display, nameSize, "#ffffff", ix, cy + nameSize * 0.82);
       cy += nameSize * 1.06;
-
-      const daysSize = tight ? 27 : compact ? 30 : 34.5;
-      const monthSize = tight ? 11 : compact ? 11.5 : 12.75;
       const baseline = cy + daysSize * 0.8;
       onBaseline(hero.days, F.display, daysSize, PEACH, ix, baseline);
       doc.font(F.display).fontSize(daysSize);
@@ -279,120 +319,91 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
       onBaseline(`${hero.month} · ${year}`, F.bold, monthSize, "#ffffff", ix + daysW + 7.5, baseline, { width: iw - daysW - 7.5, ellipsis: true });
       cy = baseline + daysSize * 0.2 + 3;
       // The place, on one line («…» when it's longer: «Dónde» has it whole).
-      const placeH = placeLine ? 10.5 * 1.25 : 0;
+      if (placeLine) doc.font(F.regular).fontSize(10.5).fillColor(MINT_TEXT).text(fitLine(placeLine, F.regular, 10.5, iw), ix, cy, { lineBreak: false });
 
-      // Who and what kind, on the bottom; the line over them.
-      const bottom = y + h - padY;
-      const typeName = data.ticketTypeName ?? "Entrada";
-      let typeSize = compact ? 12 : 12.75;
-      doc.font(F.bold).fontSize(typeSize);
-      const typeW = Math.min(doc.widthOfString(typeName), iw * 0.42);
-      if (doc.widthOfString(typeName) > typeW) typeSize *= typeW / doc.widthOfString(typeName);
+      // The stub: the QR; under it whose ticket it is, what kind and its code, and whom it lets in.
+      const qy = seamY + qrTop;
+      drawQr(doc, page.qrToken, x + (CW - qr) / 2, qy, qr);
+      let sy = qy + qr + 12;
       const holder = ticketHolderName(attendeeName, page.ticketNumber);
-      const holderW = iw - typeW - 12;
-      let holderSize = tight ? 13.5 : compact ? 14.25 : 15.75;
-      doc.font(F.bold).fontSize(holderSize);
-      let holderH = doc.heightOfString(holder, { width: holderW, lineGap: -1.5 });
-      const room = bottom - cy - placeH - 9.75 * 1.3 - 14;
-      if (holderH > room) {
-        holderSize = Math.max(11, holderSize * 0.86);
-        doc.fontSize(holderSize);
-        holderH = doc.heightOfString(holder, { width: holderW, lineGap: -1.5 });
-      }
-      // Still too long (a long name, the shorter tickets under the banner): the place's room too, the name at 11.
-      if (holderH > room && holderSize > 11) {
-        holderSize = 11;
-        doc.fontSize(holderSize);
-        holderH = doc.heightOfString(holder, { width: holderW, lineGap: -1.5 });
-      }
-      const holderTop = bottom - holderH;
-      const typeTop = bottom - typeSize * 1.2;
-      const rule = Math.min(holderTop, typeTop) - 9.75 * 1.3 - 8;
-      if (placeLine && cy + placeH <= rule - 3) {
-        doc.font(F.regular).fontSize(10.5).fillColor(MINT_TEXT).text(fitLine(placeLine, F.regular, 10.5, iw), ix, cy, { lineBreak: false });
-      }
-      doc.font(F.bold).fontSize(holderSize).fillColor("#ffffff").text(holder, ix, holderTop, { width: holderW, lineGap: -1.5 });
-      doc.font(F.regular).fontSize(9.75).fillColor(MINT_TEXT).text("Asistente", ix, holderTop - 9.75 * 1.3, { lineBreak: false });
-      doc.font(F.bold).fontSize(typeSize).fillColor("#ffffff").text(typeName, ix + iw - typeW, typeTop, { width: typeW, align: "right", lineBreak: false });
-      doc.font(F.regular).fontSize(9.75).fillColor(MINT_TEXT).text("Entrada", ix + iw - typeW, typeTop - 9.75 * 1.3, { width: typeW, align: "right", lineBreak: false });
-      doc.save();
-      doc.moveTo(ix, rule).lineTo(ix + iw, rule).lineWidth(0.75).strokeOpacity(0.25).strokeColor("#ffffff").stroke();
-      doc.restore();
-
-      // The stub: its QR, its code, whom it lets in.
-      const qr = tight ? 106 : compact ? 127.5 : 142.5;
-      // centered in the stub: the QR, its code (9.4 × 1.2) and the pill (16.5), apart by 7.5 and 6
-      const qy = y + (h - (qr + 7.5 + 9.4 * 1.2 + 6 + 16.5)) / 2;
-      doc.image(qrPngs[index]!, seam + (STUB_W - qr) / 2, qy, { width: qr, height: qr });
-      const codeY = qy + qr + 7.5;
-      doc.font(F.bold).fontSize(9.4).fillColor(GREY).text(`CÓDIGO ${page.confirmationCode}`, seam, codeY, { width: STUB_W, align: "center", characterSpacing: 1.3, lineBreak: false });
+      doc.font(F.bold).fontSize(holderSize0);
+      const holderW = doc.widthOfString(holder);
+      const holderSize = holderW > iw ? Math.max(13, (holderSize0 * iw) / holderW) : holderSize0;
+      doc.font(F.bold).fontSize(holderSize).fillColor(INK);
+      doc.text(fitLine(holder, F.bold, holderSize, iw), x, sy + (holderSize0 - holderSize) * 0.6, { width: CW, align: "center", lineBreak: false });
+      sy += holderSize0 * 1.2 + 6;
+      const code = `CÓDIGO ${page.confirmationCode}`;
+      let line = `${(data.ticketTypeName ?? "Entrada").toUpperCase()} · ${code}`;
+      doc.font(F.bold).fontSize(9.4);
+      if (doc.widthOfString(line, { characterSpacing: 1.3 }) > iw) line = code;
+      doc.font(F.bold).fontSize(9.4).fillColor(GREY).text(line, x, sy, { width: CW, align: "center", characterSpacing: 1.3, lineBreak: false });
+      sy += 9.4 * 1.2 + 9;
       const admits = several ? 1 : Math.max(1, data.ticketCount ?? 1);
       const pill = admits === 1 ? "ADMITE 1 PERSONA" : `ADMITE ${admits} PERSONAS`;
       doc.font(F.heavy).fontSize(9.4);
       const pillW = doc.widthOfString(pill, { characterSpacing: 0.6 }) + 18;
       const pillH = 16.5;
-      const pillX = seam + (STUB_W - pillW) / 2;
-      const pillY = codeY + 9.4 * 1.2 + 6;
-      doc.roundedRect(pillX, pillY, pillW, pillH, pillH / 2).fill(PINK);
-      onBaseline(pill, F.heavy, 9.4, "#ffffff", pillX + 9, pillY + pillH / 2 + 9.4 * 0.36, { characterSpacing: 0.6 });
+      const pillX = x + (CW - pillW) / 2;
+      doc.roundedRect(pillX, sy, pillW, pillH, pillH / 2).fill(PINK);
+      onBaseline(pill, F.heavy, 9.4, "#ffffff", pillX + 9, sy + pillH / 2 + 9.4 * 0.36, { characterSpacing: 0.6 });
+      return y + h;
     }
 
     // «Cuándo» and «Dónde», side by side, as tall as the taller.
-    function boxes(y: number, compact: boolean): number {
-      const gap = 13.5;
-      const w = (CW - gap) / 2;
-      const pad = compact ? 12 : 15;
-      const padX = compact ? 15 : 16.5;
-      const tw = w - 2 * padX;
-      const eyebrow = 9 * 1.3;
-      const measure = (rows: [string, string | null][]) =>
-        rows.reduce((sum, [title, sub]) => {
-          doc.font(F.bold).fontSize(12);
-          const t = doc.heightOfString(title, { width: tw }) + 6;
-          doc.font(F.regular).fontSize(10.5);
-          return sum + t + (sub ? doc.heightOfString(sub, { width: tw }) + 1.5 : 0);
-        }, 0);
-      const whereRows: [string, string | null][] = place
-        ? [[place, [data.venueName ? data.venueAddress : null, data.city].filter(Boolean).join(", ") || null]]
-        : [[data.city || "Por anunciar", null]];
-      const h = 2 * pad + eyebrow + Math.max(measure(when), measure(whereRows));
+    const boxGap = 13.5;
+    const boxW = (CW - boxGap) / 2;
+    const boxPad = 15;
+    const boxPadX = 16.5;
+    const boxTw = boxW - 2 * boxPadX;
+    const whereRows: [string, string | null][] = place
+      ? [[place, [data.venueName ? data.venueAddress : null, data.city].filter(Boolean).join(", ") || null]]
+      : [[data.city || "Por anunciar", null]];
+    const measureRows = (rows: [string, string | null][]) =>
+      rows.reduce((sum, [title, sub]) => {
+        doc.font(F.bold).fontSize(12);
+        const t = doc.heightOfString(title, { width: boxTw }) + 6;
+        doc.font(F.regular).fontSize(10.5);
+        return sum + t + (sub ? doc.heightOfString(sub, { width: boxTw }) + 1.5 : 0);
+      }, 0);
+    const boxesH = 2 * boxPad + 9 * 1.3 + Math.max(measureRows(when), measureRows(whereRows));
+    function boxes(y: number): number {
       const box = (x: number, title: string, rows: [string, string | null][]) => {
-        doc.roundedRect(x, y, w, h, 13.5).fillAndStroke("#ffffff", LINE);
+        doc.roundedRect(x, y, boxW, boxesH, 13.5).fillAndStroke("#ffffff", LINE);
         doc.lineWidth(0.75);
-        doc.font(F.heavy).fontSize(9).fillColor(TEAL_DEEP).text(title, x + padX, y + pad, { characterSpacing: 1.45, lineBreak: false });
-        let cy = y + pad + eyebrow;
+        doc.font(F.heavy).fontSize(9).fillColor(TEAL_DEEP).text(title, x + boxPadX, y + boxPad, { characterSpacing: 1.45, lineBreak: false });
+        let cy = y + boxPad + 9 * 1.3;
         for (const [t, sub] of rows) {
           cy += 6;
-          doc.font(F.bold).fontSize(12).fillColor(INK).text(t, x + padX, cy, { width: tw });
-          cy += doc.heightOfString(t, { width: tw });
+          doc.font(F.bold).fontSize(12).fillColor(INK).text(t, x + boxPadX, cy, { width: boxTw });
+          cy += doc.heightOfString(t, { width: boxTw });
           if (sub) {
             cy += 1.5;
-            doc.font(F.regular).fontSize(10.5).fillColor(GREY).text(sub, x + padX, cy, { width: tw });
-            cy += doc.heightOfString(sub, { width: tw });
+            doc.font(F.regular).fontSize(10.5).fillColor(GREY).text(sub, x + boxPadX, cy, { width: boxTw });
+            cy += doc.heightOfString(sub, { width: boxTw });
           }
         }
       };
       doc.lineWidth(0.75);
       box(MX, "CUÁNDO", when);
-      box(MX + w + gap, "DÓNDE", whereRows);
-      return y + h;
+      box(MX + boxW + boxGap, "DÓNDE", whereRows);
+      return y + boxesH;
     }
 
     // The peach line on showing the QR.
-    function showLine(y: number, compact: boolean): number {
-      const padX = compact ? 15 : 16.5;
-      const pad = compact ? 10.5 : 13.5;
-      const tw = CW - 2 * padX;
-      doc.font(F.bold).fontSize(11.25);
-      const h = doc.heightOfString(show.join(""), { width: tw, lineGap: 2 }) + 2 * pad;
-      doc.roundedRect(MX, y, CW, h, 13.5).fill(PEACH_SOFT);
-      doc.font(F.bold).fontSize(11.25).fillColor(INK).text(show[0]!, MX + padX, y + pad, { width: tw, lineGap: 2, continued: true });
-      doc.font(F.regular).fillColor(INK).text(show[1]!, { width: tw, lineGap: 2 });
-      return y + h;
+    const showPadX = 16.5;
+    const showPad = 13.5;
+    const showTw = CW - 2 * showPadX;
+    doc.font(F.bold).fontSize(11.25);
+    const showH = doc.heightOfString(show.join(""), { width: showTw, lineGap: 2 }) + 2 * showPad;
+    function showLine(y: number): number {
+      doc.roundedRect(MX, y, CW, showH, 13.5).fill(PEACH_SOFT);
+      doc.font(F.bold).fontSize(11.25).fillColor(INK).text(show[0]!, MX + showPadX, y + showPad, { width: showTw, lineGap: 2, continued: true });
+      doc.font(F.regular).fillColor(INK).text(show[1]!, { width: showTw, lineGap: 2 });
+      return y + showH;
     }
 
-    // Lower when the banner is on the page.
-    function footer(low = false) {
+    // At the page's foot.
+    function footer(pageH: number) {
       const parts: [string, string, string][] = [
         ["Donde se reúne el mundo de las uñas · ", F.regular, GREY],
         ["@nailfest_co", F.bold, TEAL_DEEP],
@@ -404,7 +415,7 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
       });
       let x = (PAGE_W - widths.reduce((a, b) => a + b, 0)) / 2;
       parts.forEach(([t, f, c], i) => {
-        doc.font(f).fontSize(9.75).fillColor(c).text(t, x, PAGE_H - (low ? 32 : 42), { lineBreak: false });
+        doc.font(f).fontSize(9.75).fillColor(c).text(t, x, pageH - 30, { lineBreak: false });
         x += widths[i]!;
       });
     }
@@ -499,30 +510,24 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
       doc.link(x, y, w, h, promo.url);
     }
 
-    // Up to two tickets a page; Manicuristas Imparables' banner, when it goes, under the last page's — the tickets a
-    // little shorter so it has room, and on no page if it still doesn't fit.
-    for (let first = 0; first < pages.length; first += 2) {
-      const onPage = pages.length - first >= 2 ? 2 : 1;
-      const compact = several;
-      const tight = compact && banner !== null;
-      doc.addPage({ size: "A4", margin: 0 });
-      doc.rect(0, 0, PAGE_W, PAGE_H).fill(PAGE_BG);
-      const h = tight ? 186 : compact ? 229.5 : 247.5;
-      const gap = tight ? 10 : 16.5;
-      let y = tight ? 22 : compact ? 30 : 39;
-      for (let i = 0; i < onPage; i++) {
-        ticket(MX, y, h, first + i, compact, tight);
-        y += h + gap;
-      }
-      y += (tight ? 12 : compact ? 18 : 25.5) - gap;
-      y = boxes(y, compact);
-      const shown = showLine(y + (tight ? 9 : compact ? 12 : 13.5), compact);
-      const top = shown + 10;
-      const room = PAGE_H - 44 - top;
-      const withBanner = banner !== null && first + 2 >= pages.length && room >= BANNER_MIN_H;
-      if (withBanner) imparablesBanner(top, Math.min(room, BANNER_H));
-      footer(withBanner);
-    }
+    // One ticket a page (2026-12-02; two shared one before, each QR half this size): the QR as big as the room left
+    // allows, between QR_MIN and QR_MAX, the same on every page; a page taller than PAGE_H only when its content needs
+    // it. Manicuristas Imparables' banner, when it goes, under the last ticket's notice, its page that much taller.
+    const top = 24;
+    const below = 16 + boxesH + 12 + showH;
+    const qr = Math.round(Math.max(QR_MIN, Math.min(QR_MAX, PAGE_H - 40 - top - headerH - stubExtra - below)));
+    const pageH = Math.max(PAGE_H, Math.ceil(top + headerH + qr + stubExtra + below + 40));
+    pages.forEach((_, index) => {
+      const withBanner = banner !== null && index === pages.length - 1;
+      const h = pageH + (withBanner ? BANNER_H + 14 : 0);
+      doc.addPage({ size: [PAGE_W, h], margin: 0 });
+      doc.rect(0, 0, PAGE_W, h).fill(PAGE_BG);
+      let y = ticket(top, index, qr);
+      y = boxes(y + 16);
+      y = showLine(y + 12);
+      if (withBanner) imparablesBanner(y + 14, BANNER_H);
+      footer(h);
+    });
     doc.end();
   });
 }
