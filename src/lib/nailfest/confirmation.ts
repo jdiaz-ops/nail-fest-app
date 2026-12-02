@@ -8,7 +8,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/brand";
 import { sayName } from "@/lib/mesa/email";
 import { issueQrToken } from "@/lib/ticket";
 import { asistireSampleUrl, asistireUrl } from "@/lib/imparables/asistire";
-import { googleCalendarUrl, type CalendarEvent } from "@/lib/imparables/confirmationEmail";
+import type { CalendarEvent } from "@/lib/imparables/confirmationEmail";
 import { defaultInvite, nailFestConfirmationEmail, type NailFestConfirmation, type NailFestTicket } from "./confirmationEmail";
 import { eventHeadingOf } from "./titleLettering";
 
@@ -113,7 +113,6 @@ async function confirmationOf(
     tickets: her.tickets,
     people: her.people,
     pdfAttached: her.pdfAttached,
-    calendar: { google: googleCalendarUrl(inPersonCalendarEvent(event)), ics: `${base}/${event.slug}/calendario` },
     asistire: her.asistire ? { url: her.asistire, image: `${base}/nailfest/asistire-muestra.jpg` } : null,
     share: { url: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${page.toString()}`)}` },
     helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,

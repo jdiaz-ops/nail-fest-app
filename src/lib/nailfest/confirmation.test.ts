@@ -79,7 +79,6 @@ describe("the email", () => {
     tickets: [{ qrImageUrl: "https://nailfest.lat/api/ticket-qr/abc.def", holder: "Laura Gómez", label: "Entrada general", code: "ABCD1234" }],
     people: 1,
     pdfAttached: false,
-    calendar: { google: "https://calendar.google.com/calendar/render?action=TEMPLATE", ics: "https://nailfest.lat/cucuta/calendario" },
     asistire: null,
     share: { url: "https://wa.me/?text=hola" },
     helpUrl: "https://wa.me/573001234567",
@@ -88,13 +87,15 @@ describe("the email", () => {
     site: { url: "https://nailfest.lat", host: "nailfest.lat" },
   };
 
-  it("carries her ticket and the place — no map button nor «Antes de ir» (the team, 2026-10-30)", () => {
+  it("carries her ticket and the place — no map button nor «Antes de ir» (the team, 2026-10-30), no calendar buttons (2026-12-02)", () => {
     const { html, text } = nailFestConfirmationEmail({ ...c, venue: { name: "Salón <Ventura> & Co", address: "Av. 0 #11-20" } });
     expect(html).toContain("¡Te esperamos, Laura!");
     expect(html).toContain('src="https://nailfest.lat/api/ticket-qr/abc.def"');
     expect(html).toContain("ABCD1234");
     expect(html).toContain("Salón &lt;Ventura&gt; &amp; Co");
-    expect(html).toContain("Google Calendar");
+    expect(html).not.toContain("Google Calendar");
+    expect(html).not.toContain("iPhone · Outlook");
+    expect(text).not.toContain("calendario");
     expect(html).not.toContain("Cómo llegar");
     expect(html).not.toContain("Antes de ir");
     expect(html).toContain("https://wa.me/?text=hola");

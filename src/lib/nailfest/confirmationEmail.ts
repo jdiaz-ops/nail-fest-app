@@ -4,8 +4,9 @@ import type { Lettering } from "./titleLettering";
 // first for Cúcuta), as in the approved boceto: the brand's header with the
 // city, «Entrada confirmada», the hello, her ticket — its QR big, her name,
 // what kind and for how many, her code — when (each day with its hours) and
-// where (with her calendar), her «Asistiré» image, a colleague to invite, and
-// help. No map button nor «Antes de ir» since the team's look at it (same day).
+// where, her «Asistiré» image, a colleague to invite, and help. No map
+// button nor «Antes de ir» since the team's look at it (same day); no
+// «Google Calendar» nor «iPhone · Outlook» buttons since 2026-12-02 (the team).
 // The brand's off-white, teal and peach; tables and inline styles, so it
 // reads the same in Gmail, Outlook and the phone's mail app (no confetti in
 // its header since the team's test: Gmail can't position it). Chosen per event
@@ -34,7 +35,6 @@ export interface NailFestConfirmation {
   /** «1 persona», «2 personas» — what her order lets in. */
   people: number;
   pdfAttached: boolean;
-  calendar: { google: string; ics: string };
   /** Her page to make her «Asistiré» image, and a picture of the empty template. */
   asistire: { url: string; image: string } | null;
   /** WhatsApp's share link with the event's message. */
@@ -120,8 +120,6 @@ export const eventHeading = (h: EventHeading) =>
 const eyebrow = (text: string) => `<div style="${sans(11.5, 800, TEAL_DEEP, "letter-spacing:0.16em;text-transform:uppercase;")}">${esc(text)}</div>`;
 export const button = (href: string, label: string, colors = `background:${TEAL};color:${TEAL_INK};`) =>
   `<a href="${esc(href)}" style="display:inline-block;padding:14px 26px;border-radius:999px;${colors}text-decoration:none;${sans(15.5, 800, "inherit")}">${label}</a>`;
-const outline = (href: string, label: string) =>
-  `<a href="${esc(href)}" style="display:inline-block;margin:8px 6px 0 0;padding:8px 15px;border:1.5px solid ${INK};border-radius:999px;text-decoration:none;${sans(13.5, 800, INK)}">${label}</a>`;
 
 /** One ticket as the confirmation shows it — its QR big, her name, what kind (and for how many, when given), her code —
  * also where an event's email asks for it (eventEmail.ts' «{{BOLETA}}»). */
@@ -165,17 +163,19 @@ export function nailFestConfirmationEmail(c: NailFestConfirmation): { html: stri
 
   const ticket = (t: NailFestTicket, showPeople: boolean) => ticketCard(t, c.eventName, { people: showPeople ? people : null, pdfAttached: c.pdfAttached });
 
+  const hasVenue = Boolean(c.venue.name || c.venue.address);
+  // A line under each day but the table's last row (the place, when there's one).
   const dayRows = c.days
-    .map(
-      ([day, hours]) =>
-        `<tr><td valign="top" width="120" style="width:120px;padding:13px 16px;border-bottom:1px solid ${LINE};${sans(12.5, 700, GREY)}">${esc(day)}</td><td style="padding:13px 16px;border-bottom:1px solid ${LINE};${sans(15, 700)}">${esc(hours)}</td></tr>`
-    )
+    .map(([day, hours], i) => {
+      const line = hasVenue || i < c.days.length - 1 ? `border-bottom:1px solid ${LINE};` : "";
+      return `<tr><td valign="top" width="120" style="width:120px;padding:13px 16px;${line}${sans(12.5, 700, GREY)}">${esc(day)}</td><td style="padding:13px 16px;${line}${sans(15, 700)}">${esc(hours)}</td></tr>`;
+    })
     .join("");
-  const venueRow = c.venue.name || c.venue.address
+  const venueRow = hasVenue
     ? `<tr><td valign="top" width="120" style="width:120px;padding:13px 16px;${sans(12.5, 700, GREY)}">Lugar</td><td style="padding:13px 16px;${sans(15, 700)}">${esc(c.venue.name ?? c.venue.address ?? "")}${
         c.venue.name && c.venue.address ? `<br><span style="${sans(13.5, 400, GREY)}">${esc(c.venue.address)}</span>` : ""
-      }<br>${outline(c.calendar.google, "Google Calendar")}${outline(c.calendar.ics, "iPhone · Outlook")}</td></tr>`
-    : `<tr><td colspan="2" style="padding:13px 16px;">${outline(c.calendar.google, "Google Calendar")}${outline(c.calendar.ics, "iPhone · Outlook")}</td></tr>`;
+      }</td></tr>`
+    : "";
 
   const preheaderFill = "&#847;&zwnj;&nbsp;".repeat(60);
   const html = `<!doctype html>
@@ -252,7 +252,7 @@ Donde se reúne el mundo de las uñas<br>
     hello.toUpperCase(),
     intro.replace(/<[^>]+>/g, ""),
     ...c.tickets.map((t) => [`TU ENTRADA`, `${t.holder} · ${t.label}`, `Código: ${t.code}`, `Tu código QR: ${t.qrImageUrl}`].join("\n")),
-    ["CUÁNDO Y DÓNDE", ...c.days.map(([d, h]) => `${d}: ${h}`), ...(c.venue.name || c.venue.address ? [`Lugar: ${[c.venue.name, c.venue.address].filter(Boolean).join(", ")}`] : []), `Agrégalo a tu calendario: ${c.calendar.google}`].join("\n"),
+    ["CUÁNDO Y DÓNDE", ...c.days.map(([d, h]) => `${d}: ${h}`), ...(c.venue.name || c.venue.address ? [`Lugar: ${[c.venue.name, c.venue.address].filter(Boolean).join(", ")}`] : [])].join("\n"),
     ...(c.asistire ? [`¡CUÉNTALE A TODOS QUE VAS!\nSube una foto tuya y te armamos tu imagen «Asistiré»: ${c.asistire.url}`] : []),
     `¿VAS CON UNA COLEGA?\nLa entrada es gratis: compártele el enlace para que se inscriba.\n${c.share.url}`,
     ...(c.helpUrl ? [`¿Dudas? Escríbenos por WhatsApp: ${c.helpUrl}`] : []),
