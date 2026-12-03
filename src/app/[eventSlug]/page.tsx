@@ -12,6 +12,8 @@ import { formatHeroDate, formatHeroHours } from "@/lib/eventHeroDate";
 import { formatEventScheduleLines } from "@/lib/eventSchedule";
 import { getCheckoutQuestions } from "@/lib/checkoutForm";
 import { getPublicTicketTypes } from "@/lib/ticketTypes";
+import { ctaLabel, entryCosts } from "@/lib/eventCta";
+import { DEFAULT_REGISTER_BUTTON_LABEL } from "@/lib/events";
 import { type QuestionView } from "@/components/RegistrationForm";
 import EventRegistration from "@/components/EventRegistration";
 import FitTitle from "@/components/FitTitle";
@@ -142,7 +144,7 @@ export default async function EventLandingPage({
     signupLook && staff
       ? { result: nailFestSignupSample(event), email: "laura@correo.com", phone: "+573001234567" }
       : undefined;
-  const [professionOptions, metaConnection, orgSettings, checkoutQuestions, ticketTypes, imageDimensions] = await Promise.all([
+  const [professionOptions, metaConnection, orgSettings, checkoutQuestions, ticketTypes, imageDimensions, , paid] = await Promise.all([
     getOrderedProfessionOptions(),
     db.metaConnection.findFirst({ orderBy: { createdAt: "desc" }, select: { pixelId: true } }),
     getOrgSettings(),
@@ -160,6 +162,8 @@ export default async function EventLandingPage({
     draftPreview || signupPreview
       ? Promise.resolve(null)
       : db.landingView.create({ data: { eventId: event.id, country: headers().get("x-vercel-ip-country") } }).catch(() => null),
+    // Whether getting in costs: the button says «gratis» only when it is (lib/eventCta.ts, 2026-12-03).
+    entryCosts(event.id),
   ]);
   // Nail Fest's own screen after signing up, when the event switched it on.
   const signupScreen = showsNailFestSignup(event) || signupPreview ? await nailFestSignupScreen(event, orgSettings.timezone) : undefined;
@@ -328,7 +332,7 @@ export default async function EventLandingPage({
           professionOptions={professionOptions}
           questions={questions}
           ticketTypes={ticketTypes}
-          registerButtonLabel={event.registerButtonLabel || "Registrarme GRATIS"}
+          registerButtonLabel={ctaLabel(event, paid, DEFAULT_REGISTER_BUTTON_LABEL)}
           brandName={orgSettings.name}
           descriptionHtml={event.description}
           salesContent={salesPage ? <SalesPageContent content={salesPage} /> : undefined}

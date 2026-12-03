@@ -225,6 +225,9 @@ export default function HomepageEditorForm({
       <div className="field">
         <label>Texto del botón</label>
         <input value={ctaLabel} onChange={(e) => setCtaLabel(e.target.value)} required />
+        <p style={{ fontSize: 12, color: "#8a8478", margin: "6px 0 0" }}>
+          Cuando la entrada del evento es gratis. Si cobra, el botón usa el texto del botón del evento o «Comprar mi entrada» («Quiero mi cupo» en Imparables).
+        </p>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>

@@ -3,6 +3,7 @@ import { fraunces900 as fraunces } from "@/fonts";
 import { optimizedSrc, optimizedSrcSet } from "@/lib/optimizedImage";
 import { getOrgSettings } from "@/lib/settings";
 import { getNextEvent } from "@/lib/nextEvent";
+import { ctaLabel, entryCosts } from "@/lib/eventCta";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { formatHeroDate } from "@/lib/eventHeroDate";
 
@@ -24,6 +25,10 @@ export const dynamic = "force-dynamic";
 // parts are admin-authored vs. computed live from real Event data.
 export default async function HomePage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   const [orgSettings, nextEvent, staff] = await Promise.all([getOrgSettings(), getNextEvent(), viewerCanSeeSamples()]);
+  // The button: «Texto del botón» when the event is free; when getting in costs, the event's own words or what it
+  // costs says (lib/eventCta.ts, 2026-12-03).
+  const paid = nextEvent ? await entryCosts(nextEvent.id) : false;
+  const cta = nextEvent && paid ? ctaLabel(nextEvent, true, orgSettings.homepageCtaLabel) : orgSettings.homepageCtaLabel;
 
   // The community's home (OrgSettings.homepageCommunity): the hub under the
   // hero, and a menu over it. The team previews it at /?vista=comunidad.
@@ -205,7 +210,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
                   boxShadow: hasMedia ? "0 10px 28px -10px rgba(0,0,0,0.55)" : "none",
                 }}
               >
-                {orgSettings.homepageCtaLabel}
+                {cta}
               </Link>
             </div>
           </>
