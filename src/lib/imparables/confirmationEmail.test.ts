@@ -23,7 +23,6 @@ const base = (over: Partial<ImparablesConfirmation> = {}): ImparablesConfirmatio
   linkMinutesBefore: 15,
   purchase: { stage: "Etapa Creyente", paid: "$90.000" },
   code: "7KQ2M9XA",
-  calendar: { google: googleCalendarUrl(CALENDAR), ics: "https://nailfest.lat/manicuristas-imparables-2027/calendario" },
   share: { line: shareLine("$90.000", "$120.000"), url: "https://wa.me/?text=hola" },
   asistire: { url: "https://nailfest.lat/asistire/reg_1.firma", image: "https://nailfest.lat/imparables/asistire-muestra.jpg" },
   helpUrl: "https://wa.me/573001234567",
@@ -34,15 +33,17 @@ const base = (over: Partial<ImparablesConfirmation> = {}): ImparablesConfirmatio
 });
 
 describe("Manicuristas Imparables' confirmation email", () => {
-  it("says hello, her ticket — when, where, what she paid, her code — and her calendar", () => {
+  it("says hello, her ticket — when, where, what she paid, her code — and no calendar buttons (2026-12-03)", () => {
     const { html, text } = imparablesConfirmationEmail(base());
     expect(html).toContain("¡Lo lograste, Laura!");
     expect(html).toContain("CUPO CONFIRMADO");
     expect(html).toContain("Etapa Creyente · $90.000");
     expect(html).toContain("7KQ2M9XA");
     expect(html).toContain("8:00 a. m. a 7:00 p. m. · hora Colombia");
-    expect(html).toContain("calendar.google.com");
-    expect(html).toContain("https://nailfest.lat/manicuristas-imparables-2027/calendario");
+    expect(html).not.toContain("calendar.google.com");
+    expect(html).not.toContain("Google Calendar");
+    expect(html).not.toContain("iPhone · Outlook");
+    expect(text).not.toContain("calendario");
     expect(text).toContain("Código: 7KQ2M9XA");
     expect(text).toContain("Tu compra: Etapa Creyente · $90.000");
   });

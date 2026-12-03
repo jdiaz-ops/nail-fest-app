@@ -15,7 +15,7 @@ import { pesos, type SalesState } from "./stages";
 import { versionLive } from "./versions";
 import { TIER_EMAIL, tierBySlug, tiersAbove } from "./tiers";
 import { paidLabel, upgradeUrl } from "./tiersServer";
-import { googleCalendarUrl, imparablesConfirmationEmail, shareLine, type CalendarEvent, type ImparablesConfirmation } from "./confirmationEmail";
+import { imparablesConfirmationEmail, shareLine, type CalendarEvent, type ImparablesConfirmation } from "./confirmationEmail";
 
 // What Manicuristas Imparables' own confirmation email says
 // (lib/imparables/confirmationEmail.ts), from the database: the event, its
@@ -74,7 +74,6 @@ async function confirmationOf(
   const { speakers } = castOf(parseLandingBlocks(event.landingBlocks).filter((b) => !b.hidden));
   const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : `${base}${url.startsWith("/") ? "" : "/"}${url}`);
   const digits = whatsapp?.displayPhoneNumber?.replace(/\D/g, "") ?? "";
-  const calendar = calendarEventOf(event);
   return {
     firstName: sayName(her.firstName),
     eventName: name,
@@ -88,7 +87,6 @@ async function confirmationOf(
     purchase: her.purchase,
     level: her.level ?? null,
     code: her.code,
-    calendar: { google: googleCalendarUrl(calendar), ics: `${base}/${event.slug}/calendario` },
     share: {
       line: shareLine(sales.current ? pesos(sales.current.price) : null, sales.current && sales.next ? pesos(sales.next.price) : null),
       // The event's own message («Confirmación del evento»), else the default; the page's link after it.

@@ -3,7 +3,8 @@ import { PILLARS } from "./schedule";
 
 // Manicuristas Imparables' own confirmation email (2026-10-29), as in the
 // approved boceto: the congress's header and «Cupo confirmado», the hello,
-// her ticket (when, where, what she paid, her code, her calendar), what
+// her ticket (when, where, what she paid, her code; no calendar buttons
+// since 2026-12-03, the team), what
 // happens now in five steps, who's waiting for her, her «Asistiré» image to
 // share (2026-10-30), a colleague to share it with, and help. Modules like La Mesa's (lib/mesa/email.ts), in the page's
 // bone, chocolate and gold; tables and inline styles, so it reads the same
@@ -37,7 +38,6 @@ export interface ImparablesConfirmation {
    * Imparable Círculo», what comes next with it, and her link to move up while there's a level above hers. */
   level?: { name: string; next: string | null; upgrade: { url: string; line: string } | null } | null;
   code: string;
-  calendar: { google: string; ics: string };
   /** «Hoy está a $90.000 y luego sube a $120.000: compartirle esto es un buen regalo.», and WhatsApp's share link. */
   share: { line: string; url: string };
   /** Her page to make her «Asistiré» image (lib/imparables/asistire.ts), and a picture of the empty template. */
@@ -70,7 +70,6 @@ const SOFT = "#6f665b";
 const CHOCOLATE = "#3b2418";
 const CREAM = "#f5f0e8";
 const CREAM_SOFT = "#e6dacb";
-const BRONZE = "#8c6a3e";
 const BRONZE_DEEP = "#6e5230";
 const GOLD = "#c9a46a";
 
@@ -121,8 +120,6 @@ export function imparablesConfirmationEmail(c: ImparablesConfirmation): { html: 
   const row = (label: string, value: string, sub: string | null, last = false) =>
     `<tr><td valign="top" width="96" style="width:96px;padding:9px 0${last ? " 14px" : ""};${last ? "" : `border-bottom:1px solid ${LINE};`}${sans(13, 400, SOFT)}">${esc(label)}</td>
 <td style="padding:9px 0${last ? " 14px" : ""};${last ? "" : `border-bottom:1px solid ${LINE};`}${sans(15, 700, INK, "line-height:1.4;")}">${value}${sub ? `<br><span style="font-weight:600;color:${WARM};">${esc(sub)}</span>` : ""}</td></tr>`;
-  const pill = (href: string, label: string) =>
-    `<a href="${esc(href)}" style="display:inline-block;margin:0 6px 8px 0;padding:10px 16px;border:1.5px solid ${BRONZE};border-radius:999px;text-decoration:none;${sans(13.5, 800, BRONZE_DEEP)}">${label}</a>`;
 
   const faces: string[] = [];
   c.speakers.forEach((p, i) => {
@@ -178,11 +175,7 @@ ${table(
           : "",
       row("Código", `<span style="letter-spacing:0.08em;font-weight:800;">${esc(c.code)}</span>`, null, true),
     ].join("")
-  )}</td></tr>
-<tr><td style="padding:2px 20px 14px;">
-<div style="margin:0 0 8px;${sans(13, 700, SOFT)}">Agrégalo a tu calendario:</div>
-${pill(c.calendar.google, "&#128197;&nbsp; Google Calendar")}${pill(c.calendar.ics, "iPhone · Outlook")}
-</td></tr>`,
+  )}</td></tr>`,
   `background:${CARD};border:1.5px solid ${GOLD};border-radius:16px;`
 )}
 </td></tr>
@@ -274,8 +267,6 @@ Recibes este correo porque compraste tu entrada a ${esc(c.eventName)}.
           ? [`Tu compra: ${c.purchase.stage} · ${c.purchase.paid}`]
           : []),
       `Código: ${c.code}`,
-      `Agrégalo a tu calendario: ${c.calendar.google}`,
-      `iPhone u Outlook: ${c.calendar.ics}`,
     ].join("\n"),
     ...(c.level?.next ? [`QUÉ SIGUE CON ${c.level.name.toUpperCase()}\n${c.level.next}`] : []),
     ...(c.level?.upgrade ? [`${c.level.upgrade.line} ${c.level.upgrade.url}`] : []),
