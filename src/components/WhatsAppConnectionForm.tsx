@@ -87,9 +87,15 @@ export default function WhatsAppConnectionForm({ webhookUrl, current }: { webhoo
           {fieldErrors.phoneNumberId && <p style={FIELD_ERROR}>{fieldErrors.phoneNumberId}</p>}
         </div>
       </div>
+      {/* Not just for this screen: the pages and the emails take their «escríbenos por WhatsApp» link from it
+          (lib/nailfest/confirmation.ts, eventEmailFrame.ts, the Imparables pages…). On 2026-12-05 it was left empty
+          — the old label said «solo para mostrar aquí, opcional» — and those links went away. */}
       <div className="field">
-        <label htmlFor="displayPhoneNumber">Número (solo para mostrar aquí, opcional)</label>
+        <label htmlFor="displayPhoneNumber">Número de WhatsApp</label>
         <input id="displayPhoneNumber" name="displayPhoneNumber" placeholder="+57 3xx xxx xxxx" defaultValue={current?.displayPhoneNumber ?? undefined} autoComplete="off" />
+        <p style={{ fontSize: 12, color: "#5b5f6b", margin: "4px 0 0" }}>
+          Sale en los botones de WhatsApp de las páginas y de los correos. Si queda vacío, esos botones no aparecen.
+        </p>
       </div>
       <div className="field">
         <label htmlFor="webhookVerifyToken">Verify token del webhook</label>
