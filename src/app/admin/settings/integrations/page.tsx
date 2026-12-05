@@ -44,12 +44,14 @@ export default async function IntegrationsPage() {
             <strong>Ad Account ID</strong> está en Business Settings → Ad Accounts (empieza con{" "}
             <code>act_</code>).
           </li>
-          <li>Pega los tres valores abajo y guarda.</li>
+          <li>Pega los tres valores abajo y guarda. Para corregir solo un número, deja el token vacío: se mantiene el guardado.</li>
         </ol>
 
         <hr style={{ border: "none", borderTop: "1px solid #e3e1dc", margin: "24px 0" }} />
 
-        <MetaConnectionForm />
+        <MetaConnectionForm
+          current={metaConnection ? { adAccountId: metaConnection.adAccountId, pixelId: metaConnection.pixelId } : null}
+        />
 
         <p style={{ color: "#5b5f6b", fontSize: 13, marginTop: 32 }}>
           Después de guardar: en Events Manager → tu Pixel → Test Events, copia el código de

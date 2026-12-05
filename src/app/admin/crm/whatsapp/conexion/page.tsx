@@ -98,12 +98,24 @@ export default async function WhatsAppConexionPage() {
             guardar aquí, y suscríbete a los campos <code>messages</code> (para recibir mensajes) — sin esto, la Bandeja
             nunca recibe nada.
           </li>
-          <li>Pega los valores abajo y guarda.</li>
+          <li>Pega los valores abajo y guarda. Para corregir solo un número, deja el token vacío: se mantiene el guardado.</li>
         </ol>
 
         <hr style={{ border: "none", borderTop: "1px solid #e3e1dc", margin: "24px 0" }} />
 
-        <WhatsAppConnectionForm webhookUrl={webhookUrl} />
+        <WhatsAppConnectionForm
+          webhookUrl={webhookUrl}
+          current={
+            connection
+              ? {
+                  wabaId: connection.wabaId,
+                  phoneNumberId: connection.phoneNumberId,
+                  displayPhoneNumber: connection.displayPhoneNumber,
+                  webhookVerifyToken: connection.webhookVerifyToken,
+                }
+              : null
+          }
+        />
       </div>
     </div>
   );
