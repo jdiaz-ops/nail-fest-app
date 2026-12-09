@@ -236,8 +236,9 @@ export default async function EventLandingPage({
       <MetaPixelScript pixelId={signupPreview ? null : (metaConnection?.pixelId ?? null)} />
       {draftPreview && <p className="event-draft-band">Vista previa: este evento está en borrador y solo lo ve el equipo.</p>}
 
-      {nf27 && <Nf27Hero cityName={event.city} />}
-      {!nf27 && event.imageUrl && imageDimensions && (
+      {/* Nail Fest 2027 keeps the event's own cover image; the mosaic only stands in when it has none. */}
+      {nf27 && !event.imageUrl && <Nf27Hero cityName={event.city} />}
+      {event.imageUrl && imageDimensions && (
         // next/image, not a plain <img> — this is the single most-loaded
         // page in the app (the public landing page), and an admin can
         // upload up to 5MB (see uploads/event-image/route.ts's
@@ -275,7 +276,7 @@ export default async function EventLandingPage({
         // unchanged.
         <SalesPageHero hero={salesPage.hero} />
       ) : (
-        <div className={nf27 ? "nf27-card" : undefined} style={nf27 ? undefined : { display: "contents" }}>
+        <div className={nf27 && !event.imageUrl ? "nf27-card" : undefined} style={nf27 && !event.imageUrl ? undefined : { display: "contents" }}>
           <FitTitle text={publicEventName(event)} className={`event-hero-title ${fraunces.className}`} />
           <p className="event-hero-date">
             <span className={`event-hero-date-days ${fraunces.className}`}>{heroDate.days}</span>
