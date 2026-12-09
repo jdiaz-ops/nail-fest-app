@@ -39,7 +39,7 @@ const bodySchema = z.object({
   zoomIsWebinar: z.boolean().default(false),
   landingBlocks: z.array(landingBlockSchema).default([]),
   useLandingBlocks: z.boolean().default(false),
-  theme: z.enum(["NAIL_FEST", "IMPARABLES"]).default("NAIL_FEST"),
+  theme: z.enum(["NAIL_FEST", "IMPARABLES", "NAIL_FEST_2027"]).default("NAIL_FEST"),
   slug: z.string().optional(),
 });
 

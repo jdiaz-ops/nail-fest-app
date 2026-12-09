@@ -39,7 +39,7 @@ const patchSchema = z.object({
   zoomIsWebinar: z.boolean().optional(),
   landingBlocks: z.array(landingBlockSchema).optional(),
   useLandingBlocks: z.boolean().optional(),
-  theme: z.enum(["NAIL_FEST", "IMPARABLES"]).optional(),
+  theme: z.enum(["NAIL_FEST", "IMPARABLES", "NAIL_FEST_2027"]).optional(),
   slug: z.string().optional(),
 });
 

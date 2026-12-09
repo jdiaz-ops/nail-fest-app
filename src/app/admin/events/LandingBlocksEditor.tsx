@@ -34,7 +34,7 @@ export default function LandingBlocksEditor({
   onChange: (blocks: LandingBlock[]) => void;
   // The event's EventTheme: Manicuristas Imparables' page offers its
   // "Precios por etapas" block and says how it draws the others.
-  theme?: "NAIL_FEST" | "IMPARABLES";
+  theme?: "NAIL_FEST" | "IMPARABLES" | "NAIL_FEST_2027";
 }) {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
@@ -851,7 +851,7 @@ function AgendaBlockEditor({
 }: {
   block: Extract<LandingBlock, { type: "agenda" }>;
   // Manicuristas Imparables' page also reads a day's subtitle, a talk's tag and a star talk.
-  theme: "NAIL_FEST" | "IMPARABLES";
+  theme: "NAIL_FEST" | "IMPARABLES" | "NAIL_FEST_2027";
   onChange: (block: LandingBlock) => void;
 }) {
   const imparables = theme === "IMPARABLES";
@@ -1026,7 +1026,7 @@ function PricesBlockEditor({
   onChange,
 }: {
   block: Extract<LandingBlock, { type: "prices" }>;
-  theme: "NAIL_FEST" | "IMPARABLES";
+  theme: "NAIL_FEST" | "IMPARABLES" | "NAIL_FEST_2027";
   onChange: (block: LandingBlock) => void;
 }) {
   return (
@@ -1049,7 +1049,7 @@ function SlidesBlockEditor({
   onChange,
 }: {
   block: Extract<LandingBlock, { type: "slides" }>;
-  theme: "NAIL_FEST" | "IMPARABLES";
+  theme: "NAIL_FEST" | "IMPARABLES" | "NAIL_FEST_2027";
   onChange: (block: LandingBlock) => void;
 }) {
   const doubts = block.style === "doubts";

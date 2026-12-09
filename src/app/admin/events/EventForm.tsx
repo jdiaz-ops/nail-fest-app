@@ -15,7 +15,7 @@ import { optimizedSrc } from "@/lib/optimizedImage";
 type EventStatus = "DRAFT" | "PUBLISHED";
 type EventFormat = "IN_PERSON" | "VIRTUAL" | "HYBRID";
 // See EventTheme's own schema comment.
-type EventTheme = "NAIL_FEST" | "IMPARABLES";
+type EventTheme = "NAIL_FEST" | "IMPARABLES" | "NAIL_FEST_2027";
 
 export interface EventFormValues {
   id?: string;
@@ -864,6 +864,15 @@ export default function EventForm({
                     onClick={() => setValues((v) => ({ ...v, theme: "IMPARABLES", useLandingBlocks: true }))}
                     label="Manicuristas Imparables"
                     hint="azul y dorado"
+                  />
+                  <ChoiceButton
+                    active={values.theme === "NAIL_FEST_2027"}
+                    onClick={() => {
+                      const saved = JSON.parse(baseline) as EventFormValues;
+                      setValues((v) => ({ ...v, theme: "NAIL_FEST_2027", useLandingBlocks: saved.theme === "IMPARABLES" ? v.useLandingBlocks : saved.useLandingBlocks }));
+                    }}
+                    label="Nail Fest 2027"
+                    hint="turquesa y mosaico"
                   />
                 </div>
               </div>

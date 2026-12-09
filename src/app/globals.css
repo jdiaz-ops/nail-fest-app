@@ -9787,3 +9787,100 @@ body:has(.imp.nf) {
     transition: none;
   }
 }
+
+/* Nail Fest 2027 (Event.theme NAIL_FEST_2027, 2026-12): the page re-skinned through the same variables the other
+   events use, plus the mosaic cover. Colors measured from the team's banner: turquoise #7adde2, yellow #f3d946,
+   pink #df6490, lilac #e59fde, orange #f96f24, purple #9576d3; every text in plum #5c3c5c. */
+.nf27 {
+  --ink: #5c3c5c;
+  --ink-muted: #5c3c5c;
+  --bg: #ffffff;
+  --border: #5c3c5c;
+  --accent: #f3d946;
+  --accent-ink: #5c3c5c;
+  --accent-secondary: #7adde2;
+  --link: #df6490;
+  font-family: "Amaranth", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  overflow-x: clip;
+}
+.nf27 .event-hero-title,
+.nf27 .event-gallery-title,
+.nf27 .event-closing-title,
+.nf27 .landing-section-title {
+  font-family: "Amaranth", "Trebuchet MS", sans-serif !important;
+  font-weight: 700;
+}
+.nf27 .event-hero-date-days { font-family: "Amaranth", "Trebuchet MS", sans-serif !important; color: #df6490; }
+.nf27 .event-hero-date-detail { color: var(--ink); }
+.nf27 .event-hero-venue { background: #fbf1fa; border: 3px solid #5c3c5c; border-radius: 18px; }
+.nf27 .event-hero-venue-icon { background: #7adde2; color: #5c3c5c; }
+.nf27 button.primary,
+.nf27 .event-closing-button {
+  background: #f3d946;
+  color: #5c3c5c;
+  border: 3px solid #5c3c5c;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #5c3c5c;
+  font-family: inherit;
+  font-weight: 700;
+}
+.nf27 button.primary:disabled { box-shadow: none; }
+.nf27 .event-closing { background: #5c3c5c; }
+.nf27 .event-closing-title { color: #ffffff; }
+.nf27 .event-closing-button { background: #f3d946; color: #5c3c5c; border-color: #f3d946; box-shadow: 4px 4px 0 #df6490; }
+.nf27 .event-closing-footer { background: #5c3c5c; }
+.nf27 .event-page-subtitle { color: var(--ink); }
+.nf27-script { font-family: "Lobster Two", "Brush Script MT", cursive; font-style: italic; font-weight: 700; }
+
+/* The cover: full-bleed out of .event-page's column. */
+.nf27-hero {
+  position: relative;
+  margin: -40px calc(50% - 50vw) 0;
+  height: 440px;
+  border-bottom: 3px solid #5c3c5c;
+}
+@media (min-width: 900px) {
+  .nf27-hero { margin-top: -56px; height: 600px; }
+}
+.nf27-hero-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 58% 42%;
+  overflow: hidden;
+}
+.nf27-hero-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf27-hero-logo {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #7adde2;
+  border: 3px solid #5c3c5c;
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 #5c3c5c;
+  padding: 18px 22px;
+}
+.nf27-hero-logo img { display: block; width: 250px; max-width: 62vw; height: auto; }
+@media (min-width: 900px) {
+  .nf27-hero-logo { top: 40px; padding: 26px 40px; border-radius: 34px; box-shadow: 8px 8px 0 #5c3c5c; }
+  .nf27-hero-logo img { width: 440px; max-width: none; }
+}
+/* Name, date, subtitle and venue as one white card that overlaps the cover. */
+.nf27-card {
+  position: relative;
+  margin: -64px auto 28px;
+  max-width: 640px;
+  background: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 28px;
+  box-shadow: 7px 7px 0 #5c3c5c;
+  padding: 22px 22px 20px;
+  text-align: center;
+}
+.nf27-card .event-hero-date { justify-content: center; }
+.nf27-card .event-hero-venue { text-align: left; }
+.nf27-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 48px; overflow: hidden; margin: 0 calc(50% - 50vw); border-top: 3px solid #5c3c5c; }
+.nf27-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }

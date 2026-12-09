@@ -27,6 +27,7 @@ import { parseLandingBlocks } from "@/lib/landingBlocks/types";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { getCurrentUser } from "@/lib/auth/session";
 import { zonedTimeToUtc } from "@/lib/dateFormat";
+import { Nf27Fonts, Nf27Hero, Nf27Strip } from "@/components/nailfest2027/Nf27Hero";
 import ImparablesPage from "@/components/imparables/ImparablesPage";
 import { imparablesPageData } from "@/lib/imparables/page";
 import { asistireShortTarget, SHORT_PATH } from "@/lib/imparables/asistire";
@@ -222,6 +223,7 @@ export default async function EventLandingPage({
   // before.
   const landingBlocks = event.useLandingBlocks ? parseLandingBlocks(event.landingBlocks).filter((b) => !b.hidden) : null;
 
+  const nf27 = event.theme === "NAIL_FEST_2027";
   return (
     // .event-page: 480px column on mobile (unchanged — already optimized,
     // see globals.css) widening to a real two-column layout with a sticky
@@ -229,11 +231,13 @@ export default async function EventLandingPage({
     // closer to how established ticketing platforms' own event pages read
     // on desktop instead of the same narrow mobile column just centered
     // on a wide screen.
-    <main className="event-page">
+    <main className={nf27 ? "event-page nf27" : "event-page"}>
+      {nf27 && <Nf27Fonts />}
       <MetaPixelScript pixelId={signupPreview ? null : (metaConnection?.pixelId ?? null)} />
       {draftPreview && <p className="event-draft-band">Vista previa: este evento está en borrador y solo lo ve el equipo.</p>}
 
-      {event.imageUrl && imageDimensions && (
+      {nf27 && <Nf27Hero cityName={event.city} />}
+      {!nf27 && event.imageUrl && imageDimensions && (
         // next/image, not a plain <img> — this is the single most-loaded
         // page in the app (the public landing page), and an admin can
         // upload up to 5MB (see uploads/event-image/route.ts's
@@ -271,7 +275,7 @@ export default async function EventLandingPage({
         // unchanged.
         <SalesPageHero hero={salesPage.hero} />
       ) : (
-        <>
+        <div className={nf27 ? "nf27-card" : undefined} style={nf27 ? undefined : { display: "contents" }}>
           <FitTitle text={publicEventName(event)} className={`event-hero-title ${fraunces.className}`} />
           <p className="event-hero-date">
             <span className={`event-hero-date-days ${fraunces.className}`}>{heroDate.days}</span>
@@ -311,7 +315,7 @@ export default async function EventLandingPage({
               </span>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {/* The registration flow — an inline "Registrarme GRATIS" button, the
@@ -357,6 +361,7 @@ export default async function EventLandingPage({
           signupPreview={signupPreview}
         />
       </Suspense>
+      {nf27 && <Nf27Strip />}
     </main>
   );
 }

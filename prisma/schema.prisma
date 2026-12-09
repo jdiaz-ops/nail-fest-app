@@ -134,6 +134,8 @@ enum EventFormat {
 enum EventTheme {
   NAIL_FEST
   IMPARABLES
+  // Nail Fest's 2027 look (2026-12): turquoise, mosaic, Amaranth — chosen per event in «Diseño de la página».
+  NAIL_FEST_2027
 }
 
 model Event {
