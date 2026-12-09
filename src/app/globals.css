@@ -9884,3 +9884,14 @@ body:has(.imp.nf) {
 .nf27-card .event-hero-venue { text-align: left; }
 .nf27-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 48px; overflow: hidden; margin: 0 calc(50% - 50vw); border-top: 3px solid #5c3c5c; }
 .nf27-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Amaranth is lighter and narrower than the Fraunces Black the other events use: the same blocks, a size up, so the
+   date and the name keep the weight they have on the usual page. */
+.nf27 .event-hero-date { gap: 18px; }
+.nf27 .event-hero-date-days { font-size: 68px; font-weight: 700; letter-spacing: -0.01em; }
+.nf27 .event-hero-date-month { font-size: 26px; }
+.nf27 .event-hero-date-detail { font-size: 16px; }
+.nf27 .event-hero-venue-text strong { font-size: 18px; }
+.nf27 .event-hero-venue-text { font-size: 16px; }
+@media (max-width: 899px) {
+  .nf27 .event-hero-date-days { font-size: 58px; }
+}

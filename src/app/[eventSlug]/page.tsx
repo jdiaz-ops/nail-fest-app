@@ -277,7 +277,7 @@ export default async function EventLandingPage({
         <SalesPageHero hero={salesPage.hero} />
       ) : (
         <div className={nf27 && !event.imageUrl ? "nf27-card" : undefined} style={nf27 && !event.imageUrl ? undefined : { display: "contents" }}>
-          <FitTitle text={publicEventName(event)} className={`event-hero-title ${fraunces.className}`} />
+          <FitTitle text={publicEventName(event)} maxPx={nf27 ? 40 : undefined} className={`event-hero-title ${fraunces.className}`} />
           <p className="event-hero-date">
             <span className={`event-hero-date-days ${fraunces.className}`}>{heroDate.days}</span>
             <span className="event-hero-date-rest">
