@@ -123,6 +123,13 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
     <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       {blocks.map((block, i) => {
         if (skip.has(i)) return null;
+        // Nail Fest 2027: «Marcas Expositoras Confirmadas» (and the logos image/gallery right after it) stays hidden until the
+        // new «Marcas participantes» image is ready — delete this block to show it again.
+        if (nf27 && (block.type === "heading" || block.type === "text") && /marcas expositoras/i.test(plain(block.type === "heading" ? block.title : block.html ?? "")) ) {
+          const nb = blocks[i + 1];
+          if (nb && (nb.type === "image" || nb.type === "gallery")) skip.add(i + 1);
+          return null;
+        }
         switch (block.type) {
           case "reviews":
             // Async server component: loads its own data and renders
