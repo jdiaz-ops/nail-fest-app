@@ -293,9 +293,25 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
     )}
 
     {orgSettings.homepageBrandLogos.length > 0 && (
-      <>
-        {orgSettings.homepageBrandLogosTitle && (
-          <h2 className="homepage-brand-logo-title">{orgSettings.homepageBrandLogosTitle}</h2>
+      <div className={nf27 ? `home-nf27-brands ${amaranthNf27.className}` : undefined}>
+        {orgSettings.homepageBrandLogosTitle && nf27 ? (
+          // Nail Fest 2027 (approved mockup «2», 2026-12-17): the title to the left with a wavy underline and three small fichas.
+          <div className="home-nf27-brands-head">
+            <div>
+              <h2 className="homepage-brand-logo-title">{orgSettings.homepageBrandLogosTitle}</h2>
+              <svg className="home-nf27-brands-wave" viewBox="0 0 220 14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 7q9-10 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" />
+              </svg>
+            </div>
+            <div className="home-nf27-brands-minis" aria-hidden="true">
+              {["corazones", "estrellas", "flores"].map((t) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+              ))}
+            </div>
+          </div>
+        ) : (
+          orgSettings.homepageBrandLogosTitle && <h2 className="homepage-brand-logo-title">{orgSettings.homepageBrandLogosTitle}</h2>
         )}
         <section className="homepage-brand-logo-grid">
           {orgSettings.homepageBrandLogos.map((logo, i) => (
@@ -305,7 +321,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
             </div>
           ))}
         </section>
-      </>
+      </div>
     )}
 
     {/* Closing text — the very last thing on the page, below the brand
