@@ -9,7 +9,7 @@ import { getOrderedProfessionOptions } from "@/lib/professions";
 import { getOrgSettings } from "@/lib/settings";
 import { formatDateInTz } from "@/lib/dateFormat";
 import { formatHeroDate, formatHeroHours } from "@/lib/eventHeroDate";
-import { formatEventScheduleLines } from "@/lib/eventSchedule";
+import { formatEventScheduleLines, parseScheduleDays } from "@/lib/eventSchedule";
 import { getCheckoutQuestions } from "@/lib/checkoutForm";
 import { getPublicTicketTypes } from "@/lib/ticketTypes";
 import { ctaLabel, entryCosts } from "@/lib/eventCta";
@@ -224,6 +224,24 @@ export default async function EventLandingPage({
   const landingBlocks = event.useLandingBlocks ? parseLandingBlocks(event.landingBlocks).filter((b) => !b.hidden) : null;
 
   const nf27 = event.theme === "NAIL_FEST_2027";
+  // Nail Fest 2027's day tiles: one per real day (scheduleDays), else the span between startsAt and endsAt.
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const dayTime = (d: Date) => formatDateInTz(d, { timeStyle: "short" }, orgSettings.timezone, orgSettings.language);
+  const dayParts = (d: Date) => ({
+    n: formatDateInTz(d, { day: "numeric" }, orgSettings.timezone, orgSettings.language),
+    weekday: cap(formatDateInTz(d, { weekday: "long" }, orgSettings.timezone, orgSettings.language)),
+  });
+  const scheduled = parseScheduleDays(event.scheduleDays).sort((a, b) => new Date(a.opensAt).getTime() - new Date(b.opensAt).getTime());
+  const venueDays = nf27
+    ? scheduled.length > 0
+      ? scheduled.map((d) => ({ ...dayParts(new Date(d.opensAt)), time: `${dayTime(new Date(d.opensAt))} – ${dayTime(new Date(d.closesAt))}` }))
+      : event.endsAt && dayParts(event.endsAt).n !== dayParts(event.startsAt).n
+        ? [
+            { ...dayParts(event.startsAt), time: `desde las ${dayTime(event.startsAt)}` },
+            { ...dayParts(event.endsAt), time: `hasta las ${dayTime(event.endsAt)}` },
+          ]
+        : [{ ...dayParts(event.startsAt), time: dayTime(event.startsAt) }]
+    : undefined;
   return (
     // .event-page: 480px column on mobile (unchanged — already optimized,
     // see globals.css) widening to a real two-column layout with a sticky
@@ -345,11 +363,13 @@ export default async function EventLandingPage({
             landingBlocks ? (
               <LandingBlocksContent
                 blocks={landingBlocks}
+                nf27={nf27}
                 event={{ id: event.id, name: event.name, publicName: event.publicName, city: event.city, startsAt: event.startsAt }}
                 venue={{
                   name: event.venueName ?? "",
                   address: event.venueAddress ?? "",
                   hours: heroHours ?? formatEventScheduleLines(event, orgSettings.timezone, orgSettings.language),
+                  days: venueDays,
                 }}
               />
             ) : undefined

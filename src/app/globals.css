@@ -9996,3 +9996,79 @@ body:has(.nf27) { overflow-x: clip; }
 .nf27-footer strong { font-size: 22px; }
 .nf27-footer span { font-size: 16px; }
 @media (min-width: 900px) { .nf27-footer { margin-bottom: -140px; } }
+
+/* «Demostraciones en Vivo» and «Dónde es» (approved mockups, variant B, 2026-12-11). */
+.nf27-pill {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nf27-feature {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #5c3c5c;
+  border-radius: 26px;
+  box-shadow: 7px 7px 0 #5c3c5c;
+  overflow: hidden;
+  background: #7adde2;
+}
+.nf27-feature-photo { display: block; width: 100%; height: 280px; object-fit: cover; object-position: 50% 25%; border-bottom: 3px solid #5c3c5c; }
+.nf27-feature-panel { position: relative; padding: 20px; }
+.nf27-feature-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.nf27-feature-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf27-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 20px;
+  box-shadow: 4px 4px 0 #5c3c5c;
+  padding: 20px;
+}
+.nf27-feature-card .landing-section-title { font-size: 30px; }
+.nf27-feature-card p { margin: 0; font-size: 17px; line-height: 1.45; }
+@media (min-width: 700px) {
+  .nf27-feature { flex-direction: row; align-items: stretch; }
+  .nf27-feature-photo { flex: 0 0 54%; width: 54%; height: auto; min-height: 420px; border-bottom: 0; border-right: 3px solid #5c3c5c; }
+  .nf27-feature-panel { flex: 1 1 auto; display: flex; align-items: center; padding: 26px; }
+  .nf27-feature-card { width: 100%; padding: 24px; }
+  .nf27-feature-card .landing-section-title { font-size: 34px; }
+}
+.nf27-venue { display: grid; gap: 16px; grid-template-areas: "days" "photo" "card"; }
+.nf27-venue-days { grid-area: days; display: grid; gap: 14px; }
+.nf27-venue-photo { grid-area: photo; border: 3px solid #5c3c5c; border-radius: 26px; box-shadow: 7px 7px 0 #5c3c5c; overflow: hidden; }
+.nf27-venue-photo img { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; }
+.nf27-venue-card {
+  grid-area: card;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 #5c3c5c;
+  padding: 20px;
+}
+.nf27-venue-pin { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #7adde2; border: 3px solid #5c3c5c; display: flex; align-items: center; justify-content: center; color: #5c3c5c; }
+.nf27-venue-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 17px; color: var(--ink); }
+.nf27-venue-text strong { font-size: 22px; line-height: 1.15; }
+.nf27-venue-text .landing-venue-link { color: #5c3c5c; text-decoration: underline; }
+.nf27-day { position: relative; height: 170px; border: 3px solid #5c3c5c; border-radius: 22px; box-shadow: 5px 5px 0 #5c3c5c; overflow: hidden; }
+.nf27-day > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf27-day-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.nf27-day-n { font-size: 70px; font-weight: 700; line-height: 1; color: #ffffff; text-shadow: 4px 4px 0 #5c3c5c; }
+.nf27-day-chip { background: #ffffff; border: 3px solid #5c3c5c; border-radius: 18px; padding: 2px 12px; font-size: 15px; text-wrap: balance; max-width: 92%; font-weight: 700; line-height: 1.35; text-align: center; }
+@media (min-width: 700px) {
+  .nf27-venue { grid-template-columns: 0.9fr 1.1fr; grid-template-areas: "photo card" "photo days"; grid-template-rows: auto 1fr; align-items: start; gap: 20px 28px; }
+  .nf27-venue-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nf27-venue-photo { height: 100%; }
+  .nf27-venue-photo img { height: 100%; max-height: none; min-height: 460px; }
+}
