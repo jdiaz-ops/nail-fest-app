@@ -216,12 +216,12 @@ export default function EventRegistration({
     const closing = closingRef.current;
     const visible = new Map<Element, boolean>();
     // Nail Fest 2027 on desktop: the main button is the one in the first screen; the bar only takes over once that one has gone
-    // off the TOP of the screen (never at the top of the page, where it would cover the content).
+    // off the TOP of the screen (never at the top of the page, where it would cover the content). On mobile nothing changes.
     const heroCta = nf27 ? document.querySelector<HTMLElement>("[data-nf27-hero-cta]") : null;
     const main = heroCta && heroCta.offsetParent !== null ? heroCta : inline;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) visible.set(entry.target, entry.isIntersecting);
-      const passed = nf27 ? main.getBoundingClientRect().bottom < 0 : true;
+      const passed = main === heroCta ? main.getBoundingClientRect().bottom < 0 : true;
       setShowFloating(!visible.get(main) && passed && !(closing && visible.get(closing)));
     });
     observer.observe(main);
