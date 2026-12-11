@@ -27,6 +27,7 @@ import { parseLandingBlocks } from "@/lib/landingBlocks/types";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { getCurrentUser } from "@/lib/auth/session";
 import { zonedTimeToUtc } from "@/lib/dateFormat";
+import Nf27HeroCta from "@/components/nailfest2027/Nf27HeroCta";
 import { Nf27Fonts, Nf27Footer, Nf27Hero } from "@/components/nailfest2027/Nf27Hero";
 import ImparablesPage from "@/components/imparables/ImparablesPage";
 import { imparablesPageData } from "@/lib/imparables/page";
@@ -295,6 +296,8 @@ export default async function EventLandingPage({
         <SalesPageHero hero={salesPage.hero} />
       ) : (
         <div className={nf27 && !event.imageUrl ? "nf27-card" : undefined} style={nf27 && !event.imageUrl ? undefined : { display: "contents" }}>
+          <div className={nf27 ? "nf27-hero-row" : undefined} style={nf27 ? undefined : { display: "contents" }}>
+          <div className={nf27 ? "nf27-hero-left" : undefined} style={nf27 ? undefined : { display: "contents" }}>
           <FitTitle text={publicEventName(event)} maxPx={nf27 ? 40 : undefined} className={`event-hero-title ${fraunces.className}`} />
           <p className="event-hero-date">
             <span className={`event-hero-date-days ${fraunces.className}`}>{heroDate.days}</span>
@@ -307,6 +310,9 @@ export default async function EventLandingPage({
               ))}
             </span>
           </p>
+          </div>
+          {nf27 && <Nf27HeroCta label={ctaLabel(event, paid, DEFAULT_REGISTER_BUTTON_LABEL)} note={event.ctaNote} />}
+          </div>
           {event.subtitle && (
             // Sanitized server-side (lib/sanitizeHtml.ts) before storage,
             // same requirement as `description` right below — this also

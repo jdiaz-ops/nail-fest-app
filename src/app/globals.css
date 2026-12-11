@@ -10279,3 +10279,31 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27 .event-floating-cta .nf27-floating-inner button.primary { width: auto; flex: 0 0 auto; padding: 14px 28px; font-size: 18px; box-shadow: 4px 4px 0 #5c3c5c !important; }
 }
 @media (max-width: 899px) { .nf27-floating-info { display: none; } }
+
+/* ── Nail Fest 2027, desktop page architecture (approved 2026-12-11) ───────────────────────────────────────────────────
+   One 1080px page. Pieces by function: wide (cards, gallery, bands), reading (long text, 760) and piece (a vertical photo,
+   440–640, centered). The main button lives in the first screen, beside the name and the date. */
+.nf27-hero-row { display: block; }
+.nf27-hero-cta { display: none; }
+@media (min-width: 900px) {
+  .nf27-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 6px; }
+  .nf27-hero-left { min-width: 0; }
+  .nf27-hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: 380px; text-align: right; flex: 0 0 auto; padding-bottom: 8px; }
+  .nf27-hero-cta-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #f3d946; color: #5c3c5c; font: inherit; font-weight: 700; font-size: 22px; line-height: 1.2;
+    padding: 16px 30px; border-radius: 999px; border: 3px solid #5c3c5c; box-shadow: 5px 5px 0 #5c3c5c; cursor: pointer;
+  }
+  .nf27-hero-cta p { margin: 0; font-size: 16px; line-height: 1.4; }
+  /* the inline button of the content column is replaced by the one above; the note goes with it */
+  .nf27 .event-inline-cta { display: none; }
+  .nf27 .event-page-subtitle { max-width: 760px; font-size: 20px; line-height: 1.6; }
+  /* gallery: four cards that fill the width */
+  .nf27 .event-gallery-carousel-item { width: calc((100% - 30px) / 4); }
+  /* a vertical or framed graphic stays at piece size, centered and framed */
+  .nf27 .landing-block-image { max-width: 640px; margin-left: auto; margin-right: auto; border: 3px solid #5c3c5c; border-radius: 26px; box-shadow: 7px 7px 0 #5c3c5c; overflow: hidden; }
+  .nf27 .landing-block-image img { border-radius: 0; }
+  /* air between pieces (the blocks list already has 28px) */
+  .nf27 .nf27-feature, .nf27 .nf27-guest-wrap, .nf27 .nf27-venue, .nf27 .nf27-sechead, .nf27 .nf27-faq, .nf27 .landing-card--img, .nf27 .landing-block-image { margin-top: 44px; }
+  .nf27 .landing-card--img { margin-top: 70px; }
+}

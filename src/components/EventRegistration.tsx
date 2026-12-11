@@ -215,14 +215,19 @@ export default function EventRegistration({
     if (!inline) return;
     const closing = closingRef.current;
     const visible = new Map<Element, boolean>();
+    // Nail Fest 2027 on desktop: the main button is the one in the first screen; the bar only takes over once that one has gone
+    // off the TOP of the screen (never at the top of the page, where it would cover the content).
+    const heroCta = nf27 ? document.querySelector<HTMLElement>("[data-nf27-hero-cta]") : null;
+    const main = heroCta && heroCta.offsetParent !== null ? heroCta : inline;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) visible.set(entry.target, entry.isIntersecting);
-      setShowFloating(!visible.get(inline) && !(closing && visible.get(closing)));
+      const passed = nf27 ? main.getBoundingClientRect().bottom < 0 : true;
+      setShowFloating(!visible.get(main) && passed && !(closing && visible.get(closing)));
     });
-    observer.observe(inline);
+    observer.observe(main);
     if (closing) observer.observe(closing);
     return () => observer.disconnect();
-  }, []);
+  }, [nf27]);
 
   // ClickableHero.tsx (rendered by the SERVER-component parent, a
   // separate client island with no shared parent state to prop-drill
