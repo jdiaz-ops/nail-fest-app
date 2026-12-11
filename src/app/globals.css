@@ -10398,3 +10398,31 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-cta-bar { margin: 6px -14px 12px; padding: 12px 14px 14px; }
   .nf27-modal-head h2 { font-size: 20px !important; }
 }
+
+/* «Ya estás registrada» in Nail Fest 2027 (approved: proposal 1 with the heart badge, 2026-12-12): fichas, heart, PDF button, colored cards. */
+.nf-ok--27 { padding: 0 0 8px; color: #5c3c5c; }
+.nf-ok--27 .nf-ok-bit { display: none; }
+.nf27-ok-strip { display: grid; grid-template-columns: repeat(6, 1fr); height: 54px; margin: -22px -22px 22px; border-bottom: 3px solid #5c3c5c; overflow: hidden; }
+.nf27-ok-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf-ok--27 .nf-ok-brand { color: #df6490; letter-spacing: .2em; font-size: 13px; }
+.nf27-ok-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 14px; }
+.nf27-ok-badge svg { filter: drop-shadow(5px 5px 0 #5c3c5c); transform: rotate(-5deg); }
+.nf27-ok-badge b { display: inline-block; background: #fff; border: 3px solid #5c3c5c; border-radius: 999px; padding: 3px 18px; font-size: 16px; letter-spacing: .03em; }
+.nf-ok--27 .nf-ok-h { font-size: 32px; line-height: 1.1; color: #5c3c5c; font-family: "Amaranth", "Trebuchet MS", sans-serif !important; font-weight: 700; }
+.nf-ok--27 .nf-ok-sent { font-size: 17px; color: #5c3c5c; }
+.nf-ok--27 .nf-ok-sent strong { color: #5c3c5c; }
+.nf27-ok-pdf { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; padding: 14px 30px; background: #f3d946; color: #5c3c5c !important; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 0 6px 0 #5c3c5c; font-size: 19px; font-weight: 700; text-decoration: none; }
+.nf-ok--27 .nf-ok-ig { margin-top: 24px; background: #dff6f7; border: 3px solid #5c3c5c; border-radius: 20px; box-shadow: 4px 4px 0 #5c3c5c; }
+.nf-ok--27 .nf-ok-ig > span { background: #f3d946; border: 3px solid #5c3c5c; }
+.nf-ok--27 .nf-ok-ig b { font-size: 16px; }
+.nf-ok--27 .nf-ok-ig small { font-size: 13px; color: #5c3c5c; }
+.nf-ok--27 .nf-ok-ig i, .nf-ok--27 .nf-ok-btn { background: #f3d946; color: #5c3c5c !important; border: 3px solid #5c3c5c; box-shadow: 3px 3px 0 #5c3c5c; font-weight: 700; }
+.nf-ok--27 .nf-ok-asis { background: #fbf1fa; border: 3px solid #5c3c5c; border-radius: 20px; box-shadow: 4px 4px 0 #5c3c5c; padding: 14px 18px; }
+.nf-ok--27 .nf-ok-asis img { border: 3px solid #5c3c5c; border-radius: 12px; transform: rotate(-4deg); box-shadow: 3px 3px 0 #5c3c5c; }
+.nf-ok--27 .nf-ok-asis small { color: #5c3c5c; font-size: 14px; }
+.nf-ok--27 .nf-ok-colega { background: #fff4c9; color: #5c3c5c; border: 3px solid #5c3c5c; border-radius: 20px; box-shadow: 4px 4px 0 #5c3c5c; padding: 16px 20px; }
+.nf-ok--27 .nf-ok-colega small { color: #5c3c5c; font-size: 14px; }
+.nf-ok--27 .nf-ok-btn-white { background: #fff; }
+.nf-ok--27 .nf-ok-close { border: 0; background: transparent; text-decoration: underline; color: #5c3c5c; font-size: 16px; }
+@media (max-width: 640px) { .nf-ok--27 .nf-ok-h { font-size: 26px; } .nf27-ok-strip { margin: -14px -14px 18px; height: 44px; } }
+.nf-ok--27 .nf-ok-brand { display: none; }

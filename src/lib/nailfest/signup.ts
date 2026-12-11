@@ -1,6 +1,7 @@
 import type { Event } from "@prisma/client";
 import { db } from "@/lib/db";
 import { asistireSampleUrl, asistireUrl } from "@/lib/imparables/asistire";
+import { issueQrToken } from "@/lib/ticket";
 import type { NailFestSignupResult, NailFestSignupScreen } from "@/components/nailfest/SignedUp";
 import { defaultNailFestShareText, NAIL_FEST_DESIGN } from "./confirmation";
 import { hasNailFestAsistire } from "./asistire";
@@ -14,7 +15,8 @@ const baseUrl = () => (process.env.APP_BASE_URL || "https://nailfest.lat").repla
 
 /** Whether an event shows it. */
 export function showsNailFestSignup(event: Pick<Event, "signupScreenDesign" | "theme" | "format">): boolean {
-  return event.signupScreenDesign === NAIL_FEST_DESIGN && hasNailFestAsistire(event);
+  // Nail Fest 2027 always shows it (it carries the ticket's PDF download); the rest, when the event switched it on.
+  return (event.signupScreenDesign === NAIL_FEST_DESIGN || event.theme === "NAIL_FEST_2027") && hasNailFestAsistire(event);
 }
 
 /** The event's part: the invitation for a colleague, and whether its entry is free. */
@@ -31,7 +33,8 @@ export async function nailFestSignupScreen(event: Event, timezone: string): Prom
 /** Hers: her page to make her «Asistiré» image — or nothing, if it can't be signed. */
 export function nailFestSignupResult(registrationId: string): NailFestSignupResult | undefined {
   try {
-    return { asistire: asistireUrl(registrationId) };
+    // Her ticket's PDF: the same signed link WhatsApp's document send uses (/api/ticket-pdf/[token]).
+    return { asistire: asistireUrl(registrationId), ticketPdf: `/api/ticket-pdf/${issueQrToken(registrationId)}` };
   } catch (err) {
     console.error("register: Nail Fest's screen after signing up", err);
     return undefined;

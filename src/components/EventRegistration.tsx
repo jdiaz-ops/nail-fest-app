@@ -673,6 +673,7 @@ export default function EventRegistration({
                   whatsapp={whatsappTicketLinkSent && Boolean(submittedPhone)}
                   displayFont={fraunces.className}
                   inAppBrowser={inAppBrowser}
+                  nf27={nf27}
                   onClose={closeModal}
                 />
               )}
