@@ -1,6 +1,6 @@
 import { htmlToPlainText } from "@/lib/email/templates";
 import { ticketCube } from "./confirmationEmail27";
-import { isolateTicketTag, TICKET_TAG, ticketCards, ticketLines, type OrderTickets } from "./eventTickets";
+import { isolateTicketTag, TICKET_TAG, WHEN_TAG, ticketCards, ticketLines, type OrderTickets } from "./eventTickets";
 import { BG, FONTS, GREY, INK, LINE, MINT, MINT_LINE, MINT_TEXT, PAGE, PEACH_SOFT, PINK, TEAL_DEEP, TEAL_INK, band, button, display, esc, eventHeading, sans, table, type EventHeading } from "./confirmationEmail";
 
 // Nail Fest's design for an event's emails (Correos del evento, 2026-10-30,
@@ -38,6 +38,8 @@ export interface NailFestEventEmailFrame {
   /** The «Asistiré» template, empty, for her card. */
   asistireImage: string;
   site: { url: string; host: string };
+  /** The event's days with their hours and its place, for «{{CUANDO_Y_DONDE}}» (eventEmailFrame.ts). */
+  when?: { days: [string, string][]; venue: { name: string | null; address: string | null } };
   /** Nail Fest 2027's look (approved 2026-12-12): its header picture and the fichas strip; none: the usual design. */
   nf27?: { header: { url: string; width: number; height: number } | null; strip: string };
 }
@@ -238,7 +240,7 @@ function isBanner(b: Block, banner: string | null): boolean {
 }
 
 /** Its body, ordered, in cards: what comes after each horizontal line is a card of its own. */
-export function designedSections(bodyHtml: string, banner: string | null = null, tickets: string | null = null): Section[] {
+export function designedSections(bodyHtml: string, banner: string | null = null, tickets: string | null = null, whenModule: string | null = null): Section[] {
   const sections: Section[] = [{ title: null, parts: [] }];
   // What the last line was (a row lets the next plain lines line up with it), and how many rows its card has.
   const last = { kind: "other" as Kind, rows: 0, from: -1 };
@@ -294,6 +296,11 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
     // «{{BOLETA}}» on its line (eventTickets.ts' isolateTicketTag): her tickets' cards.
     if (words === TICKET_TAG) {
       if (tickets) push(tickets);
+      continue;
+    }
+    // «{{CUANDO_Y_DONDE}}» on its line: the event's days, hours and place as a module.
+    if (words === WHEN_TAG) {
+      if (whenModule) push(whenModule);
       continue;
     }
     // A section's first line, short and ending in «:», titles its card.
@@ -384,6 +391,42 @@ function header27Html(frame: NailFestEventEmailFrame): string {
 /** The band under the header, in Nail Fest 2027's turquoise. */
 const band27 = (html: string) => `<tr><td align="center" style="padding:12px 18px;background:#7adde2;border-top:3px solid ${PL};border-bottom:3px solid ${PL};${F(21, 700, PL)}">${html}</td></tr>`;
 
+/** The same in words, for the email's text. */
+function whenLines(frame: NailFestEventEmailFrame): string {
+  const w = frame.when;
+  if (!w) return "";
+  return ["CUÁNDO Y DÓNDE", ...w.days.map(([d, h]) => `${d}: ${h}`), ...(w.venue.name || w.venue.address ? [`Lugar: ${[w.venue.name, w.venue.address].filter(Boolean).join(", ")}`] : [])].join("\n");
+}
+
+/** «Cuándo y dónde» (approved proposal 3, 2026-12-12): a card like «Asistiré»'s — the days with their hours side by side, the place under. */
+function whenModule(frame: NailFestEventEmailFrame): string {
+  const w = frame.when;
+  if (!w || (!w.days.length && !w.venue.name && !w.venue.address)) return "";
+  const place = w.venue.name || w.venue.address;
+  if (!look27) {
+    // The other designs: a mint card in words.
+    const lines = [...w.days.map(([d, h]) => `<b>${esc(d)}:</b> ${esc(h)}`), ...(place ? [`<b>Lugar:</b> ${esc([w.venue.name, w.venue.address].filter(Boolean).join(" · "))}`] : [])];
+    return `<div style="margin:8px 0 16px;padding:14px 16px;background:${MINT};border:1px solid ${MINT_LINE};border-radius:14px;${F(15, 400, textc(), "line-height:1.6;")}">${lines.join("<br>")}</div>`;
+  }
+  const dayBox = ([label, hours]: [string, string]) => {
+    const m = /^(\S+)\s+(\d{1,2})/.exec(label.trim());
+    const dow = (m?.[1] ?? label).slice(0, 3).toUpperCase();
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#ffffff;border:3px solid ${PL};border-radius:18px;"><tr><td align="center" style="padding:14px 8px 12px;">
+<table role="presentation" width="54" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:54px;margin:0 auto;background:#f3d946;border:3px solid ${PL};border-radius:15px;box-shadow:3px 3px 0 ${PL};"><tr><td align="center" style="padding:6px 0 5px;${F(22, 700, PL, "line-height:1;")}">${esc(m?.[2] ?? "")}<div style="${F(10, 700, PL, "letter-spacing:0.06em;line-height:1.3;")}">${esc(dow)}</div></td></tr></table>
+<div style="margin-top:8px;${F(18, 700, PL, "line-height:1.2;")}">${esc((m ? `${m[1]!.charAt(0).toUpperCase()}${m[1]!.slice(1)} ${m[2]}` : label))}</div>
+<div style="margin-top:2px;${F(14.5, 400, PL, "line-height:1.3;")}">${esc(hours)}</div>
+</td></tr></table>`;
+  };
+  const cells = w.days.length === 2
+    ? `<tr><td width="50%" valign="top" style="padding:0 5px 0 0;">${dayBox(w.days[0]!)}</td><td width="50%" valign="top" style="padding:0 0 0 5px;">${dayBox(w.days[1]!)}</td></tr>`
+    : w.days.map((d, i) => `<tr><td style="padding:${i ? 10 : 0}px 0 0;">${dayBox(d)}</td></tr>`).join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:10px 0 16px;background:#dff6f7;border:3px solid ${PL};border-radius:22px;"><tr><td align="center" style="padding:22px 18px;">
+<div style="${DIS(24)}">Cuándo y dónde</div>
+${w.days.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:14px 0 14px;">${cells}</table>` : ""}
+${place ? `<div style="${F(17, 700, PL, "line-height:1.3;")}">&#128205; ${esc(w.venue.name ?? w.venue.address ?? "")}</div>${w.venue.name && w.venue.address ? `<div style="margin-top:2px;${F(14.5, 400, PL, "line-height:1.3;")}">${esc(w.venue.address)}</div>` : ""}` : ""}
+</td></tr></table>`;
+}
+
 /** Her tickets as Nail Fest 2027's big-QR cards, each with its PDF link. */
 function cubes27(tickets: OrderTickets): string {
   return tickets.list
@@ -396,8 +439,8 @@ const pdfLinks27 = (tickets: OrderTickets) => tickets.list.map((t) => (t.qrImage
 
 function buildEventEmail(frame: NailFestEventEmailFrame, mail: NailFestEventEmailContent): { subject: string; text: string; html: string } {
   const tickets = mail.tickets?.list.length ? mail.tickets : null;
-  const sections = designedSections(isolateTicketTag(mail.bodyHtml), mail.banner, tickets ? (look27 ? cubes27(tickets) : ticketCards(tickets, frame.eventName)) : null);
-  const preheader = textOf(mail.bodyHtml.split(TICKET_TAG).join("")).slice(0, 110);
+  const sections = designedSections(isolateTicketTag(mail.bodyHtml), mail.banner, tickets ? (look27 ? cubes27(tickets) : ticketCards(tickets, frame.eventName)) : null, whenModule(frame) || null);
+  const preheader = textOf(mail.bodyHtml.split(TICKET_TAG).join("").split(WHEN_TAG).join("")).slice(0, 110);
   const cards = (list: Section[]) =>
     list
       .map((s) =>
@@ -496,10 +539,14 @@ Donde se reúne el mundo de las uñas<br>
   `background:${PAGE};`
 )}
 </body>
-</html>`.split(TICKET_TAG).join("");
+</html>`.split(TICKET_TAG).join("").split(WHEN_TAG).join("");
 
   const text = [
-    htmlToPlainText(mail.bodyHtml).split(TICKET_TAG).join(tickets ? ticketLines(tickets) : ""),
+    htmlToPlainText(mail.bodyHtml)
+      .split(TICKET_TAG)
+      .join(tickets ? ticketLines(tickets) : "")
+      .split(WHEN_TAG)
+      .join(whenLines(frame)),
     ...(mail.asistire ? [`¡CUÉNTALE A TODOS QUE VAS!\nSube una foto tuya y te armamos tu imagen «Asistiré»: ${mail.asistire}`] : []),
     ...(mail.colega ? [`¿VAS CON UNA COLEGA?\nCompártele el enlace para que se inscriba: ${frame.share.url}`] : []),
     ...(frame.helpUrl ? [`¿Dudas? Escríbenos por WhatsApp: ${frame.helpUrl}`] : []),

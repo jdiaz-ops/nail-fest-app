@@ -183,3 +183,23 @@ describe("Nail Fest 2027's look", () => {
   });
 });
 
+
+describe("«{{CUANDO_Y_DONDE}}»", () => {
+  const when = { days: [["Sábado 27", "10:00 a. m. a 6:00 p. m."], ["Domingo 28", "10:00 a. m. a 5:00 p. m."]] as [string, string][], venue: { name: "Cámara Comercio Bogotá - Sede Ciudad Salitre", address: "Avenida El Dorado Nro. 68D-35" } };
+  const body = "<p>Antes</p><p>{{CUANDO_Y_DONDE}}</p><p>Después</p>";
+  it("puts the event's days, hours and place where it's written — as a card in 2027's look, in words in the others", () => {
+    const a = nailFestEventEmail({ ...FRAME, when, nf27: { header: null, strip: "https://nailfest.lat/nailfest2027/correo-tira.png" } }, { ...mail, bodyHtml: body, banner: null });
+    expect(a.html).toContain("Cuándo y dónde");
+    expect(a.html).toContain("10:00 a. m. a 6:00 p. m.");
+    expect(a.html).toContain("Cámara Comercio Bogotá - Sede Ciudad Salitre");
+    expect(a.html).not.toContain("{{CUANDO_Y_DONDE}}");
+    expect(a.text).toContain("Domingo 28: 10:00 a. m. a 5:00 p. m.");
+    const b = nailFestEventEmail({ ...FRAME, when }, { ...mail, bodyHtml: body, banner: null });
+    expect(b.html).toContain("Sábado 27:");
+    expect(b.html).not.toContain("{{CUANDO_Y_DONDE}}");
+  });
+  it("without the event's data it leaves nothing", () => {
+    const { html } = nailFestEventEmail(FRAME, { ...mail, bodyHtml: body, banner: null });
+    expect(html).not.toContain("CUANDO_Y_DONDE");
+  });
+});

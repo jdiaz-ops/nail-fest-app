@@ -349,6 +349,15 @@ export default function EventBroadcastComposer({
                 + Insertar boleta
               </button>
             )}
+            {!imparables && (
+              <button
+                type="button"
+                onClick={() => editorRef.current?.insertAtCursor("{{CUANDO_Y_DONDE}}")}
+                style={{ fontSize: 12, padding: "4px 10px", borderRadius: 999, border: "1px solid #e3e1dc", background: "#fff", cursor: "pointer" }}
+              >
+                + Insertar cuándo y dónde
+              </button>
+            )}
           </div>
           <p style={{ fontSize: 11, color: "#8a8478", margin: "4px 0 0" }}>
             {imparables
@@ -358,6 +367,8 @@ export default function EventBroadcastComposer({
           {!imparables && (
             <p style={{ fontSize: 11, color: "#8a8478", margin: "2px 0 0" }}>
               {"{{BOLETA}}"}: en ese lugar, cada persona ve su boleta con su código QR, y la de su acompañante si tiene. Ponla en una línea sola.
+              <br />
+              {"{{CUANDO_Y_DONDE}}"}: en ese lugar salen los días del evento con sus horarios y la sede, tal como están en el evento (si cambian allá, cambian aquí). Ponla en una línea sola; funciona con el diseño Nail Fest encendido.
             </p>
           )}
         </div>

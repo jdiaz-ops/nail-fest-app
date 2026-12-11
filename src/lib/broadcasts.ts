@@ -15,7 +15,7 @@ import { asistireFor, bannerOf, nailFestEventEmailFrame, usesNailFestEventEmail 
 import { activeEventEmailDesign, IMPARABLES_EMAIL_DESIGN } from "@/lib/eventEmailDesign";
 import { imparablesEventEmail } from "@/lib/imparables/eventEmail";
 import { imparablesBlocksFor, imparablesEventEmailFrame } from "@/lib/imparables/eventEmailFrame";
-import { orderTickets, TICKET_TAG, ticketCards, withTickets } from "@/lib/nailfest/eventTickets";
+import { orderTickets, TICKET_TAG, WHEN_TAG, ticketCards, withTickets } from "@/lib/nailfest/eventTickets";
 import { confirmationCodeFor } from "@/lib/ticket";
 import { getOrgSettings } from "@/lib/settings";
 import { publishChunkContinuation, scheduleEventBroadcastSend, scheduleAutoRetry, AUTO_RETRY_DELAYS_SECONDS, QSTASH_MAX_DELAY_MS, QSTASH_GRACE_MS, CHUNK_WATCHDOG_SECONDS, CHUNK_LOCK_SECONDS } from "@/lib/qstash";
@@ -261,7 +261,7 @@ export async function sendEventBroadcast(
               })
             : broadcastEmailHtml({
                 subject: broadcast.subject,
-                bodyHtml: withTickets(withReviewLink, tickets?.list.length ? ticketCards(tickets, publicEventName(broadcast.event!)) : ""),
+                bodyHtml: withTickets(withReviewLink.split(WHEN_TAG).join(""), tickets?.list.length ? ticketCards(tickets, publicEventName(broadcast.event!)) : ""),
               });
           try {
             const result = await emailProvider.sendTransactional({

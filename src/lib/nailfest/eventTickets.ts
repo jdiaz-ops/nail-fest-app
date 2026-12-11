@@ -8,6 +8,8 @@ import { ticketCard, type NailFestTicket } from "./confirmationEmail";
 // Without a ticket (no QR yet), nothing there.
 
 export const TICKET_TAG = "{{BOLETA}}";
+/** «{{CUANDO_Y_DONDE}}» (2026-12-12): the event's days with their hours and its place, as a module (eventEmail.ts). */
+export const WHEN_TAG = "{{CUANDO_Y_DONDE}}";
 
 export interface OrderTickets {
   /** Hers first, then her companions'. */
@@ -61,13 +63,18 @@ export function ticketLines(tickets: OrderTickets): string {
 
 const words = (html: string) => html.replace(/<[^>]+>|&nbsp;/g, "").trim();
 
-/** A body with its tag on a paragraph of its own, whatever was written around it staying before and after. */
-export function isolateTicketTag(bodyHtml: string): string {
-  if (!bodyHtml.includes(TICKET_TAG)) return bodyHtml;
-  return bodyHtml.replace(/<p\b([^>]*)>((?:(?!<\/p>)[\s\S])*?)\{\{BOLETA\}\}((?:(?!<\/p>)[\s\S])*?)<\/p>/g, (_, attrs: string, before: string, after: string) => {
+const TAG_RE = (tag: string) => new RegExp(`<p\\b([^>]*)>((?:(?!<\\/p>)[\\s\\S])*?)${tag.replace(/[{}]/g, "\\$&")}((?:(?!<\\/p>)[\\s\\S])*?)<\\/p>`, "g");
+function isolate(bodyHtml: string, tag: string): string {
+  if (!bodyHtml.includes(tag)) return bodyHtml;
+  return bodyHtml.replace(TAG_RE(tag), (_, attrs: string, before: string, after: string) => {
     const trim = (html: string) => html.replace(/^(?:\s|&nbsp;|<br\s*\/?>)+|(?:\s|&nbsp;|<br\s*\/?>)+$/g, "");
-    return `${words(before) ? `<p${attrs}>${trim(before)}</p>` : ""}<p>${TICKET_TAG}</p>${words(after) ? `<p${attrs}>${trim(after)}</p>` : ""}`;
+    return `${words(before) ? `<p${attrs}>${trim(before)}</p>` : ""}<p>${tag}</p>${words(after) ? `<p${attrs}>${trim(after)}</p>` : ""}`;
   });
+}
+
+/** A body with its tags («{{BOLETA}}», «{{CUANDO_Y_DONDE}}») on a paragraph of their own, whatever was written around them staying before and after. */
+export function isolateTicketTag(bodyHtml: string): string {
+  return isolate(isolate(bodyHtml, TICKET_TAG), WHEN_TAG);
 }
 
 /** A body with her cards where its tag is (on its own line or not), or without the tag when there are none. */

@@ -7,7 +7,7 @@ import { sanitizeEventDescription } from "@/lib/sanitizeHtml";
 import { REVIEW_LINK_TAG } from "@/lib/reviews";
 import { probeImageDimensions } from "@/lib/imageDimensions";
 import { asistireSampleUrl, asistireUrl } from "@/lib/imparables/asistire";
-import { defaultNailFestShareText, NAIL_FEST_DESIGN } from "./confirmation";
+import { defaultNailFestShareText, eventDays, NAIL_FEST_DESIGN } from "./confirmation";
 import { hasNailFestAsistire } from "./asistire";
 import { eventHeadingOf } from "./titleLettering";
 import { header27Image } from "./header27";
@@ -43,6 +43,7 @@ export async function nailFestEventEmailFrame(event: Event): Promise<NailFestEve
     eventName: publicEventName(event),
     heading: eventHeadingOf(base, { name: publicEventName(event), startsAt: event.startsAt, endsAt: event.endsAt }, orgSettings.timezone, orgSettings.language),
     venue: event.venueName?.trim() || null,
+    when: { days: eventDays(event, orgSettings.timezone), venue: { name: event.venueName?.trim() || null, address: event.venueAddress?.trim() || null } },
     share: { url: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${page.toString()}`)}`, free: paid === 0 },
     helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
     instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
