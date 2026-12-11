@@ -504,7 +504,7 @@ export default function RegistrationForm({
               {/* Free text for everyone — no Colombian city suggestions (they
                   read as "this is only for Colombians"). Spelling variants
                   get merged afterwards in /admin/crm/ciudades. */}
-              <input id="field_city" name="field_city" required={city.required} autoComplete="address-level2" placeholder="Ej: Cúcuta, San Cristóbal…" />
+              <input id="field_city" name="field_city" required={city.required} autoComplete="address-level2" placeholder="Ej: Bogotá, Cali, Barranquilla…" />
             </div>
           )}
         </Row>
