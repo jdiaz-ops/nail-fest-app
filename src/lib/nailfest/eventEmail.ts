@@ -212,18 +212,12 @@ const TEXT = "#2b2d33";
 
 /** Two columns: the emoji (or nothing, for the lines under it) and its words. */
 function row(emoji: string, words: string, size: number, extra = ""): string {
-  if (look27) {
-    // A lilac row with its emoji on a yellow tile (the lines under an emoji line up with its words).
-    const tile = emoji
-      ? `<table role="presentation" width="42" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:42px;background:#f3d946;border:3px solid ${PL};border-radius:13px;"><tr><td align="center" style="padding:8px 0;font-size:19px;line-height:1;">${emoji}</td></tr></table>`
-      : "&nbsp;";
-    return table(
-      `<tr><td width="56" valign="middle" style="width:56px;padding:12px 0 12px 14px;">${tile}</td><td valign="middle" style="padding:12px 14px 12px 6px;${F(size, 400, PL, "line-height:1.45;")}">${inline(words)}</td></tr>`,
-      `margin:0 0 10px;background:#fbf1fa;border:3px solid ${PL};border-radius:18px;${extra}`
-    );
-  }
+  // Nail Fest 2027: no box per line (an email full of emoji lines turned into a stack of boxes) — the emoji a little bigger in its own
+  // column, the words in plum; only the ⚠️ box (below) and the section cards frame anything.
+  const emojiW = look27 ? 34 : 28;
+  const emojiSize = look27 ? size + 5 : size + 1;
   return table(
-    `<tr><td width="28" valign="top" style="width:28px;padding:0;font-size:${size + 1}px;line-height:1.45;">${emoji || "&nbsp;"}</td><td valign="top" style="padding:0;${F(size, 400, textc(), "line-height:1.55;")}">${inline(words)}</td></tr>`,
+    `<tr><td width="${emojiW}" valign="top" style="width:${emojiW}px;padding:0;font-size:${emojiSize}px;line-height:1.35;">${emoji || "&nbsp;"}</td><td valign="top" style="padding:0;${F(size, 400, textc(), "line-height:1.55;")}">${inline(words)}</td></tr>`,
     `margin:0 0 10px;${extra}`
   );
 }
@@ -247,10 +241,10 @@ function isBanner(b: Block, banner: string | null): boolean {
 export function designedSections(bodyHtml: string, banner: string | null = null, tickets: string | null = null): Section[] {
   const sections: Section[] = [{ title: null, parts: [] }];
   // What the last line was (a row lets the next plain lines line up with it), and how many rows its card has.
-  const last = { kind: "other" as Kind, rows: 0 };
+  const last = { kind: "other" as Kind, rows: 0, from: -1 };
   // A paragraph's lines become blocks of their own.
-  const blocks = topBlocks(bodyHtml).flatMap((b) =>
-    b.tag === "p" ? paragraphLines(b.inner).map((inner) => ({ ...b, inner, outer: `<p${b.attrs}>${inner}</p>` })) : [b]
+  const blocks = topBlocks(bodyHtml).flatMap((b, n) =>
+    b.tag === "p" ? paragraphLines(b.inner).map((inner) => ({ ...b, inner, outer: `<p${b.attrs}>${inner}</p>`, from: n })) : [{ ...b, from: -2 - n }]
   );
   const first = blocks.findIndex((b) => b.tag !== "p" || textOf(b.inner) || /<img\b/i.test(b.inner));
   for (let i = 0; i < blocks.length; i++) {
@@ -320,12 +314,13 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
         const takesNext = textOf(lead.rest).length <= 40 && textOf(lead.rest).endsWith(":") && nextWords && !leadingEmoji(next!.inner) && !nextWords.endsWith(":");
         const more = takesNext ? row("", next!.inner, size) : "";
         if (takesNext) i++;
-        push(table(`<tr><td style="padding:12px 14px 2px;">${row(lead.emoji, lead.rest, size)}${more}</td></tr>`, `margin:6px 0 14px;background:${PEACH_SOFT};border:1px solid #ffd9c6;border-radius:14px;`), "warn");
+        push(table(`<tr><td style="padding:12px 14px 2px;">${row(lead.emoji, lead.rest, size)}${more}</td></tr>`, look27 ? `margin:6px 0 14px;background:#fbf1fa;border:3px solid ${PL};border-radius:16px;` : `margin:6px 0 14px;background:${PEACH_SOFT};border:1px solid #ffd9c6;border-radius:14px;`), "warn");
       } else {
         // In a titled card, its rows apart by a thin line — questions and their answers.
         const apart = faq && last.rows > 0 ? `border-top:1px solid ${MINT_LINE};padding-top:12px;` : "";
         push(row(lead.emoji, lead.rest, size, apart), "row");
         last.rows++;
+        last.from = b.from;
       }
       continue;
     }
@@ -344,7 +339,8 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
       }
     }
     // Right under a row, its words line up with the row's.
-    if (last.kind === "row") {
+    // (Nail Fest 2027: only the lines of the same paragraph — a paragraph of its own after an emoji line is its own.)
+    if (last.kind === "row" && (!look27 || last.from === b.from)) {
       push(row("", inner, faq ? 14 : size), "row");
       continue;
     }
