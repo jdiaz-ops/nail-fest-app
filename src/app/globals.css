@@ -9895,3 +9895,10 @@ body:has(.imp.nf) {
 @media (max-width: 899px) {
   .nf27 .event-hero-date-days { font-size: 58px; }
 }
+/* The bordered venue card and the sidebar card used to touch: air between the hero and the body, and the sidebar in
+   the same heavy outline as the rest. */
+.nf27 .event-page-body { margin-top: 32px; }
+.nf27 .event-page-sidebar-card { border: 3px solid #5c3c5c; border-radius: 22px; box-shadow: 6px 6px 0 #5c3c5c; }
+@media (min-width: 900px) {
+  .nf27 .event-page-sidebar { top: 28px; }
+}
