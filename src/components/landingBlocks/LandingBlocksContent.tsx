@@ -54,15 +54,54 @@ function Nf27Venue({ block, venue, title }: { block: Extract<LandingBlock, { typ
           <div className="nf27-venue-text">
             {venue.name && <strong>{venue.name}</strong>}
             {venue.address && <span>{venue.address}</span>}
-            {block.mapsUrl && (
-              <a href={block.mapsUrl} target="_blank" rel="noopener noreferrer" className="landing-venue-link">
-                Ver en Google Maps
-              </a>
-            )}
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+// Nail Fest 2027 «Demostraciones en Vivo» (approved mockup 2): the section title in the new style, then one framed band per day
+// (date tile + day name + the day's carousel). The blocks are recognised by their text, so nothing changes if they don't match.
+const plain = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const DAY_RE = /^(s[áa]bado|domingo)\s+(\d{1,2})\b/i;
+function dayLabelOf(b: LandingBlock | undefined): string | null {
+  if (!b) return null;
+  const t = b.type === "text" ? plain(b.html) : b.type === "heading" ? plain(b.title) : "";
+  return t && t.length < 60 && DAY_RE.test(t) ? t : null;
+}
+function Nf27SecHead({ title }: { title: string }) {
+  return (
+    <div className="nf27-sechead">
+      <div className="nf27-sechead-text">
+        <h2 className="landing-section-title">{title}</h2>
+        <svg className="nf27-sechead-wave" viewBox="0 0 220 14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 7q9-10 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" />
+        </svg>
+      </div>
+      <div className="nf27-sechead-tiles" aria-hidden="true">
+        {(["estrellas", "flores", "aros"] as const).map((t) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+        ))}
+      </div>
+    </div>
+  );
+}
+function Nf27Day({ label, gallery }: { label: string; gallery: Extract<LandingBlock, { type: "gallery" }> }) {
+  const m = DAY_RE.exec(label)!;
+  const sat = /^s/i.test(m[1] ?? "");
+  return (
+    <section className={`nf27-day nf27-day--${sat ? "sat" : "sun"}`}>
+      <header className="nf27-day-head">
+        <span className="nf27-day-tile" aria-hidden="true">
+          <b>{m[2] ?? ""}</b>
+          <i>{sat ? "SÁB" : "DOM"}</i>
+        </span>
+        <h3 className="nf27-day-title">{label}</h3>
+      </header>
+      <GalleryGrid layout="carousel" items={gallery.items} showFirst={0} zoom={gallery.zoom} moreLabel="" />
+    </section>
   );
 }
 
@@ -98,17 +137,19 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
               </div>
             );
 
-          case "text":
-            // Sanitized server-side before storage (lib/events.ts, same
-            // sanitizeEventDescription as the plain `description` field)
-            // — this is what renders it safely on an unauthenticated
-            // public page. Reuses .event-description's own styling for
-            // headings/lists/images so a text block looks identical to
-            // the classic description editor's output.
-            return block.html ? (
-              <div key={i} className="event-description" dangerouslySetInnerHTML={{ __html: block.html }} />
-            ) : null;
-
+          case "text": {
+            if (nf27) {
+              const nextB = blocks[i + 1];
+              const label = dayLabelOf(block);
+              if (label && nextB && nextB.type === "gallery" && nextB.layout === "carousel" && nextB.items.length > 0) {
+                skip.add(i + 1);
+                return <Nf27Day key={i} label={label} gallery={nextB} />;
+              }
+              const t = plain(block.html ?? "");
+              if (/^demostraci/i.test(t) && t.length < 40 && dayLabelOf(blocks[i + 1])) return <Nf27SecHead key={i} title={t} />;
+            }
+            return block.html ? <div key={i} className="event-description" dangerouslySetInnerHTML={{ __html: block.html }} /> : null;
+          }
           case "image":
             return block.url ? (
               <figure key={i} className={`landing-block-image${block.desktopUrl ? " landing-block-image--duo" : ""}`}>
@@ -198,6 +239,15 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
           }
 
           case "heading": {
+            if (nf27) {
+              const nb = blocks[i + 1];
+              const label = dayLabelOf(block);
+              if (label && nb && nb.type === "gallery" && nb.layout === "carousel" && nb.items.length > 0) {
+                skip.add(i + 1);
+                return <Nf27Day key={i} label={label} gallery={nb} />;
+              }
+              if (/^demostraci/i.test(block.title) && block.title.length < 40 && dayLabelOf(blocks[i + 1])) return <Nf27SecHead key={i} title={block.title} />;
+            }
             // Nail Fest 2027: a heading followed by a photo is one piece — the photo beside a mosaic panel holding the title.
             const next = blocks[i + 1];
             // Nail Fest 2027, «Invitado Especial» (approved mockup 2): heading + photo (+ the text after it) as one lilac card.
