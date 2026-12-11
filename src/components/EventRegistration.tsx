@@ -221,7 +221,9 @@ export default function EventRegistration({
     const main = heroCta && heroCta.offsetParent !== null ? heroCta : inline;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) visible.set(entry.target, entry.isIntersecting);
-      const passed = main === heroCta ? main.getBoundingClientRect().bottom < 0 : true;
+      // Desktop only: never at load, only once the main button has gone off the top. (Mobile keeps its usual behavior.)
+      const desktop = window.matchMedia("(min-width: 900px)").matches;
+      const passed = nf27 && desktop ? main.getBoundingClientRect().bottom < 0 : true;
       setShowFloating(!visible.get(main) && passed && !(closing && visible.get(closing)));
     });
     observer.observe(main);
