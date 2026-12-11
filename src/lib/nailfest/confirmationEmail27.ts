@@ -4,6 +4,8 @@ import type { NailFestConfirmation, NailFestTicket } from "./confirmationEmail";
 // the header as the event's page writes it). Tables and inline styles like the other one; the header's words are one
 // picture (header27.ts), the fichas strip, the tiles and the wave are pictures in /public/nailfest2027.
 
+/** The color around the email in the inbox (Nail Fest 2027): the light turquoise; change it here for both its emails. */
+export const MAIL_BG_27 = "#dff6f7";
 const PL = "#5c3c5c";
 const PINK = "#df6490";
 const YELLOW = "#f3d946";
@@ -91,14 +93,14 @@ export function nailFestConfirmationEmail27(c: NailFestConfirmation): { html: st
 <title>${esc(hello)}</title>
 ${FONTS}
 <style>
-body{margin:0;padding:0;background:#ece6ec;-webkit-text-size-adjust:100%;}
+body{margin:0;padding:0;background:${MAIL_BG_27};-webkit-text-size-adjust:100%;}
 a{color:inherit;}
 a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important;}
 @media (max-width:620px){.px{padding-left:18px!important;padding-right:18px!important;}}
 </style>
 </head>
-<body style="margin:0;padding:0;background:#ece6ec;">
-<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#ece6ec;">${esc(preheader)}${"&#847;&zwnj;&nbsp;".repeat(60)}</div>
+<body style="margin:0;padding:0;background:${MAIL_BG_27};">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:${MAIL_BG_27};">${esc(preheader)}${"&#847;&zwnj;&nbsp;".repeat(60)}</div>
 ${tbl(
   `<tr><td align="center" style="padding:16px 6px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:3px solid ${PL};border-radius:26px;overflow:hidden;border-collapse:separate;">
@@ -124,7 +126,7 @@ ${colega}
 <tr><td class="px" align="center" style="padding:30px 30px 28px;${f(14, 400, PL, "line-height:1.7;")}">Donde se reúne el mundo de las uñas<br><span style="font-size:12px;">Recibes este correo porque te inscribiste a ${esc(c.eventName)} · <a href="${esc(c.site.url)}" style="color:${PL};">${esc(c.site.host)}</a></span></td></tr>
 </table>
 </td></tr>`,
-  `background:#ece6ec;`
+  `background:${MAIL_BG_27};`
 )}
 </body>
 </html>`;

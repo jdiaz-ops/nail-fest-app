@@ -1,5 +1,5 @@
 import { htmlToPlainText } from "@/lib/email/templates";
-import { ticketCube } from "./confirmationEmail27";
+import { MAIL_BG_27, ticketCube } from "./confirmationEmail27";
 import { isolateTicketTag, TICKET_TAG, WHEN_TAG, ticketCards, ticketLines, type OrderTickets } from "./eventTickets";
 import { BG, FONTS, GREY, INK, LINE, MINT, MINT_LINE, MINT_TEXT, PAGE, PEACH_SOFT, PINK, TEAL_DEEP, TEAL_INK, band, button, display, esc, eventHeading, sans, table, type EventHeading } from "./confirmationEmail";
 
@@ -508,12 +508,12 @@ ${BTN(frame.share.url, "Compartir por WhatsApp", `background:#ffffff;color:${TEA
 ${FONTS}
 ${look27 ? `<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&amp;display=swap" rel="stylesheet">` : ""}
 <style>
-body{margin:0;padding:0;background:${PAGE};-webkit-text-size-adjust:100%;}
+body{margin:0;padding:0;background:${look27 ? MAIL_BG_27 : PAGE};-webkit-text-size-adjust:100%;}
 a{color:inherit;}
 </style>
 </head>
-<body style="margin:0;padding:0;background:${look27 ? "#ece6ec" : PAGE};">
-<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:${PAGE};">${esc(preheader)}</div>
+<body style="margin:0;padding:0;background:${look27 ? MAIL_BG_27 : PAGE};">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:${look27 ? MAIL_BG_27 : PAGE};">${esc(preheader)}</div>
 ${table(
   `<tr><td align="center" style="padding:16px 6px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;${look27 ? `background:#ffffff;border:3px solid ${PL};border-radius:26px;` : `background:${BG};border-radius:20px;`}overflow:hidden;border-collapse:separate;">
@@ -536,7 +536,7 @@ Donde se reúne el mundo de las uñas<br>
 </td></tr>`}
 </table>
 </td></tr>`,
-  `background:${PAGE};`
+  `background:${look27 ? MAIL_BG_27 : PAGE};`
 )}
 </body>
 </html>`.split(TICKET_TAG).join("").split(WHEN_TAG).join("");
