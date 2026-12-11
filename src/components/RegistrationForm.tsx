@@ -365,7 +365,8 @@ export default function RegistrationForm({
   const cedula = byKey(questions, "cedula");
   const city = byKey(questions, "city");
   const profession = byKey(questions, "profession");
-  const customQuestions = questions.filter((q) => !q.locked);
+  // Nail Fest 2027 no longer asks for the Instagram/TikTok (optional, so the server takes it empty).
+  const customQuestions = questions.filter((q) => !q.locked && !(nf27 && q.key === "instagram"));
 
   const identityFields = (
     <>
