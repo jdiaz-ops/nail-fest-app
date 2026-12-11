@@ -27,7 +27,6 @@ import { parseLandingBlocks } from "@/lib/landingBlocks/types";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { getCurrentUser } from "@/lib/auth/session";
 import { zonedTimeToUtc } from "@/lib/dateFormat";
-import Nf27HeroCta from "@/components/nailfest2027/Nf27HeroCta";
 import { Nf27Fonts, Nf27Footer, Nf27Hero } from "@/components/nailfest2027/Nf27Hero";
 import ImparablesPage from "@/components/imparables/ImparablesPage";
 import { imparablesPageData } from "@/lib/imparables/page";
@@ -311,7 +310,6 @@ export default async function EventLandingPage({
             </span>
           </p>
           </div>
-          {nf27 && <Nf27HeroCta label={ctaLabel(event, paid, DEFAULT_REGISTER_BUTTON_LABEL)} note={event.ctaNote} />}
           </div>
           {event.subtitle && (
             // Sanitized server-side (lib/sanitizeHtml.ts) before storage,

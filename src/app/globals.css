@@ -10295,8 +10295,6 @@ body:has(.nf27) { overflow-x: clip; }
     padding: 16px 30px; border-radius: 999px; border: 3px solid #5c3c5c; box-shadow: 5px 5px 0 #5c3c5c; cursor: pointer;
   }
   .nf27-hero-cta p { margin: 0; font-size: 16px; line-height: 1.4; }
-  /* the inline button of the content column is replaced by the one above; the note goes with it */
-  .nf27 .event-inline-cta { display: none; }
   .nf27 .event-page-subtitle { max-width: 760px; font-size: 20px; line-height: 1.6; }
   /* gallery: four cards that fill the width */
   .nf27 .event-gallery-carousel-item { width: calc((100% - 30px) / 4); }
