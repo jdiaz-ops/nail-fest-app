@@ -4,6 +4,7 @@ import { publicEventName } from "@/lib/eventDisplayName";
 import { ASISTIRE_UTM } from "@/lib/imparables/asistire";
 import type { NailFestAsistireTexts } from "@/components/nailfest/asistireArt";
 import { longDates } from "./confirmation";
+import { formatHeroDate } from "@/lib/eventHeroDate";
 
 // Nail Fest's «Asistiré» for its events at a place (2026-10-30): the same
 // page and signed links as Manicuristas Imparables' (lib/imparables/
@@ -36,7 +37,9 @@ export async function nailFestAsistire(event: Event, timezone: string): Promise<
       date,
       place: [venue, city].filter(Boolean).join(" · "),
       invite: paid ? "Consigue tu entrada en " : "Inscríbete gratis en ",
-      link,
+      // Nail Fest 2027 writes only the site (nailfest.lat) on its image, and the days as its page does.
+      link: event.theme === "NAIL_FEST_2027" ? new URL(base).host.replace(/^www\./, "") : link,
+      ...(event.theme === "NAIL_FEST_2027" ? { hero: formatHeroDate(event.startsAt, event.endsAt ?? null, timezone, "es") } : {}),
     },
     linkHref: href.toString(),
   };

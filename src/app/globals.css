@@ -10426,3 +10426,16 @@ body:has(.nf27) { overflow-x: clip; }
 .nf-ok--27 .nf-ok-close { border: 0; background: transparent; text-decoration: underline; color: #5c3c5c; font-size: 16px; }
 @media (max-width: 640px) { .nf-ok--27 .nf-ok-h { font-size: 26px; } .nf27-ok-strip { margin: -14px -14px 18px; height: 44px; } }
 .nf-ok--27 .nf-ok-brand { display: none; }
+
+/* «Asistiré» in Nail Fest 2027 (approved 2026-12-12, proposal 1): the fichas strip, Amaranth, plum and yellow. */
+.imp.nf27as { --imp-display: var(--nf27-display); --imp-body: var(--nf27-display); color: #5c3c5c; }
+.imp.nf27as .nf27as-strip { margin: 0; height: 44px; border-bottom: 3px solid #5c3c5c; }
+.imp.nf27as .nf27as-top { background: #faf9f7; border-bottom: 0; }
+.imp.nf27as .imp-co-back { color: #5c3c5c !important; font-weight: 700; }
+.imp.nf27as .nf27as-name { font-family: var(--nf27-display), sans-serif; font-size: 20px; font-weight: 700; color: #5c3c5c; }
+.imp.nf27as .imp-co-h1, .imp.nf27as .imp-co-h { font-family: var(--nf27-display), sans-serif; font-weight: 700; color: #5c3c5c; font-size: 32px; line-height: 1.1; }
+.imp.nf27as .imp-co-h1::after { content: ""; display: block; width: 130px; height: 11px; margin-top: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 14' fill='none' stroke='%237adde2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7q9-10 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; }
+.imp.nf27as, .imp.nf27as p, .imp.nf27as button, .imp.nf27as a { font-family: var(--nf27-display), sans-serif; }
+.imp.nf27as .imp-co-btn { background: #f3d946; color: #5c3c5c !important; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 0 5px 0 #5c3c5c; font-weight: 700; }
+.imp.nf27as .imp-as-vista { box-shadow: 4px 4px 0 #5c3c5c; border: 3px solid #5c3c5c; border-radius: 20px; }
+.imp.nf27as .imp-as-redes b { color: #df6490; }

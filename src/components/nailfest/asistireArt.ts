@@ -32,6 +32,8 @@ export interface NailFestAsistireTexts {
   invite: string;
   /** «nailfest.lat/cucuta» */
   link: string;
+  /** Nail Fest 2027 (asistireArt27.ts): the days as the event's page writes them — «27 y 28», «de febrero», «Sábado y domingo · 2027». */
+  hero?: { days: string; month: string; detail: string };
 }
 
 export const MOTTO = "Donde se reúne el mundo de las uñas";

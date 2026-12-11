@@ -72,3 +72,13 @@ export const manropeImparables = localFont({
   ],
   variable: "--imp-body",
 });
+
+/** Nail Fest 2027's «Asistiré» (components/nailfest/asistireArt27.ts): Amaranth at 400 and 700, as --nf27-display. */
+export const amaranthNf27 = localFont({
+  src: [
+    { path: "./amaranth-regular.ttf", weight: "400" },
+    { path: "./amaranth-bold.ttf", weight: "700" },
+  ],
+  variable: "--nf27-display",
+  adjustFontFallback: "Arial",
+});

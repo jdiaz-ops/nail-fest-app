@@ -17,6 +17,7 @@ import {
   type Placement,
 } from "./asistireArt";
 import * as nailFest from "../nailfest/asistireArt";
+import * as nailFest27 from "../nailfest/asistireArt27";
 import { IMPARABLES_INSTAGRAM_HANDLE, INSTAGRAM_HANDLE } from "@/lib/brand";
 
 // «Asistiré» (2026-10-30), as in the boceto the team approved: her photo in,
@@ -35,7 +36,7 @@ type Props = {
   track?: string;
   /** The short link to paste in a story's link sticker: https://nailfest.lat/imparables */
   linkHref: string;
-} & ({ design?: "IMPARABLES"; texts: AsistireTexts } | { design: "NAIL_FEST"; texts: nailFest.NailFestAsistireTexts });
+} & ({ design?: "IMPARABLES"; texts: AsistireTexts } | { design: "NAIL_FEST"; texts: nailFest.NailFestAsistireTexts } | { design: "NAIL_FEST_2027"; texts: nailFest.NailFestAsistireTexts });
 
 /** What draws the image: its sizes, where her photo goes, and the drawing. */
 interface Art {
@@ -51,6 +52,17 @@ interface Art {
 
 function artOf(props: Props): Art {
   const { fonts } = props;
+  if (props.design === "NAIL_FEST_2027") {
+    const texts = props.texts;
+    return {
+      size: (format) => nailFest27.LAYOUTS_27[format],
+      photoBox: nailFest27.photoBox27,
+      layers: (format, _logo, images) => nailFest27.asistireLayers27(format, texts, fonts, images),
+      images: nailFest27.FICHAS_27,
+      draw: (ctx, layers, photo, placement) => nailFest27.drawAsistire27(ctx, layers, photo, placement, fonts),
+      faces: [`700 90px ${fonts.display}`, `700 45px ${fonts.body}`, `400 33px ${fonts.body}`],
+    };
+  }
   if (props.design === "NAIL_FEST") {
     const texts = props.texts;
     return {
@@ -393,7 +405,7 @@ export default function ImpAsistire(props: Props) {
         </>
       )}
 
-      {step === "lista" && result && props.design === "NAIL_FEST" && (
+      {step === "lista" && result && (props.design === "NAIL_FEST" || props.design === "NAIL_FEST_2027") && (
         // Nail Fest's (2026-10-31, the team): her image to download, and where to put it — no «Compartir»,
         // whose window hid Instagram under «Más».
         <>
@@ -411,7 +423,7 @@ export default function ImpAsistire(props: Props) {
         </>
       )}
 
-      {step === "lista" && result && props.design !== "NAIL_FEST" && (
+      {step === "lista" && result && props.design !== "NAIL_FEST" && props.design !== "NAIL_FEST_2027" && (
         // Manicuristas Imparables' (the team, 2026-11-04): her image to download — no «Compartir» — and both accounts
         // to tag.
         <>
