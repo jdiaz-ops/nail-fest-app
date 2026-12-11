@@ -155,8 +155,9 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
           case "faq": {
             const items = block.items.filter((item) => item.question.trim() || item.answer.trim());
             return items.length > 0 ? (
-              <div key={i}>
+              <div key={i} className={nf27 ? "nf27-faq" : undefined}>
                 {block.title && <h2 className={`landing-section-title ${fraunces.className}`}>{block.title}</h2>}
+                <div className={nf27 ? "nf27-faq-grid" : undefined}>
                 {items.map((item, j) => (
                   <details className="sales-faq-item" key={j}>
                     <summary>
@@ -170,6 +171,7 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
                     <p className="sales-faq-answer">{item.answer}</p>
                   </details>
                 ))}
+                </div>
               </div>
             ) : null;
           }

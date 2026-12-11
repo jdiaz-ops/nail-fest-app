@@ -10107,3 +10107,25 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-venue-text strong { font-size: 24px; }
   .nf27-venue-text { font-size: 18px; }
 }
+
+/* Preguntas frecuentes, approved mockup «propuesta 2» (2026-12-11): cards in two columns with three soft tints. */
+.nf27-faq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; }
+@media (min-width: 700px) { .nf27-faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+.nf27 .sales-faq-item {
+  border: 3px solid #5c3c5c;
+  border-radius: 20px;
+  box-shadow: 4px 4px 0 #5c3c5c;
+  padding: 16px 20px;
+  background: #dff6f7;
+}
+.nf27 .sales-faq-item:nth-child(3n + 2) { background: #fbf1fa; }
+.nf27 .sales-faq-item:nth-child(3n) { background: #fff4c9; }
+.nf27 .sales-faq-item summary { font-size: 18px; line-height: 1.25; gap: 14px; }
+.nf27 .sales-faq-icon { width: 40px; height: 40px; border: 3px solid #5c3c5c; background: #7adde2; color: #5c3c5c; font-size: 22px; box-sizing: border-box; }
+.nf27 .sales-faq-item:nth-child(6n + 2) .sales-faq-icon { background: #f3d946; }
+.nf27 .sales-faq-item:nth-child(6n + 3) .sales-faq-icon { background: #e59fde; }
+.nf27 .sales-faq-item:nth-child(6n + 4) .sales-faq-icon { background: #df6490; color: #ffffff; }
+.nf27 .sales-faq-item:nth-child(6n + 5) .sales-faq-icon { background: #9576d3; color: #ffffff; }
+.nf27 .sales-faq-item:nth-child(6n) .sales-faq-icon { background: #f96f24; }
+.nf27 .sales-faq-answer { font-size: 16px; color: #5c3c5c; margin-top: 12px; }
+.nf27-faq-grid > .sales-faq-item:only-child { grid-column: 1 / -1; }
