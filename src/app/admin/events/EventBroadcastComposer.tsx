@@ -26,6 +26,7 @@ type EditingBroadcast = {
   designBand: string | null;
   designAsistire: boolean;
   designColega: boolean;
+  designInvitado?: boolean;
   designKit?: boolean;
   onlyCheckedIn: boolean;
   onlyNotCheckedIn: boolean;
@@ -62,6 +63,7 @@ export default function EventBroadcastComposer({
   eventId,
   eventFormat,
   designOn = false,
+  hasGuest = false,
   design = null,
   ticketTypes,
   allBuyers,
@@ -81,6 +83,8 @@ export default function EventBroadcastComposer({
   // The event's emails go in Nail Fest's design (Event.broadcastDesign,
   // 2026-10-30): a band to write, and how it looks, as it's written.
   designOn?: boolean;
+  // Nail Fest 2027 event with an «Invitado Especial» block on its page: its card can go in the email (lib/nailfest/guest.ts).
+  hasGuest?: boolean;
   // Which design: Nail Fest's, or Manicuristas Imparables' (2026-11-04),
   // which adds her kit to the modules and says them its own way.
   design?: "NAIL_FEST" | "IMPARABLES" | null;
@@ -103,6 +107,7 @@ export default function EventBroadcastComposer({
     designBand?: string | null;
     designAsistire?: boolean;
     designColega?: boolean;
+    designInvitado?: boolean;
     designKit?: boolean;
     onlyCheckedIn?: boolean;
     onlyNotCheckedIn?: boolean;
@@ -127,6 +132,7 @@ export default function EventBroadcastComposer({
   // Its modules in the design: her «Asistiré» card and «¿Vas con una colega?» (2026-10-30, on by default).
   const [designAsistire, setDesignAsistire] = useState(editing?.designAsistire ?? initial?.designAsistire ?? true);
   const [designColega, setDesignColega] = useState(editing?.designColega ?? initial?.designColega ?? true);
+  const [designInvitado, setDesignInvitado] = useState(editing?.designInvitado ?? initial?.designInvitado ?? hasGuest);
   // Manicuristas Imparables' design: her kit, on by default too (2026-11-04).
   const [designKit, setDesignKit] = useState(editing?.designKit ?? initial?.designKit ?? true);
   const imparables = design === "IMPARABLES";
@@ -138,14 +144,14 @@ export default function EventBroadcastComposer({
       fetch(`/api/admin/events/${eventId}/broadcasts/preview`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, bodyHtml, band: designBand, asistire: designAsistire, colega: designColega, kit: designKit, pdf: attachTicketPdf }),
+        body: JSON.stringify({ subject, bodyHtml, band: designBand, asistire: designAsistire, colega: designColega, invitado: hasGuest && designInvitado, kit: designKit, pdf: attachTicketPdf }),
       })
         .then((res) => (res.ok ? res.json() : null))
         .then((body) => body?.html && setPreviewHtml(body.html))
         .catch(() => {});
     }, 900);
     return () => clearTimeout(timer);
-  }, [designOn, eventId, subject, bodyHtml, designBand, designAsistire, designColega, designKit, attachTicketPdf]);
+  }, [designOn, eventId, subject, bodyHtml, designBand, designAsistire, designColega, designInvitado, hasGuest, designKit, attachTicketPdf]);
   const [checkIn, setCheckIn] = useState<CheckIn>(checkInFrom(editing ?? initial));
   const [scheduleKind, setScheduleKind] = useState<ScheduleKind>(editing?.scheduleKind ?? "IMMEDIATE");
   const [scheduledAtLocal, setScheduledAtLocal] = useState(
@@ -183,7 +189,7 @@ export default function EventBroadcastComposer({
       const res = await fetch(`/api/admin/events/${eventId}/broadcasts/test`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, bodyHtml, band: designBand, asistire: designAsistire, colega: designColega, kit: designKit, attachTicketPdf, to }),
+        body: JSON.stringify({ subject, bodyHtml, band: designBand, asistire: designAsistire, colega: designColega, invitado: hasGuest && designInvitado, kit: designKit, attachTicketPdf, to }),
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.ok) setTestMessage({ ok: true, text: `Correo de prueba enviado a ${to.join(", ")}.` });
@@ -212,6 +218,7 @@ export default function EventBroadcastComposer({
       designBand: designBand.trim() || null,
       designAsistire,
       designColega,
+      designInvitado: hasGuest && designInvitado,
       designKit,
       onlyCheckedIn: checkIn === "checkedIn",
       onlyNotCheckedIn: checkIn === "notCheckedIn",
@@ -296,6 +303,12 @@ export default function EventBroadcastComposer({
       {designOn && (
         <div className="field">
           <label>Módulos después del mensaje</label>
+          {hasGuest && (
+            <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6, fontWeight: 400, color: "var(--ink)" }}>
+              <input type="checkbox" checked={designInvitado} onChange={(e) => setDesignInvitado(e.target.checked)} style={{ width: "auto", margin: 0, flex: "none" }} />
+              <span>«Invitado especial» — su foto y nombre, tomados de la página del evento</span>
+            </label>
+          )}
           <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 6, fontWeight: 400, color: "var(--ink)" }}>
             <input type="checkbox" checked={designAsistire} onChange={(e) => setDesignAsistire(e.target.checked)} style={{ width: "auto", margin: 0, flex: "none" }} />
             <span>«¡Cuéntale a todos que vas!» — su imagen «Asistiré»</span>

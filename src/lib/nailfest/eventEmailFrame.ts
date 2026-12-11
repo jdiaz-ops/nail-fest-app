@@ -11,6 +11,7 @@ import { defaultNailFestShareText, eventDays, NAIL_FEST_DESIGN } from "./confirm
 import { hasNailFestAsistire } from "./asistire";
 import { eventHeadingOf } from "./titleLettering";
 import { header27Image } from "./header27";
+import { eventGuest } from "./guest";
 import { sampleTickets, TICKET_TAG } from "./eventTickets";
 import { nailFestEventEmail, topBlocks, type NailFestEventEmailFrame } from "./eventEmail";
 
@@ -52,6 +53,7 @@ export async function nailFestEventEmailFrame(event: Event): Promise<NailFestEve
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
     ...(event.theme === "NAIL_FEST_2027"
       ? {
+          guest: eventGuest(event, base),
           nf27: {
             header: header27Image(base, eventHeadingOf(base, { name: publicEventName(event), startsAt: event.startsAt, endsAt: event.endsAt }, orgSettings.timezone, orgSettings.language)),
             strip: `${base}/nailfest2027/correo-tira.png`,
@@ -88,7 +90,7 @@ export function asistireFor(registrationId: string): string | null {
  * composer's preview, the list's «Ver con el diseño» and its test emails. */
 export async function nailFestEventEmailSample(
   event: Event,
-  mail: { subject: string; bodyHtml: string; band: string | null; asistire?: boolean; colega?: boolean; pdf?: boolean }
+  mail: { subject: string; bodyHtml: string; band: string | null; asistire?: boolean; colega?: boolean; invitado?: boolean; pdf?: boolean }
 ): Promise<{ subject: string; text: string; html: string }> {
   const frame = await nailFestEventEmailFrame(event);
   const body = sanitizeEventDescription(
@@ -107,6 +109,7 @@ export async function nailFestEventEmailSample(
     band: mail.band,
     asistire: mail.asistire === false ? null : asistireSampleUrl(event.id),
     colega: mail.colega !== false,
+    invitado: mail.invitado === true,
     tickets: sampleTickets(baseUrl(), type?.name ?? null, Boolean(mail.pdf)),
     banner: await bannerOf(body),
   });

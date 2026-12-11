@@ -31,7 +31,7 @@ export function eventEmailDesignName(design: EventEmailDesign): string {
 /** One of its emails in the design it can use, with sample data (previews and tests); null when it has none. */
 export async function eventEmailSample(
   event: Event,
-  mail: { subject: string; bodyHtml: string; band: string | null; asistire?: boolean; kit?: boolean; colega?: boolean; pdf?: boolean }
+  mail: { subject: string; bodyHtml: string; band: string | null; asistire?: boolean; kit?: boolean; colega?: boolean; invitado?: boolean; pdf?: boolean }
 ): Promise<{ subject: string; text: string; html: string } | null> {
   const design = eventEmailDesignOf(event);
   if (design === IMPARABLES_EMAIL_DESIGN) return imparablesEventEmailSample(event, mail);

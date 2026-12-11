@@ -4,6 +4,7 @@ import { requirePageUser } from "@/lib/auth/guard";
 import { eventBroadcastAudienceCounts } from "@/lib/broadcastRecipients";
 import EventBroadcastComposer from "../../../EventBroadcastComposer";
 import { activeEventEmailDesign } from "@/lib/eventEmailDesign";
+import { eventGuest } from "@/lib/nailfest/guest";
 import { IMPARABLES_SENDER_NAME, NAIL_FEST_SENDER_NAME, senderNameFor } from "@/lib/brand";
 import { transactionalFromAddress } from "@/lib/email/provider";
 
@@ -50,6 +51,7 @@ export default async function NewEventBroadcastPage({
           address: transactionalFromAddress(),
         }}
         designOn={activeEventEmailDesign(event) !== null}
+        hasGuest={activeEventEmailDesign(event) === "NAIL_FEST" && eventGuest(event, "") !== null}
         design={activeEventEmailDesign(event)}
         ticketTypes={ticketTypeCounts}
         allBuyers={counts.all}
@@ -63,6 +65,7 @@ export default async function NewEventBroadcastPage({
                 designBand: source.designBand,
                 designAsistire: source.designAsistire,
                 designColega: source.designColega,
+                designInvitado: source.designInvitado,
                 designKit: source.designKit,
                 onlyCheckedIn: source.onlyCheckedIn,
                 onlyNotCheckedIn: source.onlyNotCheckedIn,

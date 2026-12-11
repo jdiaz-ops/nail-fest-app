@@ -19,6 +19,7 @@ export async function GET(_req: Request, { params }: { params: { id: string; bro
     band: broadcast.designBand,
     asistire: broadcast.designAsistire,
     colega: broadcast.designColega,
+    invitado: broadcast.designInvitado,
     kit: broadcast.designKit,
     pdf: broadcast.attachTicketPdf,
   });

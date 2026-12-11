@@ -42,6 +42,8 @@ export interface NailFestEventEmailFrame {
   when?: { days: [string, string][]; venue: { name: string | null; address: string | null } };
   /** Nail Fest 2027's look (approved 2026-12-12): its header picture and the fichas strip; none: the usual design. */
   nf27?: { header: { url: string; width: number; height: number } | null; strip: string };
+  /** Nail Fest 2027's «Invitado especial» (the event page's guest block); none: no such module (guest.ts). */
+  guest?: { name: string; photo: string } | null;
 }
 
 export interface NailFestEventEmailContent {
@@ -54,6 +56,8 @@ export interface NailFestEventEmailContent {
   asistire: string | null;
   /** Whether it invites a colleague (EmailBroadcast.designColega). */
   colega: boolean;
+  /** Whether it shows the «Invitado especial» card (EmailBroadcast.designInvitado); only with the 2027 look and a guest. */
+  invitado?: boolean;
   /** Her tickets, for where it says «{{BOLETA}}» (eventTickets.ts); none, nothing there. */
   tickets?: OrderTickets | null;
   /** The email's banner to leave out (eventEmailFrame.ts's bannerOf): the src of the wide image it opens with. */
@@ -475,6 +479,22 @@ ${buttons}
       "22px 18px 22px"
     );
   })();
+  // Nail Fest 2027: the «Invitado especial» card (approved mockup «corto B»): photo on the left, tag, name and one line.
+  const guest = (() => {
+    if (!look27 || !mail.invitado || !frame.guest) return "";
+    const g = frame.guest;
+    return card(
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
+<td width="42%" valign="middle" style="width:42%;padding:0 14px 0 0;"><img src="${esc(g.photo)}" width="200" alt="${esc(g.name || "Invitado especial")}" style="display:block;width:100%;max-width:200px;height:auto;border:3px solid ${PL};border-radius:18px;"></td>
+<td valign="middle" style="padding:0;">
+<div style="margin:0 0 10px;"><span style="display:inline-block;padding:3px 12px;background:#f3d946;border:3px solid ${PL};border-radius:12px;${F(14, 700, PL, "letter-spacing:.02em;")}">INVITADO ESPECIAL</span></div>
+${g.name ? `<div style="${DIS(26)}">${esc(g.name)}</div>` : ""}
+<div style="margin:8px 0 0;${F(17, 700, "#df6490", "line-height:1.3;")}color:#df6490;">Presente en ${esc(frame.eventName)} con sus conferencias</div>
+</td></tr></table>`,
+      `background:${MINT};`,
+      "18px 18px 18px"
+    );
+  })();
   const asistire = mail.asistire
     ? card(
         `<div style="text-align:center;">
@@ -525,6 +545,7 @@ ${frame.venue ? `<div style="margin-top:10px;${F(14, 400, GREY, "line-height:1.4
 ${mail.band?.trim() ? (look27 ? band27(esc(mail.band.trim())) : band(esc(mail.band.trim()))) : ""}
 ${cards(message)}
 ${download}
+${guest}
 ${asistire}
 ${mail.colega ? colega : ""}
 ${cards(rest)}
@@ -547,6 +568,7 @@ Donde se reúne el mundo de las uñas<br>
       .join(tickets ? ticketLines(tickets) : "")
       .split(WHEN_TAG)
       .join(whenLines(frame)),
+    ...(look27 && mail.invitado && frame.guest ? [`INVITADO ESPECIAL${frame.guest.name ? `: ${frame.guest.name}` : ""}\nPresente en ${frame.eventName} con sus conferencias`] : []),
     ...(mail.asistire ? [`¡CUÉNTALE A TODOS QUE VAS!\nSube una foto tuya y te armamos tu imagen «Asistiré»: ${mail.asistire}`] : []),
     ...(mail.colega ? [`¿VAS CON UNA COLEGA?\nCompártele el enlace para que se inscriba: ${frame.share.url}`] : []),
     ...(frame.helpUrl ? [`¿Dudas? Escríbenos por WhatsApp: ${frame.helpUrl}`] : []),

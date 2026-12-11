@@ -24,6 +24,7 @@ const bodySchema = z.object({
   band: z.string().max(60).nullable().optional(),
   asistire: z.boolean().optional(),
   colega: z.boolean().optional(),
+  invitado: z.boolean().optional(),
   kit: z.boolean().optional(),
   attachTicketPdf: z.boolean().optional(),
 });
@@ -36,13 +37,13 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   if (!parsed.success) {
     return NextResponse.json({ error: "invalid_body", issues: parsed.error.issues }, { status: 400 });
   }
-  const { subject, bodyHtml, to, band, asistire, colega, kit, attachTicketPdf } = parsed.data;
+  const { subject, bodyHtml, to, band, asistire, colega, invitado, kit, attachTicketPdf } = parsed.data;
   const event = await db.event.findUnique({ where: { id: params.id } });
 
   let html: string;
   let text = subject;
   // In its design when it's on (lib/eventEmailDesign.ts): Nail Fest's, or Manicuristas Imparables'.
-  const designed = event && activeEventEmailDesign(event) ? await eventEmailSample(event, { subject, bodyHtml, band: band ?? null, asistire, colega, kit, pdf: Boolean(attachTicketPdf) }) : null;
+  const designed = event && activeEventEmailDesign(event) ? await eventEmailSample(event, { subject, bodyHtml, band: band ?? null, asistire, colega, invitado, kit, pdf: Boolean(attachTicketPdf) }) : null;
   if (designed) {
     html = designed.html;
     text = designed.text;

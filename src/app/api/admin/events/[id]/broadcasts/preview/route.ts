@@ -12,6 +12,7 @@ const bodySchema = z.object({
   band: z.string().max(60).nullable().optional(),
   asistire: z.boolean().optional(),
   colega: z.boolean().optional(),
+  invitado: z.boolean().optional(),
   kit: z.boolean().optional(),
   pdf: z.boolean().optional(),
 });
@@ -26,9 +27,9 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   if (!parsed.success) return NextResponse.json({ error: "invalid_body" }, { status: 400 });
   const event = await db.event.findUnique({ where: { id: params.id } });
   if (!event) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  const { subject, bodyHtml, band, asistire, colega, kit, pdf } = parsed.data;
+  const { subject, bodyHtml, band, asistire, colega, invitado, kit, pdf } = parsed.data;
   // Nail Fest's design for its events at a place, Manicuristas Imparables' for the congress (lib/eventEmailDesign.ts).
-  const email = await eventEmailSample(event, { subject, bodyHtml, band: band ?? null, asistire, colega, kit, pdf });
+  const email = await eventEmailSample(event, { subject, bodyHtml, band: band ?? null, asistire, colega, invitado, kit, pdf });
   if (!email) return NextResponse.json({ error: "not_found" }, { status: 404 });
   return NextResponse.json({ html: email.html });
 }

@@ -203,3 +203,26 @@ describe("«{{CUANDO_Y_DONDE}}»", () => {
     expect(html).not.toContain("CUANDO_Y_DONDE");
   });
 });
+
+describe("«Invitado especial» (2027)", () => {
+  const guest = { name: "Oskar Iván Qué Belleza", photo: "https://blob.example/oskar.jpg" };
+  const frame27: NailFestEventEmailFrame = {
+    ...FRAME,
+    guest,
+    nf27: { header: null, strip: "https://nailfest.lat/nailfest2027/correo-tira.png" },
+  };
+  it("shows the card only when the email asks for it, with its photo, name and short line", () => {
+    const on = nailFestEventEmail(frame27, { ...mail, invitado: true });
+    expect(on.html).toContain("INVITADO ESPECIAL");
+    expect(on.html).toContain("https://blob.example/oskar.jpg");
+    expect(on.html).toContain("Oskar Iván Qué Belleza");
+    expect(on.html).toContain("con sus conferencias");
+    expect(on.text).toContain("INVITADO ESPECIAL: Oskar Iván Qué Belleza");
+    expect(nailFestEventEmail(frame27, mail).html).not.toContain("INVITADO ESPECIAL");
+    expect(nailFestEventEmail(frame27, { ...mail, invitado: false }).html).not.toContain("INVITADO ESPECIAL");
+  });
+  it("is left out without a guest or outside the 2027 look", () => {
+    expect(nailFestEventEmail({ ...frame27, guest: null }, { ...mail, invitado: true }).html).not.toContain("INVITADO ESPECIAL");
+    expect(nailFestEventEmail({ ...FRAME, guest }, { ...mail, invitado: true }).html).not.toContain("INVITADO ESPECIAL");
+  });
+});

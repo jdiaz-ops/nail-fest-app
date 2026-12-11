@@ -256,6 +256,7 @@ export async function sendEventBroadcast(
                 band: broadcast.designBand,
                 asistire: broadcast.designAsistire ? asistireFor(registration.id) : null,
                 colega: broadcast.designColega,
+                invitado: broadcast.designInvitado,
                 tickets,
                 banner,
               })
