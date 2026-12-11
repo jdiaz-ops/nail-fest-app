@@ -96,6 +96,8 @@ interface Props {
   signupPreview?: { result: NailFestSignupResult; email: string; phone: string };
   // Nail Fest 2027's look: the closing band sits on the mosaic.
   nf27?: boolean;
+  // Short date for the desktop floating bar («27 y 28 de febrero»).
+  shortWhen?: string;
 }
 
 // One combined checkout step (Shopify-style, per the admin's own call —
@@ -128,6 +130,7 @@ export default function EventRegistration({
   signupScreen,
   signupPreview,
   nf27,
+  shortWhen,
 }: Props) {
   const hasTicketTypes = ticketTypes.length > 0;
   const [open, setOpen] = useState(Boolean(signupPreview));
@@ -504,7 +507,13 @@ export default function EventRegistration({
               raw viewport edge so it doesn't drift off on a wide screen. */}
           {!open && showFloating && (
             <div className="event-floating-cta">
-              <div style={{ width: "100%", maxWidth: 440 }}>
+              <div className={nf27 ? "nf27-floating-inner" : undefined} style={{ width: "100%", maxWidth: 440 }}>
+                {nf27 && (
+                  <div className="nf27-floating-info">
+                    <strong>{eventName}</strong>
+                    {shortWhen && <span>{shortWhen}</span>}
+                  </div>
+                )}
                 <button
                   type="button"
                   className="primary"

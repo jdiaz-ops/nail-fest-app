@@ -10253,3 +10253,29 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-sechead-wave { width: 220px; }
   .nf27-sechead-tiles img { width: 46px; height: 46px; }
 }
+
+/* Desktop: no sidebar card. The content takes the page's whole width and the call to action is the same floating bar as on
+   mobile, wider and with the event's name and date (decided 2026-12-11). */
+.nf27 .event-page-sidebar { display: none !important; }
+@media (min-width: 900px) {
+  .nf27 .event-page-body { grid-template-columns: minmax(0, 1fr); }
+  .nf27 .event-floating-cta { display: flex; }
+  .nf27 .event-floating-cta .nf27-floating-inner {
+    max-width: 780px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+    padding: 12px 14px 12px 28px;
+    background: #ffffff;
+    border: 3px solid #5c3c5c;
+    border-radius: 999px;
+    box-shadow: 6px 6px 0 #5c3c5c;
+  }
+  .nf27-floating-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+  .nf27-floating-info strong { font-size: 20px; color: #5c3c5c; }
+  .nf27-floating-info span { font-size: 16px; color: #5c3c5c; }
+  .nf27 .event-floating-cta .nf27-floating-inner button.primary { width: auto; flex: 0 0 auto; padding: 14px 28px; font-size: 18px; box-shadow: 4px 4px 0 #5c3c5c !important; }
+}
+@media (max-width: 899px) { .nf27-floating-info { display: none; } }

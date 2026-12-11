@@ -380,6 +380,7 @@ export default async function EventLandingPage({
           closingText={event.closingText || `Nos vemos el ${heroDate.days} ${heroDate.month} en ${event.city}.`}
           signupScreen={signupScreen}
           nf27={nf27}
+          shortWhen={`${heroDate.days} ${heroDate.month}`}
           signupPreview={signupPreview}
         />
       </Suspense>
