@@ -31,6 +31,41 @@ export interface LandingVenueContext {
 
 const NF27_MOSAIC = ["rayos", "ondas", "corazones", "aros", "estrellas", "flores"] as const;
 
+// Nail Fest 2027's «Dónde es» (approved mockup): the venue photo uncropped, with a pale-lilac plaque hanging over its lower
+// edge — the heading, the pin, the name and the address in one piece.
+function Nf27Venue({ block, venue, title }: { block: Extract<LandingBlock, { type: "venue" }>; venue: LandingVenueContext; title: string }) {
+  return (
+    <div className="nf27-venue">
+      {block.imageUrl && (
+        <div className="nf27-venue-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded venue photo, arbitrary Blob URL */}
+          <img src={block.imageUrl} alt={venue.name || title} />
+        </div>
+      )}
+      <div className={`nf27-venue-card${block.imageUrl ? " has-photo" : ""}`}>
+        <h2 className="nf27-venue-title">{title}</h2>
+        <div className="nf27-venue-body">
+          <span className="nf27-venue-pin" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+              <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+          </span>
+          <div className="nf27-venue-text">
+            {venue.name && <strong>{venue.name}</strong>}
+            {venue.address && <span>{venue.address}</span>}
+            {block.mapsUrl && (
+              <a href={block.mapsUrl} target="_blank" rel="noopener noreferrer" className="landing-venue-link">
+                Ver en Google Maps
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Renders Event.landingBlocks in order — see that column's own schema
 // comment. Sits in the exact same spot descriptionHtml/salesContent do
 // today (EventRegistration.tsx), so it inherits the same column width;
@@ -165,6 +200,10 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
                 </div>
               );
             }
+            if (nf27 && block.title && next && next.type === "venue" && (venue.name || venue.address)) {
+              skip.add(i + 1);
+              return <Nf27Venue key={i} block={next} venue={venue} title={block.title} />;
+            }
             return block.title || block.intro || block.eyebrow ? (
               <div key={i} className="landing-section">
                 {block.eyebrow && <span className="landing-section-eyebrow">{block.eyebrow}</span>}
@@ -221,50 +260,7 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
             ) : null;
 
           case "venue":
-            if (nf27 && (venue.name || venue.address)) {
-              return (
-                <div key={i} className="nf27-venue">
-                  {block.imageUrl && (
-                    <div className="nf27-venue-photo">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded venue photo, arbitrary Blob URL */}
-                      <img src={block.imageUrl} alt="" />
-                    </div>
-                  )}
-                  <div className="nf27-venue-card">
-                    <span className="nf27-venue-pin" aria-hidden="true">
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
-                        <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
-                        <circle cx="12" cy="10" r="2.6" />
-                      </svg>
-                    </span>
-                    <div className="nf27-venue-text">
-                      {venue.name && <strong>{venue.name}</strong>}
-                      {venue.address && <span>{venue.address}</span>}
-                      {venue.days && venue.days.length > 0 ? (
-                        <div className="nf27-dayrows">
-                          {venue.days.map((d, j) => (
-                            <div key={j} className="nf27-dayrow">
-                              <span className="nf27-dayrow-n">{d.n}</span>
-                              <span className="nf27-dayrow-t">
-                                <b>{d.weekday}</b>
-                                {d.time}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        venue.hours.map((line) => <span key={line}>{line}</span>)
-                      )}
-                      {block.mapsUrl && (
-                        <a href={block.mapsUrl} target="_blank" rel="noopener noreferrer" className="landing-venue-link">
-                          Ver en Google Maps
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            }
+            if (nf27 && (venue.name || venue.address)) return <Nf27Venue key={i} block={block} venue={venue} title="Dónde es" />;
             return venue.name || venue.address ? (
               <div key={i} className="landing-venue">
                 {block.imageUrl && (

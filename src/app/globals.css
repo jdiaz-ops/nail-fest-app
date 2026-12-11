@@ -9914,9 +9914,9 @@ body:has(.nf27) { overflow-x: clip; }
   box-shadow: 6px 6px 0 #5c3c5c;
   padding: 22px;
 }
-.nf27 .landing-card--pink,
-.nf27 .landing-card--teal,
-.nf27 .landing-card--peach { background: #fbf1fa; border-color: #5c3c5c; }
+.nf27 .landing-card--pink { background: #fbf1fa; border-color: #5c3c5c; }
+.nf27 .landing-card--teal { background: #dff6f7; border-color: #5c3c5c; }
+.nf27 .landing-card--peach { background: #fff4c9; border-color: #5c3c5c; }
 .nf27 .landing-card-icon { background: #7adde2; border: 3px solid #5c3c5c; color: #5c3c5c; }
 .nf27 .landing-card-eyebrow,
 .nf27 .landing-card--pink .landing-card-eyebrow,
@@ -10077,33 +10077,33 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-feature-card { width: 100%; padding: 24px; }
   .nf27-feature-card .landing-section-title { font-size: 34px; }
 }
-.nf27-venue { display: grid; gap: 16px; grid-template-areas: "photo" "card"; }
-.nf27-venue-photo { grid-area: photo; border: 3px solid #5c3c5c; border-radius: 26px; box-shadow: 7px 7px 0 #5c3c5c; overflow: hidden; }
-.nf27-venue-photo img { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; }
+.nf27-venue { display: flex; flex-direction: column; align-items: center; }
+.nf27-venue-photo { width: 100%; max-width: 440px; border: 3px solid #5c3c5c; border-radius: 26px; box-shadow: 7px 7px 0 #5c3c5c; overflow: hidden; line-height: 0; }
+.nf27-venue-photo img { display: block; width: 100%; height: auto; }
 .nf27-venue-card {
-  grid-area: card;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  background: #ffffff;
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  box-sizing: border-box;
+  background: #fbf1fa;
   border: 3px solid #5c3c5c;
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 6px 6px 0 #5c3c5c;
-  padding: 20px;
+  padding: 16px 20px 18px;
+  transform: rotate(-1.5deg);
 }
-.nf27-venue-pin { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #7adde2; border: 3px solid #5c3c5c; display: flex; align-items: center; justify-content: center; color: #5c3c5c; }
-.nf27-venue-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 17px; color: var(--ink); }
-.nf27-venue-text strong { font-size: 22px; line-height: 1.15; }
+.nf27-venue-card.has-photo { margin-top: -46px; width: calc(100% - 20px); }
+.nf27-venue-title { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 3px dashed #5c3c5c; font-size: 36px; font-weight: 700; line-height: 1.05; }
+.nf27-venue-body { display: flex; align-items: center; gap: 12px; }
+.nf27-venue-pin { flex: 0 0 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 3px solid #5c3c5c; display: flex; align-items: center; justify-content: center; color: #5c3c5c; }
+.nf27-venue-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 17px; line-height: 1.25; color: var(--ink); }
+.nf27-venue-text strong { font-size: 21px; line-height: 1.15; }
 .nf27-venue-text .landing-venue-link { color: #5c3c5c; text-decoration: underline; }
-.nf27-dayrows { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding-top: 14px; border-top: 3px dashed #5c3c5c; }
-.nf27-dayrow { display: flex; align-items: center; gap: 14px; }
-.nf27-dayrow-n { flex: 0 0 48px; height: 48px; border-radius: 50%; background: #df6490; border: 3px solid #5c3c5c; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #ffffff; }
-.nf27-dayrow-t { display: flex; flex-direction: column; line-height: 1.25; font-size: 17px; }
-.nf27-dayrow-t b { font-size: 19px; }
 @media (min-width: 700px) {
-  .nf27-venue { grid-template-columns: 0.8fr 1.2fr; grid-template-areas: "photo card"; gap: 28px; align-items: stretch; }
-  .nf27-venue-photo { height: 100%; }
-  .nf27-venue-photo img { height: 100%; max-height: none; min-height: 380px; }
-  .nf27-venue-card { align-self: center; padding: 28px; }
-  .nf27-venue-text strong { font-size: 26px; }
+  .nf27-venue-card { display: flex; align-items: center; gap: 22px; padding: 16px 28px; }
+  .nf27-venue-card.has-photo { margin-top: -52px; width: 100%; }
+  .nf27-venue-title { margin: 0; padding: 0 22px 0 0; border-bottom: 0; border-right: 3px dashed #5c3c5c; font-size: 46px; white-space: nowrap; align-self: stretch; display: flex; align-items: center; }
+  .nf27-venue-pin { flex-basis: 52px; height: 52px; }
+  .nf27-venue-text strong { font-size: 24px; }
+  .nf27-venue-text { font-size: 18px; }
 }
