@@ -27,7 +27,7 @@ import { parseLandingBlocks } from "@/lib/landingBlocks/types";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { getCurrentUser } from "@/lib/auth/session";
 import { zonedTimeToUtc } from "@/lib/dateFormat";
-import { Nf27Fonts, Nf27Hero, Nf27Strip } from "@/components/nailfest2027/Nf27Hero";
+import { Nf27Fonts, Nf27Footer, Nf27Hero, Nf27Strip } from "@/components/nailfest2027/Nf27Hero";
 import ImparablesPage from "@/components/imparables/ImparablesPage";
 import { imparablesPageData } from "@/lib/imparables/page";
 import { asistireShortTarget, SHORT_PATH } from "@/lib/imparables/asistire";
@@ -362,7 +362,12 @@ export default async function EventLandingPage({
           signupPreview={signupPreview}
         />
       </Suspense>
-      {nf27 && <Nf27Strip />}
+      {nf27 && (
+        <>
+          <Nf27Strip />
+          <Nf27Footer brandName={orgSettings.name} />
+        </>
+      )}
     </main>
   );
 }

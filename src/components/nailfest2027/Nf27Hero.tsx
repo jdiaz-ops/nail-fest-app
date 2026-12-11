@@ -42,3 +42,12 @@ export function Nf27Strip() {
     </div>
   );
 }
+
+export function Nf27Footer({ brandName }: { brandName: string }) {
+  return (
+    <footer className="nf27-footer">
+      <strong>{brandName}</strong>
+      <span>Donde se reúne el mundo de las uñas</span>
+    </footer>
+  );
+}

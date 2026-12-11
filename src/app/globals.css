@@ -9802,8 +9802,9 @@ body:has(.imp.nf) {
   --link: #df6490;
   font-family: "Amaranth", "Trebuchet MS", sans-serif;
   color: var(--ink);
-  overflow-x: clip;
 }
+/* Full-bleed bands (cover, closing, strip) must not be clipped by the page itself: clip the sideways overflow at the body. */
+body:has(.nf27) { overflow-x: clip; }
 .nf27 .event-hero-title,
 .nf27 .event-gallery-title,
 .nf27 .event-closing-title,
@@ -9976,3 +9977,22 @@ body:has(.imp.nf) {
   .nf27 .landing-card--img .landing-card-body { font-size: 21px; }
 }
 .nf27 .landing-card--img .landing-card-icon { display: none; }
+
+/* Page end: closing band → mosaic strip → one plum footer (the old logo block is hidden: its pink lettering is the old look). */
+.nf27 .event-closing-footer { height: 0; }
+.nf27 .event-page-footer { display: none; }
+.nf27 .event-closing { margin-bottom: 0; }
+.nf27-strip { height: 64px; margin-top: 0; border-top: 3px solid #5c3c5c; border-bottom: 3px solid #5c3c5c; }
+.nf27-footer {
+  margin: 0 calc(50% - 50vw) -120px;
+  padding: 26px 24px 40px;
+  background: #5c3c5c;
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nf27-footer strong { font-size: 22px; }
+.nf27-footer span { font-size: 16px; }
+@media (min-width: 900px) { .nf27-footer { margin-bottom: -140px; } }
