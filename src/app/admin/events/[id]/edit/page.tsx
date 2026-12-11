@@ -12,6 +12,7 @@ import EventForm from "../../EventForm";
 import TicketTypesSection from "../../TicketTypesSection";
 import DuplicateEventButton from "../../DuplicateEventButton";
 import DeleteEventButton from "../../DeleteEventButton";
+import CopyContentButton from "../../CopyContentButton";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export default async function EditEventPage({ params }: { params: { id: string }
     listTicketTypes(params.id),
   ]);
   if (!event) notFound();
+  const otherEvents = await db.event.findMany({ where: { id: { not: event.id } }, select: { id: true, name: true }, orderBy: { updatedAt: "desc" } });
   // Manicuristas Imparables' waiting list: who carries its label.
   const waitlist =
     event.theme === "IMPARABLES"
@@ -97,6 +99,7 @@ export default async function EditEventPage({ params }: { params: { id: string }
         publicationActions={
           <>
             <DuplicateEventButton eventId={event.id} />
+            <CopyContentButton eventId={event.id} eventName={event.name} others={otherEvents} />
             <DeleteEventButton eventId={event.id} />
           </>
         }
