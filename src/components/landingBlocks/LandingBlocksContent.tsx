@@ -192,6 +192,25 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
           case "heading": {
             // Nail Fest 2027: a heading followed by a photo is one piece — the photo beside a mosaic panel holding the title.
             const next = blocks[i + 1];
+            // Nail Fest 2027, «Invitado Especial» (approved mockup 2): heading + photo (+ the text after it) as one lilac card.
+            const after = blocks[i + 2];
+            if (nf27 && /invitad/i.test(block.title) && next && next.type === "image" && next.url) {
+              const bio = after && after.type === "text" && after.html ? after : null;
+              skip.add(i + 1);
+              if (bio) skip.add(i + 2);
+              return (
+                <div key={i} className="nf27-guest">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="nf27-guest-stamp" src="/nailfest2027/ficha-flores.jpg" alt="" />
+                  <h2 className="nf27-guest-label">{block.title}</h2>
+                  <div className="nf27-guest-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded, arbitrary Blob URL */}
+                    <img src={next.url} alt={next.caption || block.title} />
+                  </div>
+                  {bio && <div className="nf27-guest-text event-description" dangerouslySetInnerHTML={{ __html: bio.html }} />}
+                </div>
+              );
+            }
             // Only «Demostraciones…» (the approved piece); every other heading + photo keeps its usual layout.
             if (nf27 && /demostraci/i.test(block.title) && next && next.type === "image" && next.url) {
               skip.add(i + 1);
