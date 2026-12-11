@@ -52,16 +52,25 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
   if (event.theme !== "IMPARABLES") {
     // What WhatsApp, Instagram, Facebook… show when the link is shared: title, one line and the cover image.
     if (event.status !== "PUBLISHED") return {};
-    const when = new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", day: "numeric", month: "long", year: "numeric" }).format(event.startsAt);
-    const place = [event.venueName, event.city].filter(Boolean).join(", ");
-    const desc = (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || [when, place].filter(Boolean).join(" · ");
-    const baseUrl = process.env.APP_BASE_URL;
+    const baseUrl = process.env.APP_BASE_URL || "https://nailfest.lat";
+    const tz = "America/Bogota";
+    const day = (d: Date) => new Intl.DateTimeFormat("es-CO", { timeZone: tz, day: "numeric" }).format(d);
+    const month = (d: Date) => new Intl.DateTimeFormat("es-CO", { timeZone: tz, month: "long" }).format(d);
+    const end = event.endsAt ?? event.startsAt;
+    const range = day(event.startsAt) === day(end) ? `${day(event.startsAt)} de ${month(event.startsAt)}` : month(event.startsAt) === month(end) ? `${day(event.startsAt)} y ${day(end)} de ${month(end)}` : `${day(event.startsAt)} de ${month(event.startsAt)} al ${day(end)} de ${month(end)}`;
+    const nf27 = event.theme === "NAIL_FEST_2027";
+    // Nail Fest 2027 (approved 2026-12-12): title «Nail Fest <ciudad> · <fechas>», one fixed line, and the share picture (Bogotá's own).
+    const title = nf27 ? `Nail Fest ${event.city} · ${range}` : name;
+    const desc = nf27
+      ? "Más de 30 marcas de uñas, demostraciones en vivo y precios de feria. Entrada GRATIS."
+      : (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || [range, [event.venueName, event.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+    const image = nf27 && /bogot/i.test(event.city) ? "/nailfest2027/compartir-bogota.jpg" : event.imageUrl;
     return {
-      title: name,
+      title,
       description: desc,
-      ...(baseUrl ? { metadataBase: new URL(baseUrl) } : {}),
-      openGraph: { title: name, description: desc, type: "website", locale: "es_CO", ...(event.imageUrl ? { images: [{ url: event.imageUrl }] } : {}) },
-      twitter: { card: event.imageUrl ? "summary_large_image" : "summary", title: name, description: desc, ...(event.imageUrl ? { images: [event.imageUrl] } : {}) },
+      metadataBase: new URL(baseUrl),
+      openGraph: { title, description: desc, type: "website", locale: "es_CO", ...(image ? { images: [image.startsWith("/") ? { url: image, width: 1200, height: 630 } : { url: image }] } : {}) },
+      twitter: { card: image ? "summary_large_image" : "summary", title, description: desc, ...(image ? { images: [image] } : {}) },
     };
   }
   const description = (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || `${name}: un congreso de Nail Fest.`;
