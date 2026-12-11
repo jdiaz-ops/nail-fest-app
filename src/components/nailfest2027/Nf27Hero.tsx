@@ -43,11 +43,20 @@ export function Nf27Strip() {
   );
 }
 
-export function Nf27Footer({ brandName }: { brandName: string }) {
+export function Nf27Footer({ brandName, cityName }: { brandName: string; cityName: string }) {
   return (
     <footer className="nf27-footer">
-      <strong>{brandName}</strong>
-      <span>Donde se reúne el mundo de las uñas</span>
+      <div className="nf27-footer-logo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/nailfest2027/logo-bogota-corazon.png" alt={`Nail Fest ${cityName}`} width={788} height={576} />
+      </div>
+      <div className="nf27-footer-text">
+        <strong>{brandName}</strong>
+        <span>Donde se reúne el mundo de las uñas</span>
+      </div>
+      <a href="https://instagram.com/nailfest_co" target="_blank" rel="noopener noreferrer">
+        @nailfest_co
+      </a>
     </footer>
   );
 }

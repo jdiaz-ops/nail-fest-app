@@ -94,6 +94,8 @@ interface Props {
   // The team's look at that screen (?vista=inscrita on the event's page, from
   // «Después de la inscripción»): open on it, with Laura's sample «Asistiré».
   signupPreview?: { result: NailFestSignupResult; email: string; phone: string };
+  // Nail Fest 2027's look: the closing band sits on the mosaic.
+  nf27?: boolean;
 }
 
 // One combined checkout step (Shopify-style, per the admin's own call —
@@ -125,6 +127,7 @@ export default function EventRegistration({
   layout = "page",
   signupScreen,
   signupPreview,
+  nf27,
 }: Props) {
   const hasTicketTypes = ticketTypes.length > 0;
   const [open, setOpen] = useState(Boolean(signupPreview));
@@ -471,6 +474,14 @@ export default function EventRegistration({
               the person scrolled through. Full-bleed via CSS (see
               .event-closing). */}
           <section className="event-closing" ref={closingRef}>
+            {nf27 && (
+              <div className="nf27-closing-mosaic" aria-hidden="true">
+                {["rayos", "ondas", "corazones", "aros", "estrellas", "flores"].map((t) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+                ))}
+              </div>
+            )}
             <div className="event-closing-inner">
               <h2 className={`event-closing-title ${fraunces.className}`}>{closingText}</h2>
               <button type="button" className="event-closing-button" onClick={openModal}>

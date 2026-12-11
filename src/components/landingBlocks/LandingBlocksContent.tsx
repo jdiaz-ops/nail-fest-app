@@ -29,7 +29,6 @@ export interface LandingVenueContext {
   days?: { n: string; weekday: string; time: string }[];
 }
 
-const NF27_TILES = ["rayos", "corazones", "ondas", "aros"] as const;
 const NF27_MOSAIC = ["rayos", "ondas", "corazones", "aros", "estrellas", "flores"] as const;
 
 // Renders Event.landingBlocks in order — see that column's own schema
@@ -225,22 +224,6 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
             if (nf27 && (venue.name || venue.address)) {
               return (
                 <div key={i} className="nf27-venue">
-                  {venue.days && venue.days.length > 0 && (
-                    <div className="nf27-venue-days">
-                      {venue.days.map((d, j) => (
-                        <div key={j} className="nf27-day">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={`/nailfest2027/ficha-${NF27_TILES[j % NF27_TILES.length]}.jpg`} alt="" />
-                          <div className="nf27-day-in">
-                            <span className="nf27-day-n">{d.n}</span>
-                            <span className="nf27-day-chip">
-                              {d.weekday} · {d.time}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
                   {block.imageUrl && (
                     <div className="nf27-venue-photo">
                       {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded venue photo, arbitrary Blob URL */}
@@ -257,7 +240,21 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
                     <div className="nf27-venue-text">
                       {venue.name && <strong>{venue.name}</strong>}
                       {venue.address && <span>{venue.address}</span>}
-                      {!(venue.days && venue.days.length > 0) && venue.hours.map((line) => <span key={line}>{line}</span>)}
+                      {venue.days && venue.days.length > 0 ? (
+                        <div className="nf27-dayrows">
+                          {venue.days.map((d, j) => (
+                            <div key={j} className="nf27-dayrow">
+                              <span className="nf27-dayrow-n">{d.n}</span>
+                              <span className="nf27-dayrow-t">
+                                <b>{d.weekday}</b>
+                                {d.time}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        venue.hours.map((line) => <span key={line}>{line}</span>)
+                      )}
                       {block.mapsUrl && (
                         <a href={block.mapsUrl} target="_blank" rel="noopener noreferrer" className="landing-venue-link">
                           Ver en Google Maps

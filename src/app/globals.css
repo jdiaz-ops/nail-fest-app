@@ -9978,24 +9978,59 @@ body:has(.nf27) { overflow-x: clip; }
 }
 .nf27 .landing-card--img .landing-card-icon { display: none; }
 
-/* Page end: closing band → mosaic strip → one plum footer (the old logo block is hidden: its pink lettering is the old look). */
-.nf27 .event-closing-footer { height: 0; }
+/* Page end (approved mockup «A con pie amarillo»): the closing band sits on the mosaic, a white card holds the line and the
+   button, then one short yellow footer. The old logo block is hidden: its pink lettering is the old look. */
 .nf27 .event-page-footer { display: none; }
-.nf27 .event-closing { margin-bottom: 0; }
-.nf27-strip { height: 64px; margin-top: 0; border-top: 3px solid #5c3c5c; border-bottom: 3px solid #5c3c5c; }
+.nf27 .event-closing-footer { display: none; }
+.nf27 .event-closing {
+  position: relative;
+  overflow: hidden;
+  margin-top: 56px;
+  padding: 56px 20px;
+  background: #7adde2;
+  border-top: 3px solid #5c3c5c;
+  border-bottom: 3px solid #5c3c5c;
+}
+.nf27-closing-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.nf27-closing-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf27 .event-closing-inner {
+  position: relative;
+  max-width: 560px;
+  padding: 30px 24px 32px;
+  background: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #5c3c5c;
+}
+.nf27 .event-closing-title { color: #5c3c5c; font-size: 30px; }
+.nf27 .event-closing-button { background: #f3d946; color: #5c3c5c; border: 3px solid #5c3c5c; box-shadow: 4px 4px 0 #5c3c5c; }
+@media (min-width: 900px) {
+  .nf27 .event-closing { padding: 80px 20px; }
+  .nf27 .event-closing-inner { max-width: 760px; padding: 40px 48px; border-radius: 30px; box-shadow: 8px 8px 0 #5c3c5c; }
+  .nf27 .event-closing-title { font-size: 44px; }
+}
+.nf27-strip { display: none; }
 .nf27-footer {
   margin: 0 calc(50% - 50vw) -120px;
-  padding: 26px 24px 40px;
-  background: #5c3c5c;
-  color: #ffffff;
-  text-align: center;
+  padding: 28px 24px 36px;
+  background: #f3d946;
+  color: #5c3c5c;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
 }
+.nf27-footer-logo { background: #7adde2; border: 3px solid #5c3c5c; border-radius: 22px; box-shadow: 4px 4px 0 #5c3c5c; padding: 10px 16px; line-height: 0; }
+.nf27-footer-logo img { display: block; width: 150px; height: auto; }
+.nf27-footer-text { display: flex; flex-direction: column; gap: 2px; }
+.nf27-footer a { color: #5c3c5c; font-weight: 700; }
 .nf27-footer strong { font-size: 22px; }
-.nf27-footer span { font-size: 16px; }
-@media (min-width: 900px) { .nf27-footer { margin-bottom: -140px; } }
+.nf27-footer span { font-size: 17px; }
+@media (min-width: 900px) {
+  .nf27-footer { margin-bottom: -140px; flex-direction: row; justify-content: space-between; padding: 30px 60px; text-align: center; }
+  .nf27-footer-logo img { width: 130px; }
+}
 
 /* «Demostraciones en Vivo» and «Dónde es» (approved mockups, variant B, 2026-12-11). */
 .nf27-pill {
@@ -10042,8 +10077,7 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-feature-card { width: 100%; padding: 24px; }
   .nf27-feature-card .landing-section-title { font-size: 34px; }
 }
-.nf27-venue { display: grid; gap: 16px; grid-template-areas: "days" "photo" "card"; }
-.nf27-venue-days { grid-area: days; display: grid; gap: 14px; }
+.nf27-venue { display: grid; gap: 16px; grid-template-areas: "photo" "card"; }
 .nf27-venue-photo { grid-area: photo; border: 3px solid #5c3c5c; border-radius: 26px; box-shadow: 7px 7px 0 #5c3c5c; overflow: hidden; }
 .nf27-venue-photo img { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; }
 .nf27-venue-card {
@@ -10061,14 +10095,15 @@ body:has(.nf27) { overflow-x: clip; }
 .nf27-venue-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 17px; color: var(--ink); }
 .nf27-venue-text strong { font-size: 22px; line-height: 1.15; }
 .nf27-venue-text .landing-venue-link { color: #5c3c5c; text-decoration: underline; }
-.nf27-day { position: relative; height: 170px; border: 3px solid #5c3c5c; border-radius: 22px; box-shadow: 5px 5px 0 #5c3c5c; overflow: hidden; }
-.nf27-day > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.nf27-day-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.nf27-day-n { font-size: 70px; font-weight: 700; line-height: 1; color: #ffffff; text-shadow: 4px 4px 0 #5c3c5c; }
-.nf27-day-chip { background: #ffffff; border: 3px solid #5c3c5c; border-radius: 18px; padding: 2px 12px; font-size: 15px; text-wrap: balance; max-width: 92%; font-weight: 700; line-height: 1.35; text-align: center; }
+.nf27-dayrows { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding-top: 14px; border-top: 3px dashed #5c3c5c; }
+.nf27-dayrow { display: flex; align-items: center; gap: 14px; }
+.nf27-dayrow-n { flex: 0 0 48px; height: 48px; border-radius: 50%; background: #df6490; border: 3px solid #5c3c5c; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #ffffff; }
+.nf27-dayrow-t { display: flex; flex-direction: column; line-height: 1.25; font-size: 17px; }
+.nf27-dayrow-t b { font-size: 19px; }
 @media (min-width: 700px) {
-  .nf27-venue { grid-template-columns: 0.9fr 1.1fr; grid-template-areas: "photo card" "photo days"; grid-template-rows: auto 1fr; align-items: start; gap: 20px 28px; }
-  .nf27-venue-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nf27-venue { grid-template-columns: 0.8fr 1.2fr; grid-template-areas: "photo card"; gap: 28px; align-items: stretch; }
   .nf27-venue-photo { height: 100%; }
-  .nf27-venue-photo img { height: 100%; max-height: none; min-height: 460px; }
+  .nf27-venue-photo img { height: 100%; max-height: none; min-height: 380px; }
+  .nf27-venue-card { align-self: center; padding: 28px; }
+  .nf27-venue-text strong { font-size: 26px; }
 }
