@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fraunces900 as fraunces } from "@/fonts";
+import { fraunces900 as fraunces, amaranthNf27 } from "@/fonts";
 import { optimizedSrc, optimizedSrcSet } from "@/lib/optimizedImage";
 import { getOrgSettings } from "@/lib/settings";
 import { getNextEvent } from "@/lib/nextEvent";
@@ -49,6 +49,10 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
   // special case here at all: it's still homepageImageUrl, rendered by
   // the same <img> as any static photo, animating on its own.
   const hasMedia = Boolean(orgSettings.homepageVideoUrl || orgSettings.homepageImageUrl);
+  // Nail Fest 2027 (approved mockup «1B», 2026-12-17): when the event it shows has that look, the cover takes the
+  // landing's faces and colors — same video, same arrangement. Any other event keeps the cover as it was.
+  const nf27 = nextEvent?.theme === "NAIL_FEST_2027";
+  const titleFont = nf27 ? amaranthNf27.className : fraunces.className;
 
   return (
     <>
@@ -63,7 +67,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
     <main
       // The community's home (option B, 2026-10-25): the event as tall as
       // it needs, so the doors to everything show on the first screen.
-      className={hub ? "home-hero--community" : undefined}
+      className={[hub ? "home-hero--community" : "", nf27 ? `home-nf27 ${amaranthNf27.className}` : ""].filter(Boolean).join(" ") || undefined}
       style={{
         position: "relative",
         // 100dvh, not 100vh — same fix already used in ScanAppShell.tsx.
@@ -114,12 +118,22 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
             style={{
               position: "absolute",
               inset: 0,
-              background:
-                "linear-gradient(180deg, rgba(11,46,44,0.12) 0%, rgba(11,46,44,0.22) 38%, rgba(11,46,44,0.58) 68%, rgba(11,46,44,0.94) 100%)",
+              background: nf27
+                ? "linear-gradient(180deg, rgba(92,60,92,0.30) 0%, rgba(92,60,92,0.25) 38%, rgba(70,42,70,0.72) 68%, rgba(52,30,52,0.96) 100%)"
+                : "linear-gradient(180deg, rgba(11,46,44,0.12) 0%, rgba(11,46,44,0.22) 38%, rgba(11,46,44,0.58) 68%, rgba(11,46,44,0.94) 100%)",
               zIndex: 0,
             }}
           />
         </>
+      )}
+
+      {nf27 && (
+        <div className="home-nf27-strip" aria-hidden="true">
+          {["rayos", "ondas", "corazones", "aros", "estrellas", "flores"].map((t) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+          ))}
+        </div>
       )}
 
       {menu && (
@@ -132,7 +146,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
           />
         </div>
       )}
-      <div style={{ position: "relative", zIndex: 1, padding: hub ? "22px 24px 6px" : "32px 24px 20px", textAlign: "center" }}>
+      <div className="home-hero-top" style={{ position: "relative", zIndex: 1, padding: hub ? "22px 24px 6px" : "32px 24px 20px", textAlign: "center" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed logo mark, not worth next/image's overhead here */}
         <img src="/logo.png" alt="Nail Fest" style={{ height: hub ? 56 : 72, width: "auto", margin: "0 auto", display: "block" }} />
         {orgSettings.homepageTagline && (
@@ -161,7 +175,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          maxWidth: 640,
+          maxWidth: nf27 ? 760 : 640,
         }}
       >
         {nextEvent ? (
@@ -171,12 +185,12 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
                 the photo — so the home and the landing feel like one
                 site. The venue card names the place only: the city is
                 in the event name right above it. */}
-            <h1 className={`home-hero-title ${fraunces.className}`} style={{ textShadow: hasMedia ? "0 2px 16px rgba(0,0,0,0.35)" : "none" }}>
+            <h1 className={`home-hero-title ${titleFont}`} style={{ textShadow: hasMedia ? "0 2px 16px rgba(0,0,0,0.35)" : "none" }}>
               {publicEventName(nextEvent)}
             </h1>
             {heroDate && (
               <p className="home-hero-date" style={{ textShadow: hasMedia ? "0 1px 8px rgba(0,0,0,0.35)" : "none" }}>
-                <span className={`home-hero-days ${fraunces.className}`} style={{ color: hasMedia ? "var(--accent)" : "#fff" }}>
+                <span className={`home-hero-days ${titleFont}`} style={{ color: nf27 ? "#fff" : hasMedia ? "var(--accent)" : "#fff" }}>
                   {heroDate.days}
                 </span>
                 <span className="home-hero-date-rest">
@@ -200,15 +214,19 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
               <Link
                 href={`/${nextEvent.slug}`}
                 className="home-hero-cta"
-                style={{
-                  // Against a photo the bright accent, against the solid
-                  // teal fallback the dark ink fill (an accent button would
-                  // vanish into it); the shadow only earns its keep over a
-                  // photo.
-                  background: hasMedia ? "var(--accent)" : "var(--accent-ink)",
-                  color: hasMedia ? "var(--accent-ink)" : "#fff",
-                  boxShadow: hasMedia ? "0 10px 28px -10px rgba(0,0,0,0.55)" : "none",
-                }}
+                style={
+                  nf27
+                    ? undefined
+                    : {
+                        // Against a photo the bright accent, against the solid
+                        // teal fallback the dark ink fill (an accent button would
+                        // vanish into it); the shadow only earns its keep over a
+                        // photo.
+                        background: hasMedia ? "var(--accent)" : "var(--accent-ink)",
+                        color: hasMedia ? "var(--accent-ink)" : "#fff",
+                        boxShadow: hasMedia ? "0 10px 28px -10px rgba(0,0,0,0.55)" : "none",
+                      }
+                }
               >
                 {cta}
               </Link>
