@@ -156,7 +156,20 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
             const items = block.items.filter((item) => item.question.trim() || item.answer.trim());
             return items.length > 0 ? (
               <div key={i} className={nf27 ? "nf27-faq" : undefined}>
-                {block.title && <h2 className={`landing-section-title ${fraunces.className}`}>{block.title}</h2>}
+                {block.title &&
+                  (nf27 ? (
+                    <div className="nf27-faq-head">
+                      <h2 className="landing-section-title">{block.title}</h2>
+                      <div className="nf27-faq-tiles" aria-hidden="true">
+                        {(["rayos", "corazones", "flores"] as const).map((t) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <h2 className={`landing-section-title ${fraunces.className}`}>{block.title}</h2>
+                  ))}
                 <div className={nf27 ? "nf27-faq-grid" : undefined}>
                 {items.map((item, j) => (
                   <details className="sales-faq-item" key={j}>
