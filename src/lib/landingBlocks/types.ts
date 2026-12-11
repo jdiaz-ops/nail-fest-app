@@ -14,6 +14,8 @@ export interface ImageLandingBlock {
   type: "image";
   url: string;
   caption: string;
+  // A second picture for wide screens (≥900px): the one in `url` stays for phones. Both are shown through <picture>.
+  desktopUrl?: string;
 }
 
 // A video: either a file uploaded to Blob storage (mp4/webm) or a YouTube
@@ -324,7 +326,7 @@ function parseOne(rec: Record<string, unknown>, result: LandingBlock[]): void {
   if (rec.type === "text" && typeof rec.html === "string") {
     result.push({ type: "text", html: rec.html });
   } else if (rec.type === "image" && typeof rec.url === "string") {
-    result.push({ type: "image", url: rec.url, caption: str(rec.caption) });
+    result.push({ type: "image", url: rec.url, caption: str(rec.caption), ...(str(rec.desktopUrl) ? { desktopUrl: str(rec.desktopUrl) } : {}) });
   } else if (rec.type === "video" && typeof rec.url === "string") {
     result.push({ type: "video", url: rec.url, caption: str(rec.caption), autoplay: rec.autoplay === true });
   } else if (rec.type === "gallery" && (Array.isArray(rec.items) || Array.isArray(rec.images))) {

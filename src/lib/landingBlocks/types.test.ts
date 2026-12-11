@@ -58,3 +58,14 @@ describe("gallery block", () => {
     ]);
   });
 });
+
+describe("image block with a desktop picture", () => {
+  it("keeps desktopUrl when present and leaves old blocks untouched", () => {
+    const parsed = parseLandingBlocks([
+      { type: "image", url: "a.jpg", caption: "x", desktopUrl: "b.jpg" },
+      { type: "image", url: "c.jpg", caption: "" },
+    ]);
+    expect(parsed[0]).toEqual({ type: "image", url: "a.jpg", caption: "x", desktopUrl: "b.jpg" });
+    expect(parsed[1]).toEqual({ type: "image", url: "c.jpg", caption: "" });
+  });
+});

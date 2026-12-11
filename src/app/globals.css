@@ -10305,3 +10305,8 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27 .nf27-feature, .nf27 .nf27-guest-wrap, .nf27 .nf27-venue, .nf27 .nf27-sechead, .nf27 .nf27-faq, .nf27 .landing-card--img, .nf27 .landing-block-image { margin-top: 44px; }
   .nf27 .landing-card--img { margin-top: 70px; }
 }
+
+/* An image block with a second picture for wide screens: it takes the page's full width there (the horizontal one), framed. */
+@media (min-width: 900px) {
+  .nf27 .landing-block-image--duo { max-width: none; }
+}

@@ -111,9 +111,17 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
 
           case "image":
             return block.url ? (
-              <figure key={i} className="landing-block-image">
+              <figure key={i} className={`landing-block-image${block.desktopUrl ? " landing-block-image--duo" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded, arbitrary Blob URL, one per event */}
-                <img src={block.url} alt={block.caption || ""} />
+                {block.desktopUrl ? (
+                  <picture>
+                    <source media="(min-width: 900px)" srcSet={block.desktopUrl} />
+                    <img src={block.url} alt={block.caption || ""} />
+                  </picture>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded, arbitrary Blob URL
+                  <img src={block.url} alt={block.caption || ""} />
+                )}
                 {block.caption && <figcaption>{block.caption}</figcaption>}
               </figure>
             ) : null;

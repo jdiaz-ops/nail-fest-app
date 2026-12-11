@@ -282,6 +282,7 @@ function ImageBlockEditor({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const desktopRef = useRef<HTMLInputElement>(null);
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -309,9 +310,41 @@ function ImageBlockEditor({
           </button>
         </div>
       )}
+      <span style={{ fontSize: 13, fontWeight: 600 }}>Imagen para celular (vertical, por ejemplo 1080 × 1350)</span>
       <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} disabled={uploading} />
       {uploading && <p style={{ fontSize: 12, color: "#5b5f6b", margin: 0 }}>Subiendo…</p>}
       {error && <p style={{ fontSize: 12, color: "#c2185b", margin: 0 }}>{error}</p>}
+      <span style={{ fontSize: 13, fontWeight: 600, marginTop: 6 }}>Imagen para computador (horizontal, opcional, por ejemplo 2160 × 1440)</span>
+      <span style={{ fontSize: 12, color: "#5b5f6b" }}>Si la subes, en pantallas anchas se muestra esta en lugar de la de celular.</span>
+      {block.desktopUrl && (
+        <div style={{ position: "relative", display: "inline-block" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of an arbitrary uploaded URL */}
+          <img src={block.desktopUrl} alt="" style={{ maxWidth: 280, maxHeight: 160, borderRadius: 8, display: "block", border: "1px solid #e3e1dc" }} />
+          <button type="button" onClick={() => onChange({ ...block, desktopUrl: "" })} style={removeImageButtonStyle} aria-label="Quitar imagen de computador">
+            ×
+          </button>
+        </div>
+      )}
+      <input
+        ref={desktopRef}
+        type="file"
+        accept="image/*"
+        disabled={uploading}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setUploading(true);
+          setError(null);
+          try {
+            const result = await uploadImage(file);
+            if ("url" in result) onChange({ ...block, desktopUrl: result.url });
+            else setError(result.error);
+          } finally {
+            setUploading(false);
+            if (desktopRef.current) desktopRef.current.value = "";
+          }
+        }}
+      />
       <input
         value={block.caption}
         onChange={(e) => onChange({ ...block, caption: e.target.value })}
