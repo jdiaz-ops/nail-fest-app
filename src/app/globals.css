@@ -10223,3 +10223,9 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27-guest-photo { transform: rotate(2deg); align-self: center; }
   .nf27-guest-text { font-size: 20px; }
 }
+
+/* Tighter gap between the event's name and the big date (mobile screenshot, 2026-12-11). */
+.nf27 .event-hero-title { margin-bottom: 0 !important; }
+.nf27 .event-hero-date { margin: 0 0 12px; }
+.nf27 .event-hero-date-days { line-height: 0.9; }
+.nf27 .event-hero-date-rest { padding-top: 4px; }
