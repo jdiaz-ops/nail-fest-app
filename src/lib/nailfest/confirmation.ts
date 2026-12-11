@@ -11,6 +11,7 @@ import { asistireSampleUrl, asistireUrl } from "@/lib/imparables/asistire";
 import type { CalendarEvent } from "@/lib/imparables/confirmationEmail";
 import { defaultInvite, nailFestConfirmationEmail, type NailFestConfirmation, type NailFestTicket } from "./confirmationEmail";
 import { eventHeadingOf } from "./titleLettering";
+import { header27Image } from "./header27";
 
 // What Nail Fest's own confirmation email for its in-person events says
 // (lib/nailfest/confirmationEmail.ts, 2026-10-30), from the database: the
@@ -119,6 +120,19 @@ async function confirmationOf(
     instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
     images: { logo: `${base}/logo.png` },
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
+    ...(event.theme === "NAIL_FEST_2027"
+      ? {
+          nf27: {
+            header: (() => {
+              const h = eventHeadingOf(base, { name: publicEventName(event), startsAt: event.startsAt, endsAt: event.endsAt }, tz, orgSettings.language);
+              return header27Image(base, h);
+            })(),
+            // The PDF's link is the QR's own token under /api/ticket-pdf (the same signed link WhatsApp's document uses).
+            pdfUrls: her.tickets.map((t) => (t.qrImageUrl.includes("/api/ticket-qr/") ? t.qrImageUrl.replace("/api/ticket-qr/", "/api/ticket-pdf/") : null)),
+            assets: { strip: `${base}/nailfest2027/correo-tira.png`, tiles: `${base}/nailfest2027/correo-fichas.png`, wave: `${base}/nailfest2027/correo-onda.png` },
+          },
+        }
+      : {}),
   };
 }
 

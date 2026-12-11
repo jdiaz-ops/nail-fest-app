@@ -1,4 +1,5 @@
 import type { Lettering } from "./titleLettering";
+import { nailFestConfirmationEmail27 } from "./confirmationEmail27";
 
 // Nail Fest's own confirmation email for its in-person events (2026-10-30,
 // first for Cúcuta), as in the approved boceto: the brand's header with the
@@ -46,6 +47,12 @@ export interface NailFestConfirmation {
   site: { url: string; host: string };
   /** The header's name and days as the event's page writes them. */
   heading: EventHeading;
+  /** Nail Fest 2027's look (confirmationEmail27.ts): its header picture, each ticket's PDF link, its pictures. */
+  nf27?: {
+    header: { url: string; width: number; height: number } | null;
+    pdfUrls: (string | null)[];
+    assets: { strip: string; tiles: string; wave: string };
+  };
 }
 
 // The brand's colors (globals.css' --accent and EventRegistration's own), and
@@ -153,6 +160,7 @@ export function defaultInvite(eventName: string, dates: string): string {
 }
 
 export function nailFestConfirmationEmail(c: NailFestConfirmation): { html: string; text: string } {
+  if (c.nf27) return nailFestConfirmationEmail27(c);
   const hello = c.firstName ? `¡Te esperamos, ${c.firstName}!` : "¡Te esperamos!";
   const manyDays = c.days.length > 1;
   const intro = `Ya tienes tu entrada para <b style="color:${INK};">${esc(c.eventName)}</b>. Muestra ${c.tickets.length > 1 ? "estos códigos" : "este código"} en la entrada${

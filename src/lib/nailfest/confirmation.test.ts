@@ -116,4 +116,27 @@ describe("the email", () => {
     expect(defaultInvite("Nail Fest Cúcuta", "Del viernes 6 al domingo 8 de noviembre")).toContain("Es del viernes 6 al domingo 8 de noviembre y");
   });
 
+  it("Nail Fest 2027: the header as one picture, the big-QR ticket with its PDF, no map button, no help line", () => {
+    const { html, text } = nailFestConfirmationEmail({
+      ...c,
+      eventName: "Nail Fest Bogotá",
+      heading: { name: "Nail Fest Bogotá", days: "27 y 28", month: "de febrero", detail: "Sábado y domingo · 2027" },
+      venue: { name: "Cámara Comercio Bogotá - Sede Ciudad Salitre", address: "Avenida El Dorado Nro. 68D-35" },
+      asistire: { url: "https://nailfest.lat/asistire/x.y", image: "https://nailfest.lat/nailfest/asistire-muestra.jpg" },
+      nf27: {
+        header: { url: "https://nailfest.lat/api/correo/cabecera27?n=x&s=y", width: 536, height: 168 },
+        pdfUrls: ["https://nailfest.lat/api/ticket-pdf/abc.def"],
+        assets: { strip: "https://nailfest.lat/nailfest2027/correo-tira.png", tiles: "https://nailfest.lat/nailfest2027/correo-fichas.png", wave: "https://nailfest.lat/nailfest2027/correo-onda.png" },
+      },
+    });
+    expect(html).toContain("¡Te esperamos, Laura!");
+    expect(html).toContain("Descargar mi entrada (PDF)");
+    expect(html).toContain("https://nailfest.lat/api/ticket-pdf/abc.def");
+    expect(html).toContain("api/correo/cabecera27");
+    expect(html).toContain("Cuándo y dónde");
+    expect(html).toContain("10:00 a. m. a 7:00 p. m.");
+    expect(html).not.toContain("Cómo llegar");
+    expect(html).not.toContain("Escríbenos por WhatsApp");
+    expect(text).toContain("Descargar mi entrada (PDF): https://nailfest.lat/api/ticket-pdf/abc.def");
+  });
 });
