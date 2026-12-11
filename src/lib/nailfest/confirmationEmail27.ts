@@ -18,7 +18,7 @@ const tbl = (inner: string, style = "") => `<table role="presentation" width="10
 // again, so the place goes in one with no destination, the ink's own color and no underline.
 const plain = (text: string) => `<a style="color:${PL} !important;text-decoration:none !important;cursor:default;pointer-events:none;">${esc(text)}</a>`;
 const pill = (href: string, label: string, bg = YELLOW) =>
-  `<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background:${bg};color:${PL};border:3px solid ${PL};box-shadow:0 4px 0 ${PL};text-decoration:none;${f(17, 700)}">${label}</a>`;
+  `<a href="${esc(href)}" style="display:inline-block;padding:13px 22px;border-radius:999px;background:${bg};color:${PL};border:3px solid ${PL};box-shadow:0 4px 0 ${PL};text-decoration:none;white-space:nowrap;${f(16, 700)}">${label}</a>`;
 
 function dayRow(label: string, hours: string, tint: string): string {
   const m = /^(\S+)\s+(\d{1,2})$/.exec(label.trim());

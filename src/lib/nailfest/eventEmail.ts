@@ -387,9 +387,12 @@ const band27 = (html: string) => `<tr><td align="center" style="padding:12px 18p
 /** Her tickets as Nail Fest 2027's big-QR cards, each with its PDF link. */
 function cubes27(tickets: OrderTickets): string {
   return tickets.list
-    .map((t, i) => `<div style="margin:${i ? 14 : 4}px 0 ${i === tickets.list.length - 1 ? 16 : 0}px;">${ticketCube(t, t.qrImageUrl.includes("/api/ticket-qr/") ? t.qrImageUrl.replace("/api/ticket-qr/", "/api/ticket-pdf/") : null)}</div>`)
+    .map((t, i) => `<div style="margin:${i ? 14 : 4}px 0 ${i === tickets.list.length - 1 ? 16 : 0}px;">${ticketCube(t, null)}</div>`)
     .join("");
 }
+
+/** Each ticket's PDF link (the QR's own signed token under /api/ticket-pdf), or none for the preview's sample. */
+const pdfLinks27 = (tickets: OrderTickets) => tickets.list.map((t) => (t.qrImageUrl.includes("/api/ticket-qr/") ? t.qrImageUrl.replace("/api/ticket-qr/", "/api/ticket-pdf/") : null));
 
 function buildEventEmail(frame: NailFestEventEmailFrame, mail: NailFestEventEmailContent): { subject: string; text: string; html: string } {
   const tickets = mail.tickets?.list.length ? mail.tickets : null;
@@ -408,6 +411,27 @@ function buildEventEmail(frame: NailFestEventEmailFrame, mail: NailFestEventEmai
   const doubts = sections.findIndex((s) => s.title);
   const message = doubts < 0 ? sections : sections.slice(0, doubts);
   const rest = doubts < 0 ? [] : sections.slice(doubts);
+  // Nail Fest 2027: a card of its own for her tickets' PDF, like «Asistiré» and the colleague's.
+  const download = (() => {
+    if (!look27 || !tickets) return "";
+    const links = pdfLinks27(tickets);
+    const several = tickets.list.length > 1;
+    const buttons = tickets.list
+      .map((_, i) => {
+        const href = links[i] ?? frame.site.url;
+        return `<div style="margin:${i ? 10 : 0}px 0 0;">${BTN(href, several ? `Descargar entrada ${i + 1} de ${tickets.list.length} (PDF)` : "Descargar mi entrada (PDF)")}</div>`;
+      })
+      .join("");
+    return card(
+      `<div style="text-align:center;">
+<div style="${DIS(21)}">${several ? "Descarga tus entradas" : "Descarga tu entrada"}</div>
+<div style="margin:8px auto 14px;max-width:400px;${F(14.5, 400, PL, "line-height:1.55;")}">${several ? "Guárdalas en el celular o imprímelas, y llévalas el día del evento." : "Guárdala en el celular o imprímela, y llévala el día del evento."}</div>
+${buttons}
+</div>`,
+      `background:${MINT};`,
+      "22px 18px 22px"
+    );
+  })();
   const asistire = mail.asistire
     ? card(
         `<div style="text-align:center;">
@@ -457,6 +481,7 @@ ${frame.venue ? `<div style="margin-top:10px;${F(14, 400, GREY, "line-height:1.4
 </td></tr>`}
 ${mail.band?.trim() ? (look27 ? band27(esc(mail.band.trim())) : band(esc(mail.band.trim()))) : ""}
 ${cards(message)}
+${download}
 ${asistire}
 ${mail.colega ? colega : ""}
 ${cards(rest)}
