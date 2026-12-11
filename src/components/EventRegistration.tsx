@@ -538,6 +538,7 @@ export default function EventRegistration({
 
       {open && (
         <div
+          className={nf27 ? "nf27-modal-overlay" : undefined}
           onClick={closeModal}
           style={{
             position: "fixed",
@@ -551,6 +552,7 @@ export default function EventRegistration({
           }}
         >
           <div
+            className={nf27 ? "nf27-modal" : undefined}
             onClick={(e) => e.stopPropagation()}
             style={{
               background: "#fff",
@@ -563,7 +565,7 @@ export default function EventRegistration({
               flexDirection: "column",
             }}
           >
-            <div style={{ padding: "20px 24px 16px", borderBottom: "1px solid #e3e1dc" }}>
+            <div className={nf27 ? "nf27-modal-head" : undefined} style={{ padding: "20px 24px 16px", borderBottom: "1px solid #e3e1dc" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
                 {/* Fecha/lugar ya no se repiten aquí — quedan arriba del botón
                     flotante, en la página misma (ver [eventSlug]/page.tsx),
@@ -573,6 +575,7 @@ export default function EventRegistration({
                 </div>
                 <button
                   type="button"
+                  className={nf27 ? "nf27-modal-close" : undefined}
                   onClick={closeModal}
                   aria-label="Cerrar"
                   style={{ border: "none", background: "transparent", fontSize: 22, lineHeight: 1, cursor: "pointer", color: "#5b5f6b" }}
@@ -582,12 +585,12 @@ export default function EventRegistration({
               </div>
             </div>
 
-            <div style={{ padding: 24 }}>
+            <div className={nf27 ? "nf27-modal-body" : undefined} style={{ padding: 24 }}>
               {step === "checkout" && (
                 <>
                   {hasTicketTypes && (
-                    <div style={{ marginBottom: 24 }}>
-                      <h3 style={{ fontSize: 15, marginTop: 0 }}>Seleccionar entradas</h3>
+                    <div className={nf27 ? "nf27-step nf27-step--ticket" : undefined} style={{ marginBottom: 24 }}>
+                      <h3 className={nf27 ? "nf27-step-title" : undefined} style={{ fontSize: 15, marginTop: 0 }}>Seleccionar entradas</h3>
                       {ticketTypes.map((t) => {
                         const currentQty = selectedTicketTypeId === t.id ? quantity : 0;
                         const soldOut = t.remaining <= 0;
@@ -595,6 +598,7 @@ export default function EventRegistration({
                         return (
                           <div
                             key={t.id}
+                            className={nf27 ? "nf27-ticket" : undefined}
                             style={{
                               border: "1px solid #e3e1dc",
                               borderRadius: 10,
@@ -653,6 +657,7 @@ export default function EventRegistration({
                       onSubmitPayload={handleSubmitPayload}
                       submitting={submitting}
                       submitLabel={registerButtonLabel}
+                      nf27={nf27}
                     />
                   </fieldset>
                   {submitError && <p style={{ color: "#c2185b", fontSize: 13 }}>{submitError}</p>}

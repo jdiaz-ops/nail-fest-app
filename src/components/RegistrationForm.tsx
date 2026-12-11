@@ -78,6 +78,8 @@ interface Props {
   onSubmitPayload: (payload: RegisterPayload) => void;
   submitting: boolean;
   submitLabel: string;
+  // Nail Fest 2027: the form in numbered steps (data / who you are) with the submit bar pinned to the modal's bottom.
+  nf27?: boolean;
 }
 
 // Now shared with SegmentComposer.tsx's "País (código telefónico)" filter
@@ -140,6 +142,7 @@ export default function RegistrationForm({
   onSubmitPayload,
   submitting,
   submitLabel,
+  nf27 = false,
 }: Props) {
   const searchParams = useSearchParams();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -364,26 +367,9 @@ export default function RegistrationForm({
   const profession = byKey(questions, "profession");
   const customQuestions = questions.filter((q) => !q.locked);
 
-  return (
-    <form onSubmit={handleSubmit} noValidate>
-      {/* Honeypot — invisible to a real person (off-canvas via absolute
-          positioning, not display:none/visibility:hidden, since some bots
-          specifically skip those two and still fill in a field that just
-          LOOKS present in the DOM), but a plain empty text input to
-          anything scripting the form. tabIndex=-1 keeps it out of
-          keyboard tab order, aria-hidden keeps screen readers from ever
-          announcing it, autoComplete="off" plus a name a form-filler
-          extension might still target on its own. Checked server-side in
-          /api/register — a non-empty value here never touches the DB. */}
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
-      />
-      <h2 style={{ fontSize: 18, marginBottom: 4 }}>Tus datos</h2>
+  const identityFields = (
+    <>
+      <h2 className={nf27 ? "nf27-step-title" : undefined} style={{ fontSize: 18, marginBottom: 4 }}>Tus datos</h2>
       <p style={{ fontSize: 12, color: "var(--danger)", marginTop: 0, marginBottom: 16 }}>* Campos obligatorios</p>
 
       {fullName &&
@@ -524,9 +510,13 @@ export default function RegistrationForm({
         </Row>
       )}
 
+    </>
+  );
+  const professionField = (
+    <>
       {profession && (
         <fieldset style={{ border: "none", padding: 0, margin: "16px 0" }}>
-          <legend style={{ padding: 0, marginBottom: 8 }}>
+          <legend className={nf27 ? "nf27-step-title" : undefined} style={{ padding: 0, marginBottom: 8 }}>
             {profession.label}
             <Req required={profession.required} />
           </legend>
@@ -542,6 +532,10 @@ export default function RegistrationForm({
         </fieldset>
       )}
 
+    </>
+  );
+  const customFields = (
+    <>
       {customQuestions.map((q) => {
         if (q.type === "RADIO") {
           return (
@@ -631,6 +625,44 @@ export default function RegistrationForm({
         );
       })}
 
+    </>
+  );
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      {/* Honeypot — invisible to a real person (off-canvas via absolute
+          positioning, not display:none/visibility:hidden, since some bots
+          specifically skip those two and still fill in a field that just
+          LOOKS present in the DOM), but a plain empty text input to
+          anything scripting the form. tabIndex=-1 keeps it out of
+          keyboard tab order, aria-hidden keeps screen readers from ever
+          announcing it, autoComplete="off" plus a name a form-filler
+          extension might still target on its own. Checked server-side in
+          /api/register — a non-empty value here never touches the DB. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+      />
+      {nf27 ? (
+        <>
+          <section className="nf27-step nf27-step--data">{identityFields}</section>
+          <section className="nf27-step nf27-step--who">
+            {professionField}
+            {customFields}
+          </section>
+        </>
+      ) : (
+        <>
+          {identityFields}
+          {professionField}
+          {customFields}
+        </>
+      )}
+
       {errorMessage && <p style={{ color: "#c2185b" }}>{errorMessage}</p>}
 
       {/* Botón antes del texto legal, no después — "quiero que el botón
@@ -640,6 +672,7 @@ export default function RegistrationForm({
           .primary por defecto (no se tocó la clase global — otros
           botones .primary en el resto del admin no deben cambiar) para
           que de verdad se note más que antes. */}
+      <div className={nf27 ? "nf27-cta-bar" : undefined}>
       <button
         className="primary"
         type="submit"
@@ -648,6 +681,7 @@ export default function RegistrationForm({
       >
         {submitting ? "Enviando…" : submitLabel}
       </button>
+      </div>
 
       {/* Ningún checkbox de consentimiento ya — ni logística, ni
           marketing/publicidad, ni WhatsApp. Todo queda implícito en la
