@@ -94,7 +94,7 @@ export default function NailFestSignedUp({
       </p>
 
       {nf27 && result.ticketPdf && (
-        <a className="nf27-ok-pdf" href={result.ticketPdf} download="entrada-nailfest.pdf" {...external}>
+        <a className="nf27-ok-pdf" href={result.ticketPdf} download {...external}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 3v12M6.5 10.5L12 16l5.5-5.5M4 20h16" />
           </svg>

@@ -8,7 +8,7 @@ import { emailProvider } from "@/lib/email";
 import { senderNameFor } from "@/lib/brand";
 import { broadcastEmail, broadcastEmailHtml } from "@/lib/email/templates";
 import { buildUnsubscribeUrl } from "@/lib/unsubscribe";
-import { renderTicketPdfBuffer } from "@/lib/ticketPdf";
+import { renderTicketPdfBuffer, ticketPdfFileName } from "@/lib/ticketPdf";
 import { ticketBannerFor } from "@/lib/imparables/promo";
 import { nailFestEventEmail } from "@/lib/nailfest/eventEmail";
 import { asistireFor, bannerOf, nailFestEventEmailFrame, usesNailFestEventEmail } from "@/lib/nailfest/eventEmailFrame";
@@ -211,6 +211,7 @@ export async function sendEventBroadcast(
                   city: broadcast.event!.city || undefined,
                   startsAt: broadcast.event!.startsAt,
                   endsAt: broadcast.event!.endsAt ?? undefined,
+                  scheduleDays: broadcast.event!.scheduleDays,
                   ticketTypeName: registration.ticketTypeId ? ticketTypeNames.get(registration.ticketTypeId) : undefined,
                   ticketCount: registration.ticketCount,
                   confirmationCode: confirmationCodeFor(registration.id),
@@ -218,6 +219,7 @@ export async function sendEventBroadcast(
                   timezone: orgSettings.timezone,
                   language: orgSettings.language,
                   imparables: imparablesBanner,
+                  nf27: broadcast.event!.theme === "NAIL_FEST_2027",
                 }).catch((err) => {
                   console.error("broadcast ticket PDF render failed", person.email, err);
                   return null;
@@ -270,7 +272,7 @@ export async function sendEventBroadcast(
               // From the name its event's emails come from (2026-11-04: «Manicuristas Imparables» for the congress).
               fromName: senderNameFor(broadcast.event),
               attachments: pdfAttachment
-                ? [{ filename: "entrada-nailfest.pdf", content: pdfAttachment, contentType: "application/pdf" }]
+                ? [{ filename: ticketPdfFileName({ nf27: broadcast.event!.theme === "NAIL_FEST_2027", eventName: publicEventName(broadcast.event!), startsAt: broadcast.event!.startsAt, timezone: orgSettings?.timezone ?? "America/Bogota", language: orgSettings?.language ?? "es" }), content: pdfAttachment, contentType: "application/pdf" }]
                 : undefined,
             });
             await db.emailLog.create({

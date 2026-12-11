@@ -13,6 +13,7 @@ import { QR_RENDER_OPTS } from "@/lib/qr";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { COVER_HOOK, PILLARS } from "@/lib/imparables/schedule";
 import { ticketBannerFor, type TicketImparablesBanner } from "@/lib/imparables/promo";
+import { drawNf27Page, loadNf27Assets, NF27_PAGE_H, NF27_PAGE_W } from "@/lib/ticketPdf27";
 
 // One self-contained, printable ticket — attached to every confirmation
 // send (sendTicketEmail.ts), to event emails that carry it (broadcasts.ts)
@@ -52,6 +53,16 @@ export interface TicketPdfData {
   language: string;
   /** Manicuristas Imparables' banner, when this event's tickets carry it (lib/imparables/promo.ts ticketBannerFor). */
   imparables?: TicketImparablesBanner | null;
+  /** Nail Fest 2027's ticket (lib/ticketPdf27.ts). */
+  nf27?: boolean;
+}
+
+/** The file's name: «Entrada Nail Fest Bogota 2027.pdf» for Nail Fest 2027, «entrada-nailfest.pdf» for the rest. */
+export function ticketPdfFileName(data: Pick<TicketPdfData, "nf27" | "eventName" | "startsAt" | "timezone" | "language">): string {
+  if (!data.nf27) return "entrada-nailfest.pdf";
+  const year = formatDateInTz(data.startsAt, { year: "numeric" }, data.timezone, data.language);
+  const name = data.eventName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w .-]/g, "").replace(/\s+/g, " ").trim();
+  return `Entrada ${name}${name.includes(year) ? "" : ` ${year}`}.pdf`;
 }
 
 /** The QR of every sample ticket (the admin's looks at it, a test email's): a string that opens nothing, never a
@@ -219,6 +230,45 @@ export async function renderTicketPdfBuffer(data: TicketPdfData): Promise<Buffer
   const found = loadAssets();
   const art = data.imparables ? loadBannerArt() : null;
   const banner = data.imparables && art ? data.imparables : null;
+
+  const a27 = data.nf27 ? loadNf27Assets() : null;
+  if (a27) {
+    return new Promise((resolve, reject) => {
+      const doc = new PDFDocument({ size: [NF27_PAGE_W, NF27_PAGE_H], margin: 0, autoFirstPage: false });
+      const chunks: Buffer[] = [];
+      doc.on("data", (chunk) => chunks.push(chunk));
+      doc.on("end", () => resolve(Buffer.concat(chunks)));
+      doc.on("error", reject);
+      const admits = several ? 1 : Math.max(1, data.ticketCount ?? 1);
+      const input = {
+        eventName: data.eventName,
+        heroDays: hero.days,
+        heroMonth: hero.month,
+        heroDetail: hero.detail,
+        when,
+        placeName: place || data.city || "Por anunciar",
+        placeSub: place ? [data.venueName ? data.venueAddress : null, data.city].filter(Boolean).join(", ") : "",
+        show: [show[0]!, show[1]!] as [string, string],
+        qrFor: (i: number, x: number, y: number, size: number) => drawQr(doc, pages[i]!.qrToken, x, y, size),
+        pages: pages.map((p) => ({
+          holder: ticketHolderName(attendeeName, p.ticketNumber),
+          typeName: data.ticketTypeName ?? "Entrada",
+          code: p.confirmationCode,
+          admits,
+        })),
+      };
+      try {
+        pages.forEach((_, index) => {
+          doc.addPage({ size: [NF27_PAGE_W, NF27_PAGE_H], margin: 0 });
+          doc.rect(0, 0, NF27_PAGE_W, NF27_PAGE_H).fill(PAGE_BG);
+          drawNf27Page(doc, a27, input, index);
+        });
+        doc.end();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
 
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: [PAGE_W, PAGE_H], margin: 0, autoFirstPage: false });
@@ -569,5 +619,6 @@ export async function buildTicketPdfDataForRegistration(registrationId: string):
     timezone: orgSettings.timezone,
     language: orgSettings.language,
     imparables: await ticketBannerFor(registration.event),
+    nf27: registration.event.theme === "NAIL_FEST_2027",
   };
 }

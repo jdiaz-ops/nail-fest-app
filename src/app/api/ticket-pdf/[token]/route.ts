@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyQrToken } from "@/lib/ticket";
-import { buildTicketPdfDataForRegistration, renderTicketPdfBuffer } from "@/lib/ticketPdf";
+import { buildTicketPdfDataForRegistration, renderTicketPdfBuffer, ticketPdfFileName } from "@/lib/ticketPdf";
 
 // Serves the ticket PDF as a normal URL — same "the token IS the
 // credential" reasoning as /api/ticket-qr (this endpoint is
@@ -24,7 +24,7 @@ export async function GET(_req: NextRequest, { params }: { params: { token: stri
   return new NextResponse(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": "inline; filename=entrada-nailfest.pdf",
+      "Content-Disposition": `inline; filename="${ticketPdfFileName(data)}"`,
       // Not cacheable: the same link has to reflect the order as it is now
       // (e.g. an order edited to 2 tickets gets the companion's page), and
       // it's a per-person document, not a shared asset. Rendering is cheap.

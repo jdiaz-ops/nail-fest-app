@@ -30,6 +30,7 @@ export async function sampleTicketPdf(event: Event, opts: { banner?: boolean; ti
     timezone: orgSettings.timezone,
     language: orgSettings.language,
     imparables: await ticketBannerFor(event, { force: opts.banner }),
+    nf27: event.theme === "NAIL_FEST_2027",
   });
 }
 

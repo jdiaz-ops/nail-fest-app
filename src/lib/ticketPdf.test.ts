@@ -4,7 +4,7 @@ vi.mock("@/lib/db", () => ({ db: {} }));
 vi.mock("@/lib/settings", () => ({ getOrgSettings: vi.fn() }));
 vi.mock("@/lib/imparables/promo", () => ({ ticketBannerFor: vi.fn() }));
 
-import { SAMPLE_QR_TOKEN, renderTicketPdfBuffer, type TicketPdfData } from "./ticketPdf";
+import { SAMPLE_QR_TOKEN, renderTicketPdfBuffer, ticketPdfFileName, type TicketPdfData } from "./ticketPdf";
 import { issueQrToken } from "./ticket";
 
 const base = (): TicketPdfData => ({
@@ -82,5 +82,31 @@ describe("the ticket's PDF (boceto 3)", () => {
     const pdf = (await renderTicketPdfBuffer({ ...base(), qrToken: issueQrToken("r1"), ticketCount: 2, imparables: null })).toString("latin1");
     expect(pdf).not.toContain("/URI");
     expect(pdf).not.toMatch(/\+Cinzel/);
+  });
+
+  it("Nail Fest 2027: its own page in Amaranth, one per ticket, named «Entrada Nail Fest Bogota 2027.pdf»", async () => {
+    vi.stubEnv("APP_SECRET_KEY", "secreto-de-prueba");
+    const data = {
+      ...base(),
+      nf27: true,
+      eventName: "Nail Fest Bogotá",
+      city: "Bogotá",
+      venueName: "Cámara Comercio Bogotá - Sede Ciudad Salitre",
+      venueAddress: "Avenida El Dorado Nro. 68D-35",
+      startsAt: new Date("2027-02-27T15:00:00Z"),
+      endsAt: new Date("2027-02-28T22:00:00Z"),
+      scheduleDays: [
+        { opensAt: "2027-02-27T15:00:00Z", closesAt: "2027-02-27T23:00:00Z" },
+        { opensAt: "2027-02-28T15:00:00Z", closesAt: "2027-02-28T22:00:00Z" },
+      ],
+      qrToken: issueQrToken("cmvlbk6ab0007dn89u4wj94y2"),
+    };
+    const pdf = await renderTicketPdfBuffer({ ...data, ticketCount: 1 });
+    expect(pageCount(pdf)).toBe(1);
+    expect(pdf.toString("latin1")).toMatch(/\/MediaBox \[0 0 450 860\]/);
+    expect(pdf.toString("latin1")).toMatch(/\/BaseFont \/[A-Z]{6}\+Amaranth/);
+    expect(pageCount(await renderTicketPdfBuffer({ ...data, ticketCount: 2 }))).toBe(2);
+    expect(ticketPdfFileName(data)).toBe("Entrada Nail Fest Bogota 2027.pdf");
+    expect(ticketPdfFileName({ ...data, nf27: false })).toBe("entrada-nailfest.pdf");
   });
 });

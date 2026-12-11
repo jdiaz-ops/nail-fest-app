@@ -2,7 +2,7 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { whatsappProvider } from "./index";
 import { recordOutboundMessage } from "./inbox";
-import { buildTicketPdfDataForRegistration } from "@/lib/ticketPdf";
+import { buildTicketPdfDataForRegistration, ticketPdfFileName } from "@/lib/ticketPdf";
 
 /** The Bandeja "Reenviar PDF por WhatsApp" action — the same real
  * problem WhatChimp never solved: someone writes in saying the
@@ -32,7 +32,7 @@ export async function sendTicketPdfViaWhatsApp(
     const result = await whatsappProvider.sendDocument({
       to: phone,
       link,
-      filename: "entrada-nailfest.pdf",
+      filename: ticketPdfFileName(data),
       caption,
     });
     await recordOutboundMessage({

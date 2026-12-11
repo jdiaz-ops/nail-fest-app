@@ -4,7 +4,7 @@ import { emailProvider } from "@/lib/email";
 import { senderNameFor } from "@/lib/brand";
 import { confirmationEmail } from "@/lib/email/templates";
 import { renderConfirmationFromTemplate, renderSubjectFromTemplate } from "@/lib/confirmationTemplate";
-import { renderTicketPdfBuffer } from "@/lib/ticketPdf";
+import { renderTicketPdfBuffer, ticketPdfFileName } from "@/lib/ticketPdf";
 import { ticketBannerFor } from "@/lib/imparables/promo";
 import { getOrgSettings } from "@/lib/settings";
 import { confirmationCodeFor, ticketHolderName, ticketsFor } from "@/lib/ticket";
@@ -237,6 +237,7 @@ export async function sendTicketEmail(params: {
           timezone: orgSettings.timezone,
           language: orgSettings.language,
           imparables: params.event.slug ? await ticketBannerFor({ ...params.event, slug: params.event.slug }) : null,
+          nf27: params.event.theme === "NAIL_FEST_2027",
         })
       : null;
     const sent = await emailProvider.sendTransactional({
@@ -246,7 +247,7 @@ export async function sendTicketEmail(params: {
       html,
       fromName: senderNameFor(params.event),
       attachments: pdfAttachment
-        ? [{ filename: "entrada-nailfest.pdf", content: pdfAttachment, contentType: "application/pdf" }]
+        ? [{ filename: ticketPdfFileName({ nf27: params.event.theme === "NAIL_FEST_2027", eventName: publicEventName(params.event), startsAt: params.event.startsAt, timezone: orgSettings.timezone, language: orgSettings.language }), content: pdfAttachment, contentType: "application/pdf" }]
         : undefined,
     });
     await db.emailLog.create({
