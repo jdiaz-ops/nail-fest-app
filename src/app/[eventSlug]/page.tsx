@@ -47,8 +47,23 @@ const findEvent = cache((slug: string) => db.event.findUnique({ where: { slug } 
 // reason; it was navy blue).
 export async function generateMetadata({ params }: { params: { eventSlug: string } }): Promise<Metadata> {
   const event = await findEvent(params.eventSlug);
-  if (!event || event.theme !== "IMPARABLES") return {};
+  if (!event) return {};
   const name = publicEventName(event);
+  if (event.theme !== "IMPARABLES") {
+    // What WhatsApp, Instagram, Facebook… show when the link is shared: title, one line and the cover image.
+    if (event.status !== "PUBLISHED") return {};
+    const when = new Intl.DateTimeFormat("es-CO", { timeZone: "America/Bogota", day: "numeric", month: "long", year: "numeric" }).format(event.startsAt);
+    const place = [event.venueName, event.city].filter(Boolean).join(", ");
+    const desc = (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || [when, place].filter(Boolean).join(" · ");
+    const baseUrl = process.env.APP_BASE_URL;
+    return {
+      title: name,
+      description: desc,
+      ...(baseUrl ? { metadataBase: new URL(baseUrl) } : {}),
+      openGraph: { title: name, description: desc, type: "website", locale: "es_CO", ...(event.imageUrl ? { images: [{ url: event.imageUrl }] } : {}) },
+      twitter: { card: event.imageUrl ? "summary_large_image" : "summary", title: name, description: desc, ...(event.imageUrl ? { images: [event.imageUrl] } : {}) },
+    };
+  }
   const description = (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || `${name}: un congreso de Nail Fest.`;
   const base = process.env.APP_BASE_URL;
   return {
