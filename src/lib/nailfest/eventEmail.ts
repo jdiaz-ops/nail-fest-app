@@ -1,4 +1,5 @@
 import { htmlToPlainText } from "@/lib/email/templates";
+import { ticketCube } from "./confirmationEmail27";
 import { isolateTicketTag, TICKET_TAG, ticketCards, ticketLines, type OrderTickets } from "./eventTickets";
 import { BG, FONTS, GREY, INK, LINE, MINT, MINT_LINE, MINT_TEXT, PAGE, PEACH_SOFT, PINK, TEAL_DEEP, TEAL_INK, band, button, display, esc, eventHeading, sans, table, type EventHeading } from "./confirmationEmail";
 
@@ -37,6 +38,8 @@ export interface NailFestEventEmailFrame {
   /** The «Asistiré» template, empty, for her card. */
   asistireImage: string;
   site: { url: string; host: string };
+  /** Nail Fest 2027's look (approved 2026-12-12): its header picture and the fichas strip; none: the usual design. */
+  nf27?: { header: { url: string; width: number; height: number } | null; strip: string };
 }
 
 export interface NailFestEventEmailContent {
@@ -54,6 +57,25 @@ export interface NailFestEventEmailContent {
   /** The email's banner to leave out (eventEmailFrame.ts's bannerOf): the src of the wide image it opens with. */
   banner: string | null;
 }
+
+// Nail Fest 2027's look is the same email with its colors and faces swapped (plum ink, Amaranth, yellow buttons, lilac cards
+// with plum borders): `look27` is on only while nailFestEventEmail builds one (everything here is synchronous).
+let look27 = false;
+const PL = "#5c3c5c";
+const A27 = "Amaranth, 'Trebuchet MS', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const ink = () => (look27 ? PL : INK);
+const textc = () => (look27 ? PL : "#2b2d33");
+const linkc = () => (look27 ? "#df6490" : TEAL_DEEP);
+const F = (size: number, weight = 400, color = INK, extra = "") =>
+  look27 ? `font-family:${A27};font-size:${size}px;font-weight:${weight >= 600 ? 700 : 400};color:${color === "#ffffff" ? "#ffffff" : PL};${extra}` : sans(size, weight, color, extra);
+const DIS = (size: number, weight = 900, color = INK, extra = "") =>
+  look27 ? `font-family:${A27};font-size:${size + 2}px;font-weight:700;color:${color === "#ffffff" ? "#ffffff" : PL};line-height:1.15;${extra}` : display(size, weight, color, extra);
+const BTN = (href: string, label: string, colors?: string) =>
+  look27
+    ? `<a href="${esc(href)}" style="display:inline-block;padding:12px 26px;border-radius:999px;background:${colors?.includes("#ffffff") ? "#ffffff" : "#f3d946"};color:${PL};border:3px solid ${PL};box-shadow:0 4px 0 ${PL};text-decoration:none;${F(16, 700, PL)}">${label}</a>`
+    : colors
+      ? button(href, label, colors)
+      : button(href, label);
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 const BLOCKS = new Set(["p", "h1", "h2", "h3", "ul", "ol", "hr", "figure", "img", "blockquote", "iframe"]);
@@ -180,9 +202,9 @@ const align = (attrs: string) => /text-align:\s*(center|right|justify)/i.exec(at
 /** Its words' tags in the design's colors: bold in ink, links in teal, images full width with round corners. */
 function inline(html: string): string {
   return html
-    .replace(/<strong\b[^>]*>/g, `<strong style="font-weight:700;color:${INK};">`)
-    .replace(/<b>/g, `<b style="font-weight:700;color:${INK};">`)
-    .replace(/<a\b([^>]*)>/g, (_, attrs: string) => `<a${attrs.replace(/\sstyle="[^"]*"/i, "")} style="color:${TEAL_DEEP};font-weight:700;text-decoration:underline;">`)
+    .replace(/<strong\b[^>]*>/g, `<strong style="font-weight:700;color:${ink()};">`)
+    .replace(/<b>/g, `<b style="font-weight:700;color:${ink()};">`)
+    .replace(/<a\b([^>]*)>/g, (_, attrs: string) => `<a${attrs.replace(/\sstyle="[^"]*"/i, "")} style="color:${linkc()};font-weight:700;text-decoration:underline;">`)
     .replace(/<img\b([^>]*?)\/?>/g, (_, attrs: string) => `<img${attrs.replace(/\sstyle="[^"]*"/i, "")} style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:14px;">`);
 }
 
@@ -190,8 +212,18 @@ const TEXT = "#2b2d33";
 
 /** Two columns: the emoji (or nothing, for the lines under it) and its words. */
 function row(emoji: string, words: string, size: number, extra = ""): string {
+  if (look27) {
+    // A lilac row with its emoji on a yellow tile (the lines under an emoji line up with its words).
+    const tile = emoji
+      ? `<table role="presentation" width="42" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:42px;background:#f3d946;border:3px solid ${PL};border-radius:13px;"><tr><td align="center" style="padding:8px 0;font-size:19px;line-height:1;">${emoji}</td></tr></table>`
+      : "&nbsp;";
+    return table(
+      `<tr><td width="56" valign="middle" style="width:56px;padding:12px 0 12px 14px;">${tile}</td><td valign="middle" style="padding:12px 14px 12px 6px;${F(size, 400, PL, "line-height:1.45;")}">${inline(words)}</td></tr>`,
+      `margin:0 0 10px;background:#fbf1fa;border:3px solid ${PL};border-radius:18px;${extra}`
+    );
+  }
   return table(
-    `<tr><td width="28" valign="top" style="width:28px;padding:0;font-size:${size + 1}px;line-height:1.45;">${emoji || "&nbsp;"}</td><td valign="top" style="padding:0;${sans(size, 400, TEXT, "line-height:1.55;")}">${inline(words)}</td></tr>`,
+    `<tr><td width="28" valign="top" style="width:28px;padding:0;font-size:${size + 1}px;line-height:1.45;">${emoji || "&nbsp;"}</td><td valign="top" style="padding:0;${F(size, 400, textc(), "line-height:1.55;")}">${inline(words)}</td></tr>`,
     `margin:0 0 10px;${extra}`
   );
 }
@@ -241,21 +273,21 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
     if (b.tag === "figure" || b.tag === "img") {
       const caption = /<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i.exec(b.inner)?.[1];
       const media = b.tag === "img" ? b.outer : b.inner.replace(/<figcaption[\s\S]*?<\/figcaption>/i, "");
-      push(`<div style="margin:4px 0 16px;">${inline(media)}${caption ? `<div style="margin-top:6px;${sans(12.5, 400, GREY)}">${caption}</div>` : ""}</div>`);
+      push(`<div style="margin:4px 0 16px;">${inline(media)}${caption ? `<div style="margin-top:6px;${F(12.5, 400, GREY)}">${caption}</div>` : ""}</div>`);
       continue;
     }
     if (/^h[123]$/.test(b.tag)) {
       const heading = b.tag === "h1" ? 25 : b.tag === "h2" ? 21 : 18;
-      push(`<div style="margin:16px 0 10px;${display(heading, 900, INK, align(b.attrs) ? `text-align:${align(b.attrs)};` : "")}">${inline(b.inner)}</div>`);
+      push(`<div style="margin:16px 0 10px;${DIS(heading, 900, INK, align(b.attrs) ? `text-align:${align(b.attrs)};` : "")}">${inline(b.inner)}</div>`);
       continue;
     }
     if (b.tag === "ul" || b.tag === "ol") {
       const items = b.inner.replace(/<li\b[^>]*>/g, `<li style="margin:0 0 6px;">`);
-      push(`<${b.tag} style="margin:0 0 12px;padding-left:22px;${sans(size, 400, TEXT, "line-height:1.6;")}">${inline(items)}</${b.tag}>`);
+      push(`<${b.tag} style="margin:0 0 12px;padding-left:22px;${F(size, 400, textc(), "line-height:1.6;")}">${inline(items)}</${b.tag}>`);
       continue;
     }
     if (b.tag === "blockquote") {
-      push(`<div style="margin:0 0 14px;padding:4px 0 4px 14px;border-left:3px solid ${PINK};${sans(size, 400, GREY, "line-height:1.6;font-style:italic;")}">${inline(b.inner)}</div>`);
+      push(`<div style="margin:0 0 14px;padding:4px 0 4px 14px;border-left:3px solid ${PINK};${F(size, 400, GREY, "line-height:1.6;font-style:italic;")}">${inline(b.inner)}</div>`);
       continue;
     }
     // A paragraph — or anything else at the top, read as one.
@@ -299,7 +331,7 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
     }
     // As it's written (2026-10-30, the team: no capitals it didn't type).
     if (words.length <= 70 && words.endsWith(":")) {
-      push(`<div style="margin:18px 0 8px;${sans(15.5, 700, TEAL_DEEP, "line-height:1.4;")}">${esc(words)}</div>`);
+      push(`<div style="margin:18px 0 8px;${F(15.5, 700, TEAL_DEEP, "line-height:1.4;")}">${esc(words)}</div>`);
       continue;
     }
     // A link alone on its line: a button.
@@ -307,7 +339,7 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
     if (link && !/<img\b/i.test(link[2]!)) {
       const href = attr(link[1]!, "href");
       if (href) {
-        push(`<div style="margin:10px 0 16px;text-align:${align(b.attrs) ?? "center"};">${button(decode(href), esc(words))}</div>`);
+        push(`<div style="margin:10px 0 16px;text-align:${align(b.attrs) ?? "center"};">${BTN(decode(href), esc(words))}</div>`);
         continue;
       }
     }
@@ -317,24 +349,61 @@ export function designedSections(bodyHtml: string, banner: string | null = null,
       continue;
     }
     const a = align(b.attrs);
-    push(`<p style="margin:0 0 12px;${sans(size, 400, TEXT, `line-height:1.6;${a ? `text-align:${a};` : ""}`)}">${inline(inner)}</p>`);
+    push(`<p style="margin:0 0 12px;${F(size, 400, textc(), `line-height:1.6;${a ? `text-align:${a};` : ""}`)}">${inline(inner)}</p>`);
   }
   return sections.filter((s) => s.parts.length || s.title);
 }
 
 /** A card on the page, 12px from its sides. */
-const card = (inner: string, look: string, padding = "22px 20px 12px") =>
-  `<tr><td style="padding:14px 12px 0;">${table(`<tr><td style="padding:${padding};">${inner}</td></tr>`, `${look}border-radius:18px;`)}</td></tr>`;
+const card = (inner: string, look: string, padding = "22px 20px 12px") => {
+  if (look27) {
+    // Plum-bordered cards: white, lilac (the mint and peach ones) or cream (the teal one).
+    const fill = look.includes(TEAL_DEEP) ? "#fff4c9" : look.includes(MINT) || look.includes(PEACH_SOFT) ? "#fbf1fa" : "#ffffff";
+    return `<tr><td style="padding:14px 18px 0;">${table(`<tr><td style="padding:${padding};">${inner}</td></tr>`, `background:${fill};border:3px solid ${PL};border-radius:22px;`)}</td></tr>`;
+  }
+  return `<tr><td style="padding:14px 12px 0;">${table(`<tr><td style="padding:${padding};">${inner}</td></tr>`, `${look}border-radius:18px;`)}</td></tr>`;
+};
 
 export function nailFestEventEmail(frame: NailFestEventEmailFrame, mail: NailFestEventEmailContent): { subject: string; text: string; html: string } {
+  look27 = Boolean(frame.nf27);
+  try {
+    return buildEventEmail(frame, mail);
+  } finally {
+    look27 = false;
+  }
+}
+
+/** Nail Fest 2027's header: the fichas strip and the name and days as its page writes them, in one picture. */
+function header27Html(frame: NailFestEventEmailFrame): string {
+  const n = frame.nf27!;
+  const h = frame.heading;
+  return `<tr><td style="line-height:0;font-size:0;border-bottom:3px solid ${PL};"><img src="${esc(n.strip)}" width="594" alt="" style="display:block;width:100%;max-width:594px;height:auto;border:0;"></td></tr>
+<tr><td style="padding:24px 34px 20px;background:#ffffff;">${
+    n.header
+      ? `<img src="${esc(n.header.url)}" width="${n.header.width}" height="${n.header.height}" alt="${esc(h.name)} · ${esc(h.days)} ${esc(h.month)} · ${esc(h.detail)}" style="display:block;width:${n.header.width}px;max-width:100%;height:auto;border:0;">`
+      : `<div style="${F(40, 700, PL)}">${esc(h.name)}</div><div style="${F(54, 700, "#df6490", "line-height:1;")}">${esc(h.days)} <span style="${F(26, 700, PL)}">${esc(h.month)}</span></div><div style="${F(17, 400, PL)}">${esc(h.detail)}</div>`
+  }</td></tr>`;
+}
+
+/** The band under the header, in Nail Fest 2027's turquoise. */
+const band27 = (html: string) => `<tr><td align="center" style="padding:12px 18px;background:#7adde2;border-top:3px solid ${PL};border-bottom:3px solid ${PL};${F(21, 700, PL)}">${html}</td></tr>`;
+
+/** Her tickets as Nail Fest 2027's big-QR cards, each with its PDF link. */
+function cubes27(tickets: OrderTickets): string {
+  return tickets.list
+    .map((t, i) => `<div style="margin:${i ? 14 : 4}px 0 ${i === tickets.list.length - 1 ? 16 : 0}px;">${ticketCube(t, t.qrImageUrl.includes("/api/ticket-qr/") ? t.qrImageUrl.replace("/api/ticket-qr/", "/api/ticket-pdf/") : null)}</div>`)
+    .join("");
+}
+
+function buildEventEmail(frame: NailFestEventEmailFrame, mail: NailFestEventEmailContent): { subject: string; text: string; html: string } {
   const tickets = mail.tickets?.list.length ? mail.tickets : null;
-  const sections = designedSections(isolateTicketTag(mail.bodyHtml), mail.banner, tickets ? ticketCards(tickets, frame.eventName) : null);
+  const sections = designedSections(isolateTicketTag(mail.bodyHtml), mail.banner, tickets ? (look27 ? cubes27(tickets) : ticketCards(tickets, frame.eventName)) : null);
   const preheader = textOf(mail.bodyHtml.split(TICKET_TAG).join("")).slice(0, 110);
   const cards = (list: Section[]) =>
     list
       .map((s) =>
         s.title
-          ? card(`<div style="margin:0 0 12px;${display(20)}">${esc(s.title)}</div>${s.parts.join("")}`, `background:${MINT};border:1px solid ${MINT_LINE};`, "20px 18px 10px")
+          ? card(`<div style="margin:0 0 12px;${DIS(20)}">${esc(s.title)}</div>${s.parts.join("")}`, `background:${MINT};border:1px solid ${MINT_LINE};`, "20px 18px 10px")
           : card(s.parts.join(""), "background:#ffffff;")
       )
       .join("");
@@ -346,10 +415,10 @@ export function nailFestEventEmail(frame: NailFestEventEmailFrame, mail: NailFes
   const asistire = mail.asistire
     ? card(
         `<div style="text-align:center;">
-<div style="${display(21)}">¡Cuéntale a todos que vas!</div>
-<div style="margin:8px auto 14px;max-width:400px;${sans(14.5, 400, GREY, "line-height:1.55;")}">Sube una foto tuya y te armamos tu imagen «Asistiré» para historias y publicaciones.</div>
+<div style="${DIS(21)}">¡Cuéntale a todos que vas!</div>
+<div style="margin:8px auto 14px;max-width:400px;${F(14.5, 400, GREY, "line-height:1.55;")}">Sube una foto tuya y te armamos tu imagen «Asistiré» para historias y publicaciones.</div>
 <a href="${esc(mail.asistire)}" style="display:block;text-decoration:none;"><img src="${esc(frame.asistireImage)}" width="120" alt="Tu imagen «¡Asistiré!»" style="display:block;margin:0 auto 14px;width:120px;height:auto;border:0;border-radius:12px;"></a>
-${button(mail.asistire, "Crear mi imagen")}
+${BTN(mail.asistire, "Crear mi imagen")}
 </div>`,
         `background:${PEACH_SOFT};`,
         "22px 18px 22px"
@@ -357,9 +426,9 @@ ${button(mail.asistire, "Crear mi imagen")}
     : "";
   const colega = card(
     `<div style="text-align:center;">
-<div style="${display(21, 900, "#ffffff")}">¿Vas con una colega?</div>
-<div style="margin:8px auto 14px;max-width:400px;${sans(14.5, 400, MINT_TEXT, "line-height:1.55;")}">${frame.share.free ? "La entrada es gratis: compártele el enlace para que se inscriba y tenga la suya." : "Compártele el enlace para que se inscriba y tenga la suya."}</div>
-${button(frame.share.url, "Compartir por WhatsApp", `background:#ffffff;color:${TEAL_INK};`)}
+<div style="${DIS(21, 900, look27 ? PL : "#ffffff")}">¿Vas con una colega?</div>
+<div style="margin:8px auto 14px;max-width:400px;${F(14.5, 400, look27 ? PL : MINT_TEXT, "line-height:1.55;")}">${frame.share.free ? "La entrada es gratis: compártele el enlace para que se inscriba y tenga la suya." : "Compártele el enlace para que se inscriba y tenga la suya."}</div>
+${BTN(frame.share.url, "Compartir por WhatsApp", `background:#ffffff;color:${TEAL_INK};`)}
 </div>`,
     `background:${TEAL_DEEP};`,
     "22px 18px 22px"
@@ -374,32 +443,33 @@ ${button(frame.share.url, "Compartir por WhatsApp", `background:#ffffff;color:${
 <meta name="supported-color-schemes" content="light only">
 <title>${esc(mail.subject)}</title>
 ${FONTS}
+${look27 ? `<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&amp;display=swap" rel="stylesheet">` : ""}
 <style>
 body{margin:0;padding:0;background:${PAGE};-webkit-text-size-adjust:100%;}
 a{color:inherit;}
 </style>
 </head>
-<body style="margin:0;padding:0;background:${PAGE};">
+<body style="margin:0;padding:0;background:${look27 ? "#ece6ec" : PAGE};">
 <div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:${PAGE};">${esc(preheader)}</div>
 ${table(
   `<tr><td align="center" style="padding:16px 6px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:${BG};border-radius:20px;overflow:hidden;border-collapse:separate;">
-<tr><td align="center" style="padding:24px 18px 20px;background:${BG};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;${look27 ? `background:#ffffff;border:3px solid ${PL};border-radius:26px;` : `background:${BG};border-radius:20px;`}overflow:hidden;border-collapse:separate;">
+${look27 ? header27Html(frame) : `<tr><td align="center" style="padding:24px 18px 20px;background:${BG};">
 <img src="${esc(frame.logo)}" width="110" alt="Nail Fest" style="display:block;margin:0 auto;width:110px;height:auto;border:0;">
 ${eventHeading(frame.heading)}
-${frame.venue ? `<div style="margin-top:10px;${sans(14, 400, GREY, "line-height:1.45;")}">${esc(frame.venue)}</div>` : ""}
-</td></tr>
-${mail.band?.trim() ? band(esc(mail.band.trim())) : ""}
+${frame.venue ? `<div style="margin-top:10px;${F(14, 400, GREY, "line-height:1.45;")}">${esc(frame.venue)}</div>` : ""}
+</td></tr>`}
+${mail.band?.trim() ? (look27 ? band27(esc(mail.band.trim())) : band(esc(mail.band.trim()))) : ""}
 ${cards(message)}
 ${asistire}
 ${mail.colega ? colega : ""}
 ${cards(rest)}
-<tr><td align="center" style="padding:24px 20px 26px;${sans(13, 400, GREY, "line-height:1.7;")}">
-${frame.helpUrl ? `¿Dudas? <a href="${esc(frame.helpUrl)}" style="font-weight:700;color:${TEAL_DEEP};text-decoration:none;">Escríbenos por WhatsApp</a> · ` : ""}Síguenos en <a href="${esc(frame.instagram.url)}" style="font-weight:700;color:${TEAL_DEEP};text-decoration:none;">${esc(frame.instagram.handle)}</a>
+${look27 ? `<tr><td align="center" style="padding:28px 20px 28px;${F(14, 400, PL, "line-height:1.7;")}">Donde se reúne el mundo de las uñas<br><span style="font-size:12px;">Recibes este correo porque te inscribiste a ${esc(frame.eventName)} · <a href="${esc(frame.site.url)}" style="color:${PL};">${esc(frame.site.host)}</a></span></td></tr>` : `<tr><td align="center" style="padding:24px 20px 26px;${F(13, 400, GREY, "line-height:1.7;")}">
+${frame.helpUrl ? `¿Dudas? <a href="${esc(frame.helpUrl)}" style="font-weight:700;color:${linkc()};text-decoration:none;">Escríbenos por WhatsApp</a> · ` : ""}Síguenos en <a href="${esc(frame.instagram.url)}" style="font-weight:700;color:${linkc()};text-decoration:none;">${esc(frame.instagram.handle)}</a>
 <img src="${esc(frame.logo)}" width="64" alt="Nail Fest" style="display:block;margin:10px auto 2px;width:64px;height:auto;border:0;">
 Donde se reúne el mundo de las uñas<br>
 <span style="font-size:12px;">Recibes este correo porque te inscribiste a ${esc(frame.eventName)} · <a href="${esc(frame.site.url)}" style="color:${GREY};">${esc(frame.site.host)}</a></span>
-</td></tr>
+</td></tr>`}
 </table>
 </td></tr>`,
   `background:${PAGE};`

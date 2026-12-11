@@ -32,7 +32,7 @@ function dayRow(label: string, hours: string, tint: string): string {
   )}</td></tr>`;
 }
 
-function ticketCube(t: NailFestTicket, pdfUrl: string | null): string {
+export function ticketCube(t: NailFestTicket, pdfUrl: string | null): string {
   return tbl(
     `<tr><td align="center" style="padding:22px 20px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#ffffff;border:3px solid ${PL};border-radius:16px;"><tr><td style="padding:10px;line-height:0;"><img src="${esc(t.qrImageUrl)}" width="180" height="180" alt="Código QR de tu entrada" style="display:block;width:180px;height:180px;border:0;"></td></tr></table>

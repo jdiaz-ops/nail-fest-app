@@ -164,3 +164,22 @@ describe("the email", () => {
     expect(html).not.toContain("Crear mi imagen");
   });
 });
+
+describe("Nail Fest 2027's look", () => {
+  const frame27: NailFestEventEmailFrame = {
+    ...FRAME,
+    nf27: { header: { url: "https://nailfest.lat/api/correo/cabecera27?n=x&s=y", width: 536, height: 168 }, strip: "https://nailfest.lat/nailfest2027/correo-tira.png" },
+  };
+  it("swaps the faces and colors, keeps its content, and goes back for the next email", () => {
+    const a = nailFestEventEmail(frame27, mail);
+    expect(a.html).toContain("api/correo/cabecera27");
+    expect(a.html).toContain("Amaranth");
+    expect(a.html).toContain("Falta 1 semana");
+    expect(a.html).toContain("¿Vas con una colega?");
+    expect(a.html).not.toContain("Escríbenos por WhatsApp");
+    const b = nailFestEventEmail(FRAME, mail);
+    expect(b.html).not.toContain("Amaranth");
+    expect(b.html).toContain("Escríbenos por WhatsApp");
+  });
+});
+

@@ -10,6 +10,7 @@ import { asistireSampleUrl, asistireUrl } from "@/lib/imparables/asistire";
 import { defaultNailFestShareText, NAIL_FEST_DESIGN } from "./confirmation";
 import { hasNailFestAsistire } from "./asistire";
 import { eventHeadingOf } from "./titleLettering";
+import { header27Image } from "./header27";
 import { sampleTickets, TICKET_TAG } from "./eventTickets";
 import { nailFestEventEmail, topBlocks, type NailFestEventEmailFrame } from "./eventEmail";
 
@@ -48,6 +49,14 @@ export async function nailFestEventEmailFrame(event: Event): Promise<NailFestEve
     logo: `${base}/logo.png`,
     asistireImage: `${base}/${event.theme === "NAIL_FEST_2027" ? "nailfest2027" : "nailfest"}/asistire-muestra.jpg`,
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
+    ...(event.theme === "NAIL_FEST_2027"
+      ? {
+          nf27: {
+            header: header27Image(base, eventHeadingOf(base, { name: publicEventName(event), startsAt: event.startsAt, endsAt: event.endsAt }, orgSettings.timezone, orgSettings.language)),
+            strip: `${base}/nailfest2027/correo-tira.png`,
+          },
+        }
+      : {}),
   };
 }
 
