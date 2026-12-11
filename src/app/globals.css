@@ -10237,3 +10237,19 @@ body:has(.nf27) { overflow-x: clip; }
 .nf27 .event-hero-date { margin: 0 0 12px; }
 .nf27 .event-hero-date-days { line-height: 0.9; }
 .nf27 .event-hero-date-rest { padding-top: 4px; }
+
+/* Title above the «points» cards, approved mockup 3 (2026-12-11). */
+.nf27-sechead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: -6px; }
+.nf27-sechead-text { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nf27-sechead .landing-section-title { margin: 0; font-size: 30px; line-height: 1.12; color: #5c3c5c; text-wrap: balance; }
+.nf27-sechead-wave { width: 160px; height: 14px; color: #7adde2; }
+.nf27-sechead-tiles { display: flex; gap: 8px; flex: 0 0 auto; margin-top: 6px; }
+.nf27-sechead-tiles img { width: 36px; height: 36px; object-fit: cover; border: 3px solid #5c3c5c; border-radius: 12px; box-shadow: 2px 2px 0 #5c3c5c; }
+.nf27-sechead-tiles img:nth-child(1) { transform: rotate(-6deg); }
+.nf27-sechead-tiles img:nth-child(2) { transform: rotate(5deg); }
+.nf27-sechead-tiles img:nth-child(3) { transform: rotate(-4deg); }
+@media (min-width: 640px) {
+  .nf27-sechead .landing-section-title { font-size: 44px; }
+  .nf27-sechead-wave { width: 220px; }
+  .nf27-sechead-tiles img { width: 46px; height: 46px; }
+}

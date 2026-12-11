@@ -241,6 +241,27 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
               skip.add(i + 1);
               return <Nf27Venue key={i} block={next} venue={venue} title={block.title} />;
             }
+            // Nail Fest 2027: the title above the «points» cards (¿Qué encontrarás…?) with a wavy underline and three tiles (approved mockup 3).
+            if (nf27 && block.title && next && next.type === "points") {
+              return (
+                <div key={i} className="nf27-sechead">
+                  <div className="nf27-sechead-text">
+                    {block.eyebrow && <span className="landing-section-eyebrow">{block.eyebrow}</span>}
+                    <h2 className="landing-section-title">{block.title}</h2>
+                    <svg className="nf27-sechead-wave" viewBox="0 0 220 14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 7q9-10 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" />
+                    </svg>
+                    {block.intro && <p className="landing-section-intro">{block.intro}</p>}
+                  </div>
+                  <div className="nf27-sechead-tiles" aria-hidden="true">
+                    {(["estrellas", "flores", "aros"] as const).map((t) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+                    ))}
+                  </div>
+                </div>
+              );
+            }
             return block.title || block.intro || block.eyebrow ? (
               <div key={i} className="landing-section">
                 {block.eyebrow && <span className="landing-section-eyebrow">{block.eyebrow}</span>}
