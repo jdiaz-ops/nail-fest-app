@@ -4,8 +4,8 @@ import type { NailFestConfirmation, NailFestTicket } from "./confirmationEmail";
 // the header as the event's page writes it). Tables and inline styles like the other one; the header's words are one
 // picture (header27.ts), the fichas strip, the tiles and the wave are pictures in /public/nailfest2027.
 
-/** The color around the email in the inbox (Nail Fest 2027): the light turquoise; change it here for both its emails. */
-export const MAIL_BG_27 = "#dff6f7";
+/** The color around the email in the inbox (Nail Fest 2027): the very light yellow; change it here for both its emails. */
+export const MAIL_BG_27 = "#fff4c9";
 const PL = "#5c3c5c";
 const PINK = "#df6490";
 const YELLOW = "#f3d946";
