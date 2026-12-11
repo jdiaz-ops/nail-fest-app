@@ -244,6 +244,10 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
               <div key={i} className={`landing-points landing-points--${block.tone}`}>
                 {items.map((item, j) => (
                   <div key={j} className="landing-point">
+                    {nf27 && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="nf27-point-stamp" src={`/nailfest2027/ficha-${NF27_MOSAIC[j % NF27_MOSAIC.length]}.jpg`} alt="" />
+                    )}
                     {item.title && <h3 className="landing-point-title">{item.title}</h3>}
                     {item.text && <p className="landing-point-text">{item.text}</p>}
                   </div>
