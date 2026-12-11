@@ -144,7 +144,7 @@ export default function LandingBlocksContent({ blocks, venue, event }: { blocks:
 
           case "card":
             return block.title || block.html ? (
-              <div key={i} className={`landing-card landing-card--${block.tone}`}>
+              <div key={i} className={`landing-card landing-card--${block.tone}${block.imageUrl ? " landing-card--img" : ""}${block.imageUrl && /gratis/i.test(block.html ?? "") ? " landing-card--gratis" : ""}`}>
                 {block.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded photo, arbitrary Blob URL
                   <img src={block.imageUrl} alt={block.title} className="landing-card-image" />

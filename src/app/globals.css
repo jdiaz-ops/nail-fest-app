@@ -9902,3 +9902,77 @@ body:has(.imp.nf) {
 @media (min-width: 900px) {
   .nf27 .event-page-sidebar { top: 28px; }
 }
+
+/* Nail Fest 2027's cards («Sorpresa» and the like): pale lilac, plum outline and hard shadow. A card WITH a photo
+   (a portrait one, e.g. the tote bag) gets it hanging off the top-right corner instead of lost in a wide empty box;
+   «GRATIS» sticker when its text says so. Approved mockup «C en lila» (2026-12-11). */
+.nf27 .landing-card {
+  background: #fbf1fa;
+  border: 3px solid #5c3c5c;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #5c3c5c;
+  padding: 22px;
+}
+.nf27 .landing-card--pink,
+.nf27 .landing-card--teal,
+.nf27 .landing-card--peach { background: #fbf1fa; border-color: #5c3c5c; }
+.nf27 .landing-card-icon { background: #7adde2; border: 3px solid #5c3c5c; color: #5c3c5c; }
+.nf27 .landing-card-eyebrow,
+.nf27 .landing-card--pink .landing-card-eyebrow,
+.nf27 .landing-card--peach .landing-card-eyebrow {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #5c3c5c;
+  border: 3px solid #5c3c5c;
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.nf27 .landing-card-title { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.nf27 .landing-card-body { font-size: 17px; }
+.nf27 .landing-card--img { position: relative; margin-top: 130px; padding-top: 150px; }
+.nf27 .landing-card--img .landing-card-image {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  width: 200px;
+  max-height: none;
+  height: auto;
+  transform: translateX(-50%) rotate(3deg);
+  border: 3px solid #5c3c5c;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #5c3c5c;
+  background: #ffffff;
+}
+.nf27 .landing-card--gratis::after {
+  content: "GRATIS";
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 30px);
+  transform: rotate(-8deg);
+  background: #df6490;
+  color: #ffffff;
+  border: 3px solid #5c3c5c;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #5c3c5c;
+  padding: 2px 20px;
+  font-size: 26px;
+  font-weight: 700;
+}
+@media (min-width: 700px) {
+  .nf27 .landing-card--img { margin-top: 60px; padding: 40px 340px 40px 44px; min-height: 300px; }
+  .nf27 .landing-card--img .landing-card-image {
+    top: -46px;
+    left: auto;
+    right: 40px;
+    width: 268px;
+    transform: rotate(3deg);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 #5c3c5c;
+  }
+  .nf27 .landing-card--gratis::after { top: -30px; left: auto; right: 300px; font-size: 32px; padding: 6px 26px; box-shadow: 4px 4px 0 #5c3c5c; }
+  .nf27 .landing-card--img .landing-card-title { font-size: 44px; }
+  .nf27 .landing-card--img .landing-card-body { font-size: 21px; }
+}
+.nf27 .landing-card--img .landing-card-icon { display: none; }
