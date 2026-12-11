@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { fraunces800and900 } from "@/fonts";
 import RegistrationForm, { type QuestionView, type RegisterPayload } from "./RegistrationForm";
 import EventGalleryCarousel from "./EventGalleryCarousel";
+import Nf27SecHead from "./nailfest2027/Nf27SecHead";
 import { track, waitForFbpCookie, ensureFbcCookie } from "./tracking";
 import { formatPhoneDisplay, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/brand";
 import NailFestSignedUp, { type NailFestSignupResult, type NailFestSignupScreen } from "./nailfest/SignedUp";
@@ -440,7 +441,7 @@ export default function EventRegistration({
 
               {galleryImageUrls.length > 0 && (
                 <>
-                  {galleryTitle && <h2 className={`event-gallery-title ${fraunces.className}`}>{galleryTitle}</h2>}
+                  {galleryTitle && (nf27 ? <Nf27SecHead title={galleryTitle} className="nf27-sechead--gallery" /> : <h2 className={`event-gallery-title ${fraunces.className}`}>{galleryTitle}</h2>)}
                   <EventGalleryCarousel imageUrls={galleryImageUrls} />
                 </>
               )}

@@ -10357,3 +10357,5 @@ body:has(.nf27) { overflow-x: clip; }
   .nf27 .nf27-day .scroll-carousel-nav > .scroll-carousel-arrow:last-child { right: 36px; }
   .nf27 .nf27-day .scroll-carousel-dots { margin-top: 20px; }
 }
+
+.nf27 .nf27-sechead--gallery { margin: 40px 0 22px; }

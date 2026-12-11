@@ -1,6 +1,7 @@
 import { fraunces900 } from "@/fonts";
 import ScrollCarousel from "@/components/ScrollCarousel";
 import GalleryGrid from "./GalleryGrid";
+import Nf27SecHead from "@/components/nailfest2027/Nf27SecHead";
 import ReviewsSection from "@/components/reviews/ReviewsSection";
 import ReviewsBadge from "@/components/reviews/ReviewsBadge";
 import { instagramHandles, youtubeVideo, type AgendaRow, type LandingBlock, type LandingCardIcon } from "@/lib/landingBlocks/types";
@@ -69,24 +70,6 @@ function dayLabelOf(b: LandingBlock | undefined): string | null {
   if (!b) return null;
   const t = b.type === "text" ? plain(b.html) : b.type === "heading" ? plain(b.title) : "";
   return t && t.length < 60 && DAY_RE.test(t) ? t : null;
-}
-function Nf27SecHead({ title }: { title: string }) {
-  return (
-    <div className="nf27-sechead">
-      <div className="nf27-sechead-text">
-        <h2 className="landing-section-title">{title}</h2>
-        <svg className="nf27-sechead-wave" viewBox="0 0 220 14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 7q9-10 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0 18 0" />
-        </svg>
-      </div>
-      <div className="nf27-sechead-tiles" aria-hidden="true">
-        {(["estrellas", "flores", "aros"] as const).map((t) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
-        ))}
-      </div>
-    </div>
-  );
 }
 function Nf27Day({ label, gallery }: { label: string; gallery: Extract<LandingBlock, { type: "gallery" }> }) {
   const m = DAY_RE.exec(label)!;
