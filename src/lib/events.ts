@@ -244,34 +244,6 @@ export async function duplicateEvent(sourceId: string): Promise<Event> {
   return copy;
 }
 
-// The fields «Copiar todo desde otro evento» overwrites on the target: its look and its content. Never the name, URL (slug),
-// status, dates, capacity, venue, Zoom, tickets or anything people did (registrations, scans, stats).
-const COPY_CONTENT_FIELDS = [
-  "publicName", "subtitle", "description", "imageUrl", "galleryImageUrls", "galleryTitle", "ctaNote", "closingText",
-  "registerButtonLabel", "landingBlocks", "useLandingBlocks", "theme", "salesPageContent",
-  "confirmationEmailHtml", "confirmationEmailSubject", "confirmationEmailDesign", "shareText", "confirmationTips",
-  "signupScreenDesign", "broadcastDesign", "emailSenderName", "imparablesTicketBanner",
-] as const;
-
-/** Copies the design and content of `sourceId` onto `targetId` (see COPY_CONTENT_FIELDS). Returns what the target had
- * before, so the caller can hand it back as a backup. */
-export async function copyEventContent(sourceId: string, targetId: string) {
-  if (sourceId === targetId) throw new Error("same_event");
-  const [source, target] = await Promise.all([
-    db.event.findUniqueOrThrow({ where: { id: sourceId } }),
-    db.event.findUniqueOrThrow({ where: { id: targetId } }),
-  ]);
-  const backup: Record<string, unknown> = {};
-  const data: Record<string, unknown> = {};
-  for (const f of COPY_CONTENT_FIELDS) {
-    backup[f] = target[f];
-    const v = source[f];
-    data[f] = v === null && (f === "landingBlocks" || f === "salesPageContent") ? Prisma.JsonNull : v;
-  }
-  await db.event.update({ where: { id: targetId }, data: data as Prisma.EventUpdateInput });
-  return { backup: { eventId: target.id, slug: target.slug, name: target.name, savedAt: new Date().toISOString(), fields: backup } };
-}
-
 /** Thrown by deleteEvent when the event has real people attached to it —
  * the caller (the API route) turns this into a 409 with a message the
  * admin actually understands, instead of a raw DB foreign-key error. */

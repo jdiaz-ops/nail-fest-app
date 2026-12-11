@@ -21,7 +21,6 @@ export default async function EventShellLayout({ children, params }: { children:
   ]);
   if (!event) notFound();
   const isAdmin = user?.role === "ADMIN";
-  const otherEvents = isAdmin ? await db.event.findMany({ where: { id: { not: event.id } }, select: { id: true, name: true }, orderBy: { updatedAt: "desc" } }) : [];
 
   const eventWhen =
     formatDateInTz(event.startsAt, { dateStyle: "medium", timeStyle: "short" }, orgSettings.timezone, orgSettings.language) +
@@ -38,7 +37,6 @@ export default async function EventShellLayout({ children, params }: { children:
       eventSlug={event.slug}
       eventFormat={event.format}
       isAdmin={isAdmin}
-      otherEvents={otherEvents}
       imparables={event.theme === "IMPARABLES"}
     >
       {children}
