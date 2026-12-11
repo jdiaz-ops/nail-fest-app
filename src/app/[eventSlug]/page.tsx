@@ -384,7 +384,7 @@ export default async function EventLandingPage({
         />
       </Suspense>
       {nf27 && (
-        <Nf27Footer brandName={orgSettings.name} cityName={event.city} />
+        <Nf27Footer cityName={event.city} />
       )}
     </main>
   );

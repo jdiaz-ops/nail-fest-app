@@ -10028,7 +10028,7 @@ body:has(.nf27) { overflow-x: clip; }
 .nf27-footer strong { font-size: 22px; }
 .nf27-footer span { font-size: 17px; }
 @media (min-width: 900px) {
-  .nf27-footer { margin-bottom: -140px; flex-direction: row; justify-content: space-between; padding: 30px 60px; text-align: center; }
+  .nf27-footer { margin-bottom: -140px; flex-direction: row; justify-content: center; gap: 36px; padding: 30px 60px; text-align: left; }
   .nf27-footer-logo img { width: 130px; }
 }
 
