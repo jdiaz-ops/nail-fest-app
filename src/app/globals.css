@@ -10216,12 +10216,20 @@ body:has(.nf27) { overflow-x: clip; }
 .nf27-guest-text { grid-area: text; font-size: 17px; line-height: 1.55; color: #5c3c5c; }
 .nf27-guest-text p { margin: 0 0 10px; }
 .nf27-guest-text p:last-child { margin-bottom: 0; }
-@media (min-width: 760px) {
+.nf27-guest-wrap { container-type: inline-size; }
+.nf27-guest-photo { justify-self: center; width: 100%; max-width: 440px; }
+/* Two columns only when the card itself is wide (the page's own column is narrow next to the sidebar). */
+@container (min-width: 820px) {
   .nf27-guest { grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; grid-template-areas: "label photo" "text photo"; gap: 18px 40px; padding: 40px 44px; align-items: start; }
   .nf27-guest-stamp { left: 40px; width: 80px; height: 80px; }
   .nf27-guest-label { font-size: 26px; margin-top: 10px; }
-  .nf27-guest-photo { transform: rotate(2deg); align-self: center; }
+  .nf27-guest-photo { transform: rotate(2deg); align-self: center; max-width: none; }
   .nf27-guest-text { font-size: 20px; }
+}
+@container (min-width: 480px) and (max-width: 819px) {
+  .nf27-guest { padding: 40px 28px 28px; }
+  .nf27-guest-label { font-size: 24px; }
+  .nf27-guest-text { font-size: 18px; }
 }
 
 /* Tighter gap between the event's name and the big date (mobile screenshot, 2026-12-11). */

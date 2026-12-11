@@ -199,7 +199,8 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
               skip.add(i + 1);
               if (bio) skip.add(i + 2);
               return (
-                <div key={i} className="nf27-guest">
+                <div key={i} className="nf27-guest-wrap">
+                <div className="nf27-guest">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="nf27-guest-stamp" src="/nailfest2027/ficha-flores.jpg" alt="" />
                   <h2 className="nf27-guest-label">{block.title}</h2>
@@ -208,6 +209,7 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
                     <img src={next.url} alt={next.caption || block.title} />
                   </div>
                   {bio && <div className="nf27-guest-text event-description" dangerouslySetInnerHTML={{ __html: bio.html }} />}
+                </div>
                 </div>
               );
             }
