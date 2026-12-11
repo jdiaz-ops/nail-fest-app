@@ -43,5 +43,6 @@ export function nailFestSignupResult(registrationId: string): NailFestSignupResu
 
 /** Laura's, for the team's preview: the sample «Asistiré». */
 export function nailFestSignupSample(event: Pick<Event, "id">): NailFestSignupResult {
-  return { asistire: asistireSampleUrl(event.id) };
+  // The team's look: the sample ticket PDF stands in for hers.
+  return { asistire: asistireSampleUrl(event.id), ticketPdf: `/api/admin/events/${event.id}/entrada-muestra` };
 }

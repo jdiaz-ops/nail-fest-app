@@ -119,7 +119,7 @@ export default function NailFestSignedUp({
 
       <div className="nf-ok-asis">
         {/* eslint-disable-next-line @next/next/no-img-element -- a sample of the image, small */}
-        <img src="/nailfest/asistire-muestra.jpg" alt="" width={58} height={78} />
+        <img src={nf27 ? "/nailfest2027/asistire-muestra.jpg" : "/nailfest/asistire-muestra.jpg"} alt="" width={58} height={nf27 ? 103 : 78} />
         <div>
           <b>¡Cuéntale a todos que vas!</b>
           <small>Tu foto en la imagen «Asistiré», para tus historias.</small>

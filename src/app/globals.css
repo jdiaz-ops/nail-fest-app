@@ -10439,3 +10439,4 @@ body:has(.nf27) { overflow-x: clip; }
 .imp.nf27as .imp-co-btn { background: #f3d946; color: #5c3c5c !important; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 0 5px 0 #5c3c5c; font-weight: 700; }
 .imp.nf27as .imp-as-vista { box-shadow: 4px 4px 0 #5c3c5c; border: 3px solid #5c3c5c; border-radius: 20px; }
 .imp.nf27as .imp-as-redes b { color: #df6490; }
+.nf-ok--27 { padding-right: 9px; padding-bottom: 9px; }

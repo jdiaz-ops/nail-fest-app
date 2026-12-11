@@ -46,7 +46,7 @@ export async function nailFestEventEmailFrame(event: Event): Promise<NailFestEve
     helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
     instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
     logo: `${base}/logo.png`,
-    asistireImage: `${base}/nailfest/asistire-muestra.jpg`,
+    asistireImage: `${base}/${event.theme === "NAIL_FEST_2027" ? "nailfest2027" : "nailfest"}/asistire-muestra.jpg`,
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
   };
 }

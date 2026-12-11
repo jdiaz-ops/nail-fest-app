@@ -114,7 +114,7 @@ async function confirmationOf(
     tickets: her.tickets,
     people: her.people,
     pdfAttached: her.pdfAttached,
-    asistire: her.asistire ? { url: her.asistire, image: `${base}/nailfest/asistire-muestra.jpg` } : null,
+    asistire: her.asistire ? { url: her.asistire, image: `${base}/${event.theme === "NAIL_FEST_2027" ? "nailfest2027" : "nailfest"}/asistire-muestra.jpg` } : null,
     share: { url: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${page.toString()}`)}` },
     helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
     instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
