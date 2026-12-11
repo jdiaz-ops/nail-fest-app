@@ -179,7 +179,8 @@ export default function LandingBlocksContent({ blocks, venue, event, nf27 = fals
           case "heading": {
             // Nail Fest 2027: a heading followed by a photo is one piece — the photo beside a mosaic panel holding the title.
             const next = blocks[i + 1];
-            if (nf27 && block.title && next && next.type === "image" && next.url) {
+            // Only «Demostraciones…» (the approved piece); every other heading + photo keeps its usual layout.
+            if (nf27 && /demostraci/i.test(block.title) && next && next.type === "image" && next.url) {
               skip.add(i + 1);
               return (
                 <div key={i} className="nf27-feature">
