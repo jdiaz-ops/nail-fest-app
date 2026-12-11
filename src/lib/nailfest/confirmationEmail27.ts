@@ -14,6 +14,9 @@ const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Amaranth:wgh
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const f = (size: number, weight = 400, color = PL, extra = "") => `font-family:${FONT};font-size:${size}px;font-weight:${weight};color:${color};${extra}`;
 const tbl = (inner: string, style = "") => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;${style}">${inner}</table>`;
+// Gmail and Apple Mail link a place or an address on their own (blue, underlined). Text inside an anchor of ours isn't linked
+// again, so the place goes in one with no destination, the ink's own color and no underline.
+const plain = (text: string) => `<a style="color:${PL} !important;text-decoration:none !important;cursor:default;pointer-events:none;">${esc(text)}</a>`;
 const pill = (href: string, label: string, bg = YELLOW) =>
   `<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background:${bg};color:${PL};border:3px solid ${PL};box-shadow:0 4px 0 ${PL};text-decoration:none;${f(17, 700)}">${label}</a>`;
 
@@ -55,8 +58,8 @@ export function nailFestConfirmationEmail27(c: NailFestConfirmation): { html: st
   const hasVenue = Boolean(c.venue.name || c.venue.address);
   const venue = hasVenue
     ? `<tr><td>${tbl(
-        `<tr><td width="62" valign="middle" style="width:62px;padding:14px 0 14px 16px;"><table role="presentation" width="46" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:46px;background:${TURQ};border:3px solid ${PL};border-radius:23px;"><tr><td align="center" style="padding:9px 0;font-size:18px;line-height:1;">&#128205;</td></tr></table></td><td valign="middle" style="padding:14px 16px 14px 8px;"><div style="${f(18, 700, PL, "line-height:1.25;")}">${esc(c.venue.name ?? c.venue.address ?? "")}</div>${
-          c.venue.name && c.venue.address ? `<div style="${f(15, 400, PL, "line-height:1.3;")}">${esc(c.venue.address)}</div>` : ""
+        `<tr><td width="62" valign="middle" style="width:62px;padding:14px 0 14px 16px;"><table role="presentation" width="46" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:46px;background:${TURQ};border:3px solid ${PL};border-radius:23px;"><tr><td align="center" style="padding:9px 0;font-size:18px;line-height:1;">&#128205;</td></tr></table></td><td valign="middle" style="padding:14px 16px 14px 8px;"><div style="${f(18, 700, PL, "line-height:1.25;")}">${plain(c.venue.name ?? c.venue.address ?? "")}</div>${
+          c.venue.name && c.venue.address ? `<div style="${f(15, 400, PL, "line-height:1.3;")}">${plain(c.venue.address)}</div>` : ""
         }</td></tr>`,
         `background:#ffffff;border:3px solid ${PL};border-radius:18px;`
       )}</td></tr>`
@@ -90,6 +93,7 @@ ${FONTS}
 <style>
 body{margin:0;padding:0;background:#ece6ec;-webkit-text-size-adjust:100%;}
 a{color:inherit;}
+a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important;}
 @media (max-width:620px){.px{padding-left:18px!important;padding-right:18px!important;}}
 </style>
 </head>
