@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
     const desc = nf27
       ? "Más de 30 marcas de uñas, demostraciones en vivo y precios de feria. Entrada GRATIS."
       : (event.subtitle ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || [range, [event.venueName, event.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
-    const image = nf27 && /bogot/i.test(event.city) ? "/nailfest2027/compartir-bogota.jpg" : event.imageUrl;
+    const image = nf27 && /bogot/i.test(event.city) ? "/nailfest2027/compartir-bogota-2.jpg" : event.imageUrl;
     return {
       title,
       description: desc,
