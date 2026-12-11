@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import DuplicateEventButton from "./DuplicateEventButton";
 import DeleteEventButton from "./DeleteEventButton";
+import CopyContentButton from "./CopyContentButton";
 
 // The per-event "module" — our previous ticketing platform's own
 // left-nav-scoped-to-one-event pattern, which the user walked through
@@ -20,6 +21,7 @@ export default function EventModuleShell({
   eventSlug,
   eventFormat,
   isAdmin,
+  otherEvents,
   imparables,
   children,
 }: {
@@ -39,6 +41,7 @@ export default function EventModuleShell({
   // the nav/buttons that would otherwise bounce a COORDINADOR straight
   // back out.
   isAdmin: boolean;
+  otherEvents: { id: string; name: string }[];
   // Manicuristas Imparables (EventTheme IMPARABLES): shows «Etapas de precio»
   // (2026-10-29), «Después del pago» (2026-10-30) and «Grabaciones»
   // (2026-11-04); any other event at a place, «Después de la inscripción»
@@ -159,6 +162,7 @@ export default function EventModuleShell({
                 Acciones
               </div>
               <DuplicateEventButton eventId={eventId} />
+              <CopyContentButton eventId={eventId} eventName={eventName} others={otherEvents} />
               <DeleteEventButton eventId={eventId} />
             </div>
           )}
