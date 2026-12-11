@@ -148,7 +148,7 @@ export default async function HomePage({ searchParams }: { searchParams: Record<
       )}
       <div className="home-hero-top" style={{ position: "relative", zIndex: 1, padding: hub ? "22px 24px 6px" : "32px 24px 20px", textAlign: "center" }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed logo mark, not worth next/image's overhead here */}
-        <img src="/logo.png" alt="Nail Fest" style={{ height: hub ? 56 : 72, width: "auto", margin: "0 auto", display: "block" }} />
+        <img src={nf27 ? "/nailfest2027/logo-nailfest.png" : "/logo.png"} alt="Nail Fest" style={{ height: hub ? 56 : 72, width: "auto", margin: "0 auto", display: "block" }} />
         {orgSettings.homepageTagline && (
           <p
             style={{
