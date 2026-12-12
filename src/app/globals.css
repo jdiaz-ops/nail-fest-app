@@ -10637,3 +10637,7 @@ body:has(.nf27) { overflow-x: clip; }
   .links2-pill-ficha { width: 38px; height: 38px; }
   .links2-pill-title { font-size: 17px; }
 }
+.links2-hero--short { min-height: 300px; justify-content: flex-start; }
+.links2-hero--short .links2-top { padding-bottom: 36px; }
+.links2-empty { margin: 0; font-size: 15px; opacity: .8; }
+@media (min-width: 720px) { .links2-hero--short { min-height: 340px; } }
