@@ -55,11 +55,11 @@ export default async function LinksPage() {
     const { visit, more } = groupLinks(links);
     const registerHref = `/${event27.slug}?registrar=1`;
     const pillOf = (link: (typeof links)[number], i: number) => (
-      <TrackedLink key={link.id} id={link.id} href={link.url} className={`links-nf27-card links-nf27-card--${i % 3}`}>
+      <TrackedLink key={link.id} id={link.id} href={link.url} className="links2-pill">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="links-nf27-ficha" src={`/nailfest2027/ficha-${FICHAS[i % 3]}.jpg`} alt="" />
-        <span className="links-nf27-title">{link.title}</span>
-        <span className="links-nf27-arrow" aria-hidden="true">→</span>
+        <img className="links2-pill-ficha" src={`/nailfest2027/ficha-${FICHAS[i % 3]}.jpg`} alt="" />
+        <span className="links2-pill-title">{link.title}</span>
+        <span className="links2-pill-arrow" aria-hidden="true">→</span>
       </TrackedLink>
     );
     const head = (title: string) => (
@@ -115,6 +115,7 @@ export default async function LinksPage() {
         <section className="links2-when">
           <div className="links2-col">
             {head(`Todo para tu visita a ${name}`)}
+            <div className="links2-card">
             <div className="links2-daylist">
               {days.map(([label, hours]) => {
                 const [weekday = "", num = ""] = label.split(" ");
@@ -146,7 +147,13 @@ export default async function LinksPage() {
                 </span>
               </div>
             )}
-            {visit.length > 0 && <div className="links2-pills">{visit.map((l, i) => pillOf(l, i))}</div>}
+            </div>
+            {visit.length > 0 && (
+              <>
+                <p className="links2-label">EXPLORA ANTES DE VENIR</p>
+                <div className="links2-pills">{visit.map((l, i) => pillOf(l, i))}</div>
+              </>
+            )}
           </div>
         </section>
 

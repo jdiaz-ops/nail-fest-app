@@ -10603,3 +10603,37 @@ body:has(.nf27) { overflow-x: clip; }
   .links2-pills { gap: 14px; }
 }
 .links2-note { margin: 0; padding: 10px 16px; background: #fff4c9; color: #5c3c5c; border-bottom: 3px solid #5c3c5c; font-size: 14px; line-height: 1.4; text-align: center; }
+
+/* /links, Nail Fest 2027 — «tarjeta 2» in turquoise (approved 2026-12-18): one turquoise card with the days and the place, then the links as white pills. */
+.links2-card { background: #7adde2; border: 3px solid #5c3c5c; border-radius: 24px; box-shadow: 6px 6px 0 #5c3c5c; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 16px; }
+.links2-card .links2-daylist { gap: 16px; }
+.links2-card .links2-day { background: transparent; border: 0; padding: 0; gap: 16px; border-radius: 0; }
+.links2-card .links2-daytile { flex-basis: 70px; height: 70px; background: #fff; border-radius: 20px; }
+.links2-card .links2-daytile b { font-size: 32px; }
+.links2-card .links2-daytile i { font-size: 12px; letter-spacing: .08em; }
+.links2-card .links2-daytext { font-size: 15px; }
+.links2-card .links2-daytext b { font-size: 20px; }
+.links2-card .links2-venue { background: transparent; border: 0; padding: 0; gap: 12px; border-radius: 0; }
+.links2-card .links2-pin { background: #fff4c9; }
+.links2-card .links2-venuetext { font-size: 14px; }
+.links2-card .links2-venuetext b { font-size: 16px; }
+.links2-label { margin: 6px 0 -2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.links2-pill { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; background: #fff; color: #5c3c5c; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 0 4px 0 #5c3c5c; text-decoration: none; }
+.links2-pill-ficha { flex: none; width: 34px; height: 34px; object-fit: cover; border: 3px solid #5c3c5c; border-radius: 50%; box-sizing: border-box; }
+.links2-pill-title { flex: 1; font-size: 14.5px; font-weight: 700; line-height: 1.25; text-align: left; }
+.links2-pill-arrow { flex: none; font-size: 22px; font-weight: 700; }
+@media (min-width: 720px) {
+  .links2-card { border-radius: 30px; box-shadow: 8px 8px 0 #5c3c5c; padding: 28px 32px 30px; gap: 22px; }
+  .links2-card .links2-daylist { gap: 24px; }
+  .links2-card .links2-daytile { flex-basis: 96px; height: 96px; border-radius: 26px; }
+  .links2-card .links2-daytile b { font-size: 46px; }
+  .links2-card .links2-daytile i { font-size: 15px; }
+  .links2-card .links2-daytext { font-size: 19px; }
+  .links2-card .links2-daytext b { font-size: 26px; }
+  .links2-card .links2-venuetext { font-size: 16px; }
+  .links2-card .links2-venuetext b { font-size: 20px; }
+  .links2-label { font-size: 14px; margin-top: 12px; }
+  .links2-pill { padding: 8px 24px 8px 8px; }
+  .links2-pill-ficha { width: 38px; height: 38px; }
+  .links2-pill-title { font-size: 17px; }
+}
