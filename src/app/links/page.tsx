@@ -1,6 +1,7 @@
 import { getOrgSettings } from "@/lib/settings";
 import { amaranthNf27 } from "@/fonts";
 import { db } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/session";
 import { formatHeroDate } from "@/lib/eventHeroDate";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { eventDays } from "@/lib/nailfest/confirmation";
@@ -25,12 +26,18 @@ const ALIGN_CSS: Record<"LEFT" | "CENTER" | "RIGHT", "left" | "center" | "right"
 // pattern — so the two pages read as one brand. Each link is a plain
 // pill, its title's alignment set per-link (LinkPageLink.textAlign).
 export default async function LinksPage() {
-  const [orgSettings, links, event27] = await Promise.all([
+  const [orgSettings, links, published27, user] = await Promise.all([
     getOrgSettings(),
     getEnabledLinks(),
     // The next Nail Fest 2027 event on sale: the page tells its days, hours and place itself.
     db.event.findFirst({ where: { status: "PUBLISHED", theme: "NAIL_FEST_2027", startsAt: { gte: new Date() } }, orderBy: { startsAt: "asc" } }),
+    getCurrentUser(),
   ]);
+  // The team (admins) also see it with the next 2027 event that isn't published yet, with a note saying so — so they can
+  // check the page before the event goes out; visitors only ever get a published one.
+  const isAdmin = user?.role === "ADMIN";
+  const draft27 = !published27 && isAdmin ? await db.event.findFirst({ where: { theme: "NAIL_FEST_2027", startsAt: { gte: new Date() } }, orderBy: { startsAt: "asc" } }) : null;
+  const event27 = published27 ?? draft27;
   // Nail Fest 2027 (approved mockup «2», 2026-12-17): this page is the brand's, not one event's, so it takes the 2027
   // look whatever event is next — the fichas strip, the white logo, a plum scrim and one color card per link. Its
   // reviews badge stays out for now.
@@ -65,6 +72,11 @@ export default async function LinksPage() {
     );
     return (
       <main className={`links2 ${amaranthNf27.className}`}>
+        {draft27 && (
+          <p className="links2-note">
+            <b>Vista previa del equipo.</b> «{name}» está en Borrador: los visitantes todavía ven la lista de enlaces de siempre. Publícalo para que vean esta página.
+          </p>
+        )}
         <section className="links2-hero">
           {hasMedia &&
             (orgSettings.linksPageVideoUrl ? (
@@ -150,6 +162,7 @@ export default async function LinksPage() {
     );
   }
 
+  const noEventNote = isAdmin && !event27;
   return (
     <main
       className={nf27 ? `links-nf27 ${amaranthNf27.className}` : undefined}
@@ -200,6 +213,11 @@ export default async function LinksPage() {
       )}
 
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: nf27 ? 760 : 480 }}>
+        {noEventNote && (
+          <p className="links2-note" style={{ marginBottom: 20 }}>
+            <b>Vista previa del equipo.</b> No hay ningún evento Nail Fest 2027 con fecha futura, ni publicado ni en borrador: por eso ves la lista de enlaces. Revisa el tema y la fecha del evento en el admin.
+          </p>
+        )}
         <div className="links-nf27-top" style={{ textAlign: "center", marginBottom: 32 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- fixed logo mark, not worth next/image's overhead here */}
           <img src={nf27 ? "/nailfest2027/logo-nailfest.png" : "/logo.png"} alt="Nail Fest" style={{ height: 72, width: "auto", margin: "0 auto", display: "block" }} />

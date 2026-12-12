@@ -10602,3 +10602,4 @@ body:has(.nf27) { overflow-x: clip; }
   .links2-venuetext b { font-size: 18px; }
   .links2-pills { gap: 14px; }
 }
+.links2-note { margin: 0; padding: 10px 16px; background: #fff4c9; color: #5c3c5c; border-bottom: 3px solid #5c3c5c; font-size: 14px; line-height: 1.4; text-align: center; }
