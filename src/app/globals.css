@@ -10521,3 +10521,24 @@ body:has(.nf27) { overflow-x: clip; }
   .links-nf27-title { font-size: 18px; }
   .links-nf27-arrow { font-size: 26px; }
 }
+
+/* [eventSlug]/[pageSlug], Nail Fest 2027 (approved mockup «2»): a band of fichas, the title card on top of it, blocks on lilac. */
+.info-nf27 { background: #fbf1fa; min-height: 100vh; }
+.info-nf27 .info-page-draft { margin: 0; border-radius: 0; text-align: center; }
+.info-nf27-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 150px; border-bottom: 3px solid #5c3c5c; overflow: hidden; }
+.info-nf27-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info-nf27-band img:nth-child(n + 4) { display: none; }
+.info-nf27-head { position: relative; z-index: 2; box-sizing: border-box; width: calc(100% - 40px); max-width: 760px; margin: -60px auto 0; padding: 18px 18px 20px; background: #fff; border: 3px solid #5c3c5c; border-radius: 24px; box-shadow: 6px 6px 0 #5c3c5c; }
+.info-nf27-head .nf27-sechead { margin-bottom: 0; }
+.info-nf27-intro { margin: 14px 0 0; font-size: 16px; line-height: 1.45; color: #5c3c5c; }
+.info-nf27-cta { display: inline-block; margin-top: 16px; padding: 13px 26px; background: #f3d946; color: #5c3c5c; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 4px 4px 0 #5c3c5c; font-size: 17px; font-weight: 700; text-decoration: none; }
+.info-nf27-body { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+.info-nf27-body > div > :first-child { margin-top: 26px; }
+@media (min-width: 720px) {
+  .info-nf27-band { grid-template-columns: repeat(6, minmax(0, 1fr)); height: 260px; }
+  .info-nf27-band img:nth-child(n + 4) { display: block; }
+  .info-nf27-head { margin-top: -96px; padding: 28px 40px 30px; border-radius: 30px; box-shadow: 8px 8px 0 #5c3c5c; }
+  .info-nf27-intro { font-size: 18px; }
+  .info-nf27-body { padding-bottom: 70px; }
+  .info-nf27-body > div > :first-child { margin-top: 40px; }
+}

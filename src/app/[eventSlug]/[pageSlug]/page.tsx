@@ -10,6 +10,7 @@ import MetaPixelScript from "@/components/MetaPixelScript";
 import LandingBlocksContent from "@/components/landingBlocks/LandingBlocksContent";
 import { parseLandingBlocks } from "@/lib/landingBlocks/types";
 import { publicEventName } from "@/lib/eventDisplayName";
+import Nf27SecHead from "@/components/nailfest2027/Nf27SecHead";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +76,61 @@ export default async function InfoPagePublic({
   }
   const registerHref = `/${event.slug}?${registerParams.toString()}`;
   const registerLabel = event.registerButtonLabel || "Registrarme GRATIS";
+
+  const nf27 = event.theme === "NAIL_FEST_2027";
+  const closingText = event.closingText || `Nos vemos el ${heroDate.days} ${heroDate.month} en ${event.city}.`;
+
+  // Nail Fest 2027 (approved mockup «2», 2026-12-18): no top bar and no logo — a band of fichas, the title in a card on top of
+  // it (the landing's section title), the blocks on lilac and the landing's closing with the mosaic.
+  if (nf27) {
+    return (
+      <main className="info-nf27 nf27">
+        {!isDraft && <MetaPixelScript pixelId={metaConnection?.pixelId ?? null} />}
+        {isDraft && <p className="info-page-draft">Borrador — solo tú (admin) ves esta página. Publícala desde Admin → Páginas.</p>}
+        <div className="info-nf27-band" aria-hidden="true">
+          {["rayos", "ondas", "corazones", "aros", "estrellas", "flores"].map((t) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+          ))}
+        </div>
+        <div className="info-nf27-head">
+          <Nf27SecHead title={page.title} />
+          {page.intro && <p className="info-nf27-intro">{page.intro}</p>}
+          {page.showTopRegisterButton && (
+            <a href={registerHref} className="info-nf27-cta">
+              {registerLabel}
+            </a>
+          )}
+        </div>
+        {blocks.length > 0 && (
+          <div className="info-nf27-body">
+            <LandingBlocksContent
+              nf27
+              blocks={blocks}
+              event={{ id: event.id, name: event.name, publicName: event.publicName, city: event.city, startsAt: event.startsAt }}
+              venue={{ name: event.venueName ?? "", address: event.venueAddress ?? "", hours }}
+            />
+          </div>
+        )}
+        {page.showRegisterButton && (
+          <section className="event-closing">
+            <div className="nf27-closing-mosaic" aria-hidden="true">
+              {["rayos", "ondas", "corazones", "aros", "estrellas", "flores"].map((t) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+              ))}
+            </div>
+            <div className="event-closing-inner">
+              <h2 className="event-closing-title">{closingText}</h2>
+              <a href={registerHref} className="event-closing-button" style={{ textDecoration: "none", textAlign: "center" }}>
+                {registerLabel}
+              </a>
+            </div>
+          </section>
+        )}
+      </main>
+    );
+  }
 
   return (
     <main className="info-page">
