@@ -10496,3 +10496,28 @@ body:has(.nf27) { overflow-x: clip; }
   .home-nf27-brands .homepage-brand-logo-grid { gap: 22px; padding: 46px 56px 64px; }
   .home-nf27-brands .homepage-brand-logo-tile { height: 150px; border-radius: 22px; padding: 22px; }
 }
+
+/* /links, Nail Fest 2027 (approved mockup «2»): color cards with a ficha and an arrow, over the plum scrim. */
+.links-nf27 { padding-top: 76px !important; align-items: flex-start; }
+.links-nf27 .links-nf27-top { padding-top: 0; margin-bottom: 26px !important; }
+.links-nf27 .links-nf27-top img { height: 64px !important; }
+.links-nf27 .links-nf27-top p { font-weight: 700 !important; opacity: 1 !important; letter-spacing: 0.12em !important; font-size: 12px !important; margin-top: 10px !important; }
+.links-nf27-card { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 3px solid #5c3c5c; border-radius: 20px; box-shadow: 4px 4px 0 #5c3c5c; color: #5c3c5c; text-decoration: none; }
+.links-nf27-card--0 { background: #dff6f7; }
+.links-nf27-card--1 { background: #fbf1fa; }
+.links-nf27-card--2 { background: #fff4c9; }
+.links-nf27-ficha { flex: 0 0 40px; width: 40px; height: 40px; object-fit: cover; border: 3px solid #5c3c5c; border-radius: 12px; box-sizing: border-box; }
+.links-nf27-card:nth-child(3n + 1) .links-nf27-ficha { transform: rotate(-4deg); }
+.links-nf27-card:nth-child(3n + 2) .links-nf27-ficha { transform: rotate(3deg); }
+.links-nf27-card:nth-child(3n) .links-nf27-ficha { transform: rotate(-3deg); }
+.links-nf27-title { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.25; text-align: left; }
+.links-nf27-arrow { flex: none; font-size: 22px; font-weight: 700; }
+@media (min-width: 720px) {
+  .links-nf27 { padding-top: 90px !important; }
+  .links-nf27 .links-nf27-top img { height: 84px !important; }
+  .links-nf27 .links-nf27-top p { font-size: 15px !important; }
+  .links-nf27-card { padding: 10px 22px 10px 10px; border-radius: 26px; }
+  .links-nf27-ficha { flex-basis: 48px; width: 48px; height: 48px; border-radius: 14px; }
+  .links-nf27-title { font-size: 18px; }
+  .links-nf27-arrow { font-size: 26px; }
+}

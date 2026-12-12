@@ -1,4 +1,6 @@
 import { getOrgSettings } from "@/lib/settings";
+import { getNextEvent } from "@/lib/nextEvent";
+import { amaranthNf27 } from "@/fonts";
 import ReviewsBadge from "@/components/reviews/ReviewsBadge";
 import { getEnabledLinks } from "@/lib/linkPage";
 import TrackedLink from "./TrackedLink";
@@ -19,11 +21,16 @@ const ALIGN_CSS: Record<"LEFT" | "CENTER" | "RIGHT", "left" | "center" | "right"
 // pattern — so the two pages read as one brand. Each link is a plain
 // pill, its title's alignment set per-link (LinkPageLink.textAlign).
 export default async function LinksPage() {
-  const [orgSettings, links] = await Promise.all([getOrgSettings(), getEnabledLinks()]);
+  const [orgSettings, links, nextEvent] = await Promise.all([getOrgSettings(), getEnabledLinks(), getNextEvent()]);
+  // Nail Fest 2027 (approved mockup «2», 2026-12-17): same look as the homepage when the event it shows has that theme —
+  // the fichas strip, the white logo, a plum scrim and one color card per link. Its reviews badge stays out for now.
+  const nf27 = nextEvent?.theme === "NAIL_FEST_2027";
+  const FICHAS = ["estrellas", "corazones", "flores"] as const;
   const hasMedia = Boolean(orgSettings.linksPageVideoUrl || orgSettings.linksPageImageUrl);
 
   return (
     <main
+      className={nf27 ? `links-nf27 ${amaranthNf27.className}` : undefined}
       style={{
         position: "relative",
         minHeight: "100dvh",
@@ -57,14 +64,23 @@ export default async function LinksPage() {
               homepage's bottom-heavy one) — here the readable content
               spans top to bottom, not just a block anchored at the
               bottom. */}
-          <div style={{ position: "absolute", inset: 0, background: "rgba(11,46,44,0.55)", zIndex: 0 }} />
+          <div style={{ position: "absolute", inset: 0, background: nf27 ? "linear-gradient(180deg, rgba(92,60,92,0.30) 0%, rgba(92,60,92,0.45) 30%, rgba(70,42,70,0.72) 60%, rgba(52,30,52,0.94) 100%)" : "rgba(11,46,44,0.55)", zIndex: 0 }} />
         </>
       )}
 
-      <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 480 }}>
-        <div style={{ textAlign: "center", marginBottom: 32 }}>
+      {nf27 && (
+        <div className="home-nf27-strip" aria-hidden="true">
+          {["rayos", "ondas", "corazones", "aros", "estrellas", "flores"].map((t) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={t} src={`/nailfest2027/ficha-${t}.jpg`} alt="" />
+          ))}
+        </div>
+      )}
+
+      <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: nf27 ? 760 : 480 }}>
+        <div className="links-nf27-top" style={{ textAlign: "center", marginBottom: 32 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- fixed logo mark, not worth next/image's overhead here */}
-          <img src="/logo.png" alt="Nail Fest" style={{ height: 72, width: "auto", margin: "0 auto", display: "block" }} />
+          <img src={nf27 ? "/nailfest2027/logo-nailfest.png" : "/logo.png"} alt="Nail Fest" style={{ height: 72, width: "auto", margin: "0 auto", display: "block" }} />
           {orgSettings.homepageTagline && (
             <p
               style={{
@@ -80,7 +96,7 @@ export default async function LinksPage() {
               {orgSettings.homepageTagline}
             </p>
           )}
-          {orgSettings.linksPageReviewsBadge && (
+          {orgSettings.linksPageReviewsBadge && !nf27 && (
             <div style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
               <ReviewsBadge scope="global" variant="dark" />
             </div>
@@ -91,12 +107,13 @@ export default async function LinksPage() {
           {links.length === 0 && (
             <p style={{ fontSize: 14, opacity: 0.7, textAlign: "center" }}>Próximamente más enlaces.</p>
           )}
-          {links.map((link) => (
+          {links.map((link, i) => (
             <TrackedLink
               key={link.id}
               id={link.id}
               href={link.url}
-              style={{
+              className={nf27 ? `links-nf27-card links-nf27-card--${i % 3}` : undefined}
+              style={nf27 ? undefined : {
                 display: "block",
                 padding: "16px 20px",
                 borderRadius: 999,
@@ -113,7 +130,16 @@ export default async function LinksPage() {
                 boxShadow: "0 6px 18px -8px rgba(0,0,0,0.45)",
               }}
             >
-              {link.title}
+              {nf27 ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="links-nf27-ficha" src={`/nailfest2027/ficha-${FICHAS[i % 3]}.jpg`} alt="" />
+                  <span className="links-nf27-title">{link.title}</span>
+                  <span className="links-nf27-arrow" aria-hidden="true">→</span>
+                </>
+              ) : (
+                link.title
+              )}
             </TrackedLink>
           ))}
         </div>

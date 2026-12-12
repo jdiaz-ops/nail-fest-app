@@ -11,11 +11,13 @@ export default function TrackedLink({
   id,
   href,
   style,
+  className,
   children,
 }: {
   id: string;
   href: string;
   style?: React.CSSProperties;
+  className?: string;
   children: React.ReactNode;
 }) {
   function handleClick() {
@@ -28,7 +30,7 @@ export default function TrackedLink({
   }
 
   return (
-    <a href={href} target="_blank" rel="noreferrer" onClick={handleClick} style={style}>
+    <a href={href} target="_blank" rel="noreferrer" onClick={handleClick} style={style} className={className}>
       {children}
     </a>
   );
