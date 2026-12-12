@@ -1,5 +1,4 @@
 import { getOrgSettings } from "@/lib/settings";
-import { getNextEvent } from "@/lib/nextEvent";
 import { amaranthNf27 } from "@/fonts";
 import ReviewsBadge from "@/components/reviews/ReviewsBadge";
 import { getEnabledLinks } from "@/lib/linkPage";
@@ -21,10 +20,11 @@ const ALIGN_CSS: Record<"LEFT" | "CENTER" | "RIGHT", "left" | "center" | "right"
 // pattern — so the two pages read as one brand. Each link is a plain
 // pill, its title's alignment set per-link (LinkPageLink.textAlign).
 export default async function LinksPage() {
-  const [orgSettings, links, nextEvent] = await Promise.all([getOrgSettings(), getEnabledLinks(), getNextEvent()]);
-  // Nail Fest 2027 (approved mockup «2», 2026-12-17): same look as the homepage when the event it shows has that theme —
-  // the fichas strip, the white logo, a plum scrim and one color card per link. Its reviews badge stays out for now.
-  const nf27 = nextEvent?.theme === "NAIL_FEST_2027";
+  const [orgSettings, links] = await Promise.all([getOrgSettings(), getEnabledLinks()]);
+  // Nail Fest 2027 (approved mockup «2», 2026-12-17): this page is the brand's, not one event's, so it takes the 2027
+  // look whatever event is next — the fichas strip, the white logo, a plum scrim and one color card per link. Its
+  // reviews badge stays out for now.
+  const nf27 = true;
   const FICHAS = ["estrellas", "corazones", "flores"] as const;
   const hasMedia = Boolean(orgSettings.linksPageVideoUrl || orgSettings.linksPageImageUrl);
 
