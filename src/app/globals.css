@@ -10542,3 +10542,63 @@ body:has(.nf27) { overflow-x: clip; }
   .info-nf27-body { padding-bottom: 70px; }
   .info-nf27-body > div > :first-child { margin-top: 40px; }
 }
+
+/* /links, Nail Fest 2027 restructured (approved mockup «Todo para tu visita»): cover with the event, its days and place with the
+   links about it on turquoise, the other links on lilac. */
+.links2 { color: #5c3c5c; background: #fbf1fa; min-height: 100dvh; }
+.links2-hero { position: relative; min-height: 470px; overflow: hidden; border-bottom: 3px solid #5c3c5c; background: #5c3c5c; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.links2-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.links2-scrim { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(92,60,92,.35) 0%, rgba(92,60,92,.55) 35%, rgba(70,42,70,.8) 65%, rgba(52,30,52,.95) 100%); }
+.links2-top { position: relative; z-index: 2; text-align: center; padding: 40px 16px 0; }
+.links2-top img { display: block; margin: 0 auto; height: 64px; width: auto; }
+.links2-top p { margin: 10px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.links2-event { position: relative; z-index: 2; text-align: center; padding: 24px 20px 28px; }
+.links2-event h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1; }
+.links2-date { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 0; }
+.links2-days { font-size: 54px; font-weight: 700; line-height: .95; white-space: nowrap; }
+.links2-date-rest { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; white-space: nowrap; }
+.links2-month { padding: 2px 14px; background: #e59fde; color: #5c3c5c; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 3px 3px 0 #5c3c5c; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.links2-detail { font-size: 13px; }
+.links2-cta { display: inline-block; margin-top: 16px; padding: 13px 26px; background: #f3d946; color: #5c3c5c; border: 3px solid #5c3c5c; border-radius: 999px; box-shadow: 0 4px 0 #5c3c5c; font-size: 17px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.links2-when { background: #dff6f7; border-bottom: 3px solid #5c3c5c; padding: 30px 0 34px; }
+.links2-more { background: #fbf1fa; padding: 30px 0 44px; }
+.links2-col { width: calc(100% - 36px); max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.links2-head { margin-bottom: 4px; }
+.links2-head h2 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.links2-head svg { display: block; width: 130px; height: 12px; margin-top: 8px; color: #7adde2; }
+.links2-daylist { display: flex; flex-direction: column; gap: 10px; }
+.links2-day, .links2-venue { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #fff; border: 3px solid #5c3c5c; border-radius: 18px; }
+.links2-day { flex: 1; }
+.links2-daytile { flex: 0 0 52px; height: 52px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; background: #f3d946; border: 3px solid #5c3c5c; border-radius: 15px; box-shadow: 3px 3px 0 #5c3c5c; transform: rotate(-4deg); }
+.links2-daytile b { font-size: 21px; font-weight: 700; }
+.links2-daytile i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.links2-daytext { display: flex; flex-direction: column; line-height: 1.2; font-size: 14px; }
+.links2-daytext b { font-size: 17px; font-weight: 700; }
+.links2-venue { gap: 12px; }
+.links2-pin { flex: 0 0 38px; height: 38px; border-radius: 50%; background: #7adde2; border: 3px solid #5c3c5c; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.links2-venuetext { display: flex; flex-direction: column; line-height: 1.25; font-size: 14px; }
+.links2-venuetext b { font-size: 16px; font-weight: 700; }
+.links2-pills { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+@media (min-width: 720px) {
+  .links2-hero { min-height: 560px; }
+  .links2-top { padding-top: 50px; }
+  .links2-top img { height: 84px; }
+  .links2-top p { font-size: 15px; }
+  .links2-event { padding: 24px 20px 40px; }
+  .links2-event h1 { font-size: 46px; }
+  .links2-days { font-size: 90px; }
+  .links2-month { font-size: 24px; }
+  .links2-detail { font-size: 16px; }
+  .links2-cta { margin-top: 22px; padding: 15px 36px; font-size: 20px; }
+  .links2-when { padding: 48px 0 56px; }
+  .links2-more { padding: 48px 0 64px; }
+  .links2-col { gap: 14px; }
+  .links2-head h2 { font-size: 34px; }
+  .links2-head svg { width: 170px; }
+  .links2-daylist { flex-direction: row; gap: 14px; }
+  .links2-day { }
+  .links2-daytext { font-size: 15px; }
+  .links2-venuetext { font-size: 15px; }
+  .links2-venuetext b { font-size: 18px; }
+  .links2-pills { gap: 14px; }
+}
