@@ -23,7 +23,7 @@ const pill = (href: string, label: string, bg = YELLOW) =>
   `<a href="${esc(href)}" style="display:inline-block;padding:13px 22px;border-radius:999px;background:${bg};color:${PL};border:3px solid ${PL};box-shadow:0 4px 0 ${PL};text-decoration:none;white-space:nowrap;${f(16, 700)}">${label}</a>`;
 
 function dayRow(label: string, hours: string, tint: string): string {
-  const m = /^(\S+)\s+(\d{1,2})$/.exec(label.trim());
+  const m = /^(\S+)\s+(\d{1,2})\b/.exec(label.trim());
   const dow = (m?.[1] ?? label).slice(0, 3).toUpperCase();
   const num = m?.[2] ?? "";
   return `<tr><td style="padding:0 0 10px;">${tbl(

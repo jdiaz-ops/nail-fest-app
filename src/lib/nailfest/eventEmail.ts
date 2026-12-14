@@ -417,7 +417,7 @@ function whenModule(frame: NailFestEventEmailFrame): string {
     const dow = (m?.[1] ?? label).slice(0, 3).toUpperCase();
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#ffffff;border:3px solid ${PL};border-radius:18px;"><tr><td align="center" style="padding:14px 8px 12px;">
 <table role="presentation" width="54" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;width:54px;margin:0 auto;background:#f3d946;border:3px solid ${PL};border-radius:15px;box-shadow:3px 3px 0 ${PL};"><tr><td align="center" style="padding:6px 0 5px;${F(22, 700, PL, "line-height:1;")}">${esc(m?.[2] ?? "")}<div style="${F(10, 700, PL, "letter-spacing:0.06em;line-height:1.3;")}">${esc(dow)}</div></td></tr></table>
-<div style="margin-top:8px;${F(18, 700, PL, "line-height:1.2;")}">${esc((m ? `${m[1]!.charAt(0).toUpperCase()}${m[1]!.slice(1)} ${m[2]}` : label))}</div>
+<div style="margin-top:8px;${F(18, 700, PL, "line-height:1.2;")}">${esc(label)}</div>
 <div style="margin-top:2px;${F(14.5, 400, PL, "line-height:1.3;")}">${esc(hours)}</div>
 </td></tr></table>`;
   };

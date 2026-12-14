@@ -32,14 +32,14 @@ describe("the event's days", () => {
     ];
     const event = { startsAt: at("2026-11-07T15:00:00Z"), endsAt: at("2026-11-08T22:00:00Z"), scheduleDays };
     const days = eventDays(event, TZ);
-    expect(days.map(([day]) => day)).toEqual(["Sábado 7", "Domingo 8"]);
+    expect(days.map(([day]) => day)).toEqual(["Sábado 7 de noviembre", "Domingo 8 de noviembre"]);
     expect(days[0]![1]).toMatch(/^10:00 a.\sm. a 7:00 p.\sm.$/);
     expect(longDates(event, TZ)).toBe("Sábado 7 y domingo 8 de noviembre");
   });
 
   it("without a schedule, from its start one day to its end the other", () => {
     const days = eventDays({ startsAt: at("2026-11-07T15:00:00Z"), endsAt: at("2026-11-08T22:00:00Z"), scheduleDays: null }, TZ);
-    expect(days.map(([day]) => day)).toEqual(["Sábado 7", "Domingo 8"]);
+    expect(days.map(([day]) => day)).toEqual(["Sábado 7 de noviembre", "Domingo 8 de noviembre"]);
     expect(days[0]![1]).toMatch(/^Desde las 10:00/);
     expect(days[1]![1]).toMatch(/^Hasta las 5:00/);
   });

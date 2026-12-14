@@ -181,7 +181,7 @@ export function drawNf27Page(doc: Doc, a: Nf27Assets, input: Nf27Input, index: n
     const m = /^(\S+)\s+(\d{1,2})/.exec(label.trim());
     const dow = (m?.[1] ?? label).slice(0, 3).toUpperCase();
     const num = m?.[2] ?? "";
-    const long = m ? `${m[1]!.charAt(0).toUpperCase()}${m[1]!.slice(1)} ${m[2]}` : label;
+    const long = label;
     const h = 54;
     card(x, yy, w, h, 13, tint, 2, 0);
     doc.save();

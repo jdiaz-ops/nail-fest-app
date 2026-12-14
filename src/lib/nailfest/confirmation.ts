@@ -34,9 +34,9 @@ function dayKey(d: Date, tz: string): string {
 
 type When = Pick<Event, "startsAt" | "endsAt" | "scheduleDays">;
 
-/** Each day with its hours — from the event's schedule, else from its start and end. */
+/** Each day with its hours — from the event's schedule, else from its start and end. The label carries the month («Sábado 6 de marzo»): a day alone doesn't say which month it is (the team, 2026-12-14). */
 export function eventDays(event: When, tz: string): [string, string][] {
-  const label = (d: Date) => cap(formatDateInTz(d, { weekday: "long", day: "numeric" }, tz, "es").replace(",", ""));
+  const label = (d: Date) => cap(formatDateInTz(d, { weekday: "long", day: "numeric", month: "long" }, tz, "es").replace(",", ""));
   const days = parseScheduleDays(event.scheduleDays);
   if (days.length) {
     return [...days]
