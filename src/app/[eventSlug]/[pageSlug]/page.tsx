@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { eventIcons } from "@/lib/eventIcons";
 import { notFound } from "next/navigation";
 import { fraunces900 as fraunces } from "@/fonts";
 import { db } from "@/lib/db";
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
   return {
     title: `${page.title} · ${publicEventName(event)}`,
     description: page.intro || undefined,
+    ...eventIcons(event),
     openGraph: { title: `${page.title} · ${publicEventName(event)}`, description: page.intro || undefined, images: event.imageUrl ? [event.imageUrl] : undefined },
   };
 }

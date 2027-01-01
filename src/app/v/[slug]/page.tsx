@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { eventIcons } from "@/lib/eventIcons";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `${name} · Nail Fest`,
     robots: { index: false, follow: false },
+    ...eventIcons(event),
     ...(base ? { metadataBase: new URL(base) } : {}),
     openGraph: { title: name, images: [{ url: "/imparables/og-27-junio-conferencistas.jpg", width: 1200, height: 630 }] },
   };

@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { eventIcons } from "@/lib/eventIcons";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { publicEventName } from "@/lib/eventDisplayName";
@@ -13,6 +14,7 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
   return {
     title: event ? `Reserva tu cupo · ${publicEventName(event)}` : "Reserva tu cupo",
     robots: { index: false },
+    ...(event ? eventIcons(event) : {}),
   };
 }
 

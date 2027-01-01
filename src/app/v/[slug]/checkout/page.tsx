@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { eventIcons } from "@/lib/eventIcons";
 import { notFound, redirect } from "next/navigation";
 import { publicEventName } from "@/lib/eventDisplayName";
 import { liveVersion } from "@/lib/imparables/versions";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const { event } = await liveVersion(params.slug);
-  return { title: event ? `Reserva tu cupo · ${publicEventName(event)}` : "Reserva tu cupo", robots: { index: false, follow: false } };
+  return { title: event ? `Reserva tu cupo · ${publicEventName(event)}` : "Reserva tu cupo", robots: { index: false, follow: false }, ...(event ? eventIcons(event) : {}) };
 }
 
 // A version's checkout (2026-10-30): the congress's one, at the version's
