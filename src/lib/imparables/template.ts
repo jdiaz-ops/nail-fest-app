@@ -90,7 +90,7 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     name: "Fabi Pinillo Martínez",
     handle: "@fabiversatill",
     tag: "Sabe lo frustrante que es hacer uñas bien y aun así no avanzar. Lleva más de 6 años sacando manicuristas de ahí: más de 400 certificadas que hoy viven de su talento. Su regla es simple: la técnica ya no es suficiente, hay que saber llenar la agenda.",
-    talk: "Agenda llena: estrategias y contenido que traen clientas",
+    talk: "De seguidora a clienta: el sistema para llenar tu agenda",
     subtitle: "Del primer mensaje a la cita confirmada: qué publicar y cómo responder.",
     photoUrl: PHOTO("fabi"),
   },
