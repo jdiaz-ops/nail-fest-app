@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { asistireRegistrationId, asistireSampleEventId } from "@/lib/imparables/asistire";
 import ImpKit from "@/components/imparables/ImpKit";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,6 @@ export default async function KitPage({ params }: { params: { token: string } })
   const digits = whatsapp?.displayPhoneNumber?.replace(/\D/g, "") ?? "";
 
   return (
-    <ImpKit event={found.event} frameUrl={`/asistire/${params.token}/marco`} helpUrl={digits.length >= 8 ? `https://wa.me/${digits}` : null} />
+    <ImpKit event={found.event} frameUrl={`/asistire/${params.token}/marco`} helpUrl={helpWhatsappUrl(digits)} />
   );
 }

@@ -16,6 +16,7 @@ import { versionLive } from "./versions";
 import { TIER_EMAIL, tierBySlug, tiersAbove } from "./tiers";
 import { paidLabel, upgradeUrl } from "./tiersServer";
 import { imparablesConfirmationEmail, shareLine, type CalendarEvent, type ImparablesConfirmation } from "./confirmationEmail";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // What Manicuristas Imparables' own confirmation email says
 // (lib/imparables/confirmationEmail.ts), from the database: the event, its
@@ -100,7 +101,7 @@ async function confirmationOf(
           pageUrl: kitUrl(her.asistire),
         }
       : null,
-    helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
+    helpUrl: helpWhatsappUrl(digits),
     speakers: speakers.filter((p) => p.photoUrl).map((p) => ({ name: p.name.trim().split(/\s+/)[0]!, photoUrl: absolute(p.photoUrl) })),
     images: { header: `${base}/imparables/correo-cabecera.png`, logo: `${base}/imparables/logo-negro.png` },
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },

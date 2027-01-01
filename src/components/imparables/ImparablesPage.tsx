@@ -123,9 +123,6 @@ function secondsUntil(to: Date, now: Date): number {
 /** «Este congreso es para ti si…» is left out for now (the team, 2026-12-30: simplify the page): set to true to bring it back. */
 const SHOW_ES_PARA_MI = false;
 
-/** «¿Dudas? Escríbenos por WhatsApp» in the footer (hidden 2027-01-02, the team). */
-const SHOW_FOOTER_WHATSAPP = false;
-
 export default function ImparablesPage({
   event,
   blocks,
@@ -574,8 +571,8 @@ export default function ImparablesPage({
         <nav>
           <a href="/terminos">Términos</a>
           <a href="/privacidad">Privacidad</a>
-          {/* Hidden for now (the team, 2027-01-02): SHOW_FOOTER_WHATSAPP brings it back. */}
-          {SHOW_FOOTER_WHATSAPP && whatsappUrl && (
+          {/* Null while SHOW_HELP_WHATSAPP is off (lib/imparables/contact.ts). */}
+          {whatsappUrl && (
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               ¿Dudas? Escríbenos por WhatsApp
             </a>

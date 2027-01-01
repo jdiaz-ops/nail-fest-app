@@ -10,6 +10,7 @@ import { closingSubject, imparablesClosingEmail, type ImparablesClosing } from "
 import { congressTimes, dayWords, readRecordings } from "./grabaciones";
 import { congresoSamplePath, congresoSampleToken, congresoUrl, diplomaPath, diplomaUrl } from "./miCongreso";
 import { coverName, coverPill, eventWhen } from "./schedule";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // The closing email's data (closingEmail.ts): the event's part — its name, its day, how long its recordings last, the
 // team's WhatsApp — and each buyer's own links. The team's sample (Laura) opens the event's sample pages; nothing here
@@ -32,7 +33,7 @@ async function closingOf(event: Event, her: { firstName: string; recordings: str
     recordings: { url: her.recordings, until: dayWords(times.recordingsUntil) },
     diploma: her.diploma ? { url: her.diploma } : null,
     review: her.review ? { url: her.review } : null,
-    helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
+    helpUrl: helpWhatsappUrl(digits),
     // The brands under «Con el apoyo de», as the cover reads them: from their section even while it's hidden.
     sponsors: sponsorLogosOf(parseLandingBlocks(event.landingBlocks))
       .slice(0, 4)

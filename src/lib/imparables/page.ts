@@ -6,6 +6,7 @@ import { sponsorLogosOf } from "./blocks";
 import { eventWhen, type EventWhen } from "./schedule";
 import { loadStages } from "./pricing";
 import { salesState, type SalesState } from "./stages";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // What Manicuristas Imparables' page (components/imparables/) reads for one
 // visit: its blocks, its price stages as of `now` (today, or the day the
@@ -54,7 +55,7 @@ export async function imparablesPageData(event: Event, timezone: string, now: Da
     sales,
     when: eventWhen(event, timezone),
     pixelId: meta?.pixelId ?? null,
-    whatsappUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
+    whatsappUrl: helpWhatsappUrl(digits),
     shortcuts,
   };
 }

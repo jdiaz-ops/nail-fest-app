@@ -20,6 +20,7 @@ import {
   type Tier,
   type TierSlug,
 } from "./tiers";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // The levels' side that needs the database (lib/imparables/tiers.ts says what
 // they are, 2026-10-31): their ticket types, how many each has sold, moving up
@@ -236,7 +237,7 @@ export async function afterTierPurchase(registrationId: string): Promise<void> {
 async function helpLink(): Promise<string | null> {
   const whatsapp = await db.whatsAppConnection.findFirst({ orderBy: { createdAt: "desc" }, select: { displayPhoneNumber: true } });
   const digits = whatsapp?.displayPhoneNumber?.replace(/\D/g, "") ?? "";
-  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+  return helpWhatsappUrl(digits);
 }
 
 /** Heidy's own welcome to each Élite (the team, 2026-10-31: on), in plain text. Never fails the payment it follows. */

@@ -8,6 +8,7 @@ import { coverName } from "@/lib/imparables/schedule";
 import { ImpPageTop, Tiara } from "./ImpArt";
 import ImpVideo from "./ImpVideo";
 import { cinzel, manrope } from "./fonts";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // «Grabaciones» in the admin (the team, 2026-11-04): each buyer's page for Manicuristas Imparables — the congress's
 // mark as its cover draws it, and the recording of every talk, from the congress's end to its last day; until then,
@@ -58,7 +59,7 @@ export default async function MiCongreso({ event, sample = false, waiting = fals
     db.whatsAppConnection.findFirst({ orderBy: { createdAt: "desc" }, select: { displayPhoneNumber: true } }),
   ]);
   const digits = whatsapp?.displayPhoneNumber?.replace(/\D/g, "") ?? "";
-  const helpUrl = digits.length >= 8 ? `https://wa.me/${digits}` : null;
+  const helpUrl = helpWhatsappUrl(digits);
   const words = coverName(publicEventName(event)).split(/\s+/);
   const big = words.pop() ?? "";
   const pre = words.join(" ");

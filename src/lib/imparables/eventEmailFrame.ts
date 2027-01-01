@@ -14,6 +14,7 @@ import { congresoSampleToken } from "./miCongreso";
 import { getActiveStage } from "./pricing";
 import { coverName, coverPill, eventWhen } from "./schedule";
 import { pesos } from "./stages";
+import { helpWhatsappUrl } from "@/lib/imparables/contact";
 
 // The event's part of Manicuristas Imparables' design for its emails (eventEmail.ts, 2026-11-04): its name and day under
 // the cover, the line and the link to invite a colleague (today's price and the next one), the team's WhatsApp, the
@@ -44,7 +45,7 @@ export async function imparablesEventEmailFrame(event: Event): Promise<Imparable
       line: shareLine(sales.current?.price ? pesos(sales.current.price) : null, sales.current?.price && sales.next?.price ? pesos(sales.next.price) : null),
       url: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${page.toString()}`)}`,
     },
-    helpUrl: digits.length >= 8 ? `https://wa.me/${digits}` : null,
+    helpUrl: helpWhatsappUrl(digits),
     images: { header: `${base}/imparables/correo-cabecera.png`, logo: `${base}/imparables/logo-negro.png`, asistire: `${base}/imparables/asistire-muestra-27-junio.jpg` },
     kit: { wallpapers: KIT.wallpapers.map(link) },
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
