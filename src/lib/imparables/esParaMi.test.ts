@@ -11,11 +11,11 @@ describe("the gold strip", () => {
     ]);
   });
 
-  it("opens the page with «Primer congreso virtual» and the line with a capital, without «de»", () => {
+  it("opens the page with «Primer congreso virtual» and the light line", () => {
     expect(FRANJA_TITULO).toBe("Primer congreso virtual");
     expect(boldParts(FRANJA_LINEA)).toEqual([
-      { text: "Mentalidad, dinero y marketing para ", bold: false },
-      { text: "manicuristas", bold: true },
+      { text: "Primer Congreso Virtual de Negocio para ", bold: false },
+      { text: "Manicuristas", bold: true },
     ]);
   });
 

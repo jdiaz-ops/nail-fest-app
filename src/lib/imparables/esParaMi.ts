@@ -21,7 +21,7 @@ export const FRANJA = "Congreso virtual de **mentalidad, dinero y marketing** pa
 /** What the strip says on the page (the team, 2027-01-02: «Primer congreso virtual» first, in the display face, then the
  * line without «de» and with a capital). FRANJA stays as it was for the diploma's text. */
 export const FRANJA_TITULO = "Primer congreso virtual";
-export const FRANJA_LINEA = "Mentalidad, dinero y marketing para **manicuristas**";
+export const FRANJA_LINEA = "Primer Congreso Virtual de Negocio para **Manicuristas**";
 
 /** "a **b** c" → [{ text: "a ", bold: false }, { text: "b", bold: true }, { text: " c", bold: false }]: the strip's words. */
 export function boldParts(text: string): { text: string; bold: boolean }[] {
