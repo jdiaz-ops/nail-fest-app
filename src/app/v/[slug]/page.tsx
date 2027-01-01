@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     robots: { index: false, follow: false },
     ...eventIcons(event),
     ...(base ? { metadataBase: new URL(base) } : {}),
-    openGraph: { title: name, images: [{ url: "/imparables/og-27-junio-conferencistas.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: name, images: [{ url: "/imparables/og-11-julio-conferencistas.jpg", width: 1200, height: 630 }] },
   };
 }
 

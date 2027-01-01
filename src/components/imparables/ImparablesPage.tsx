@@ -165,7 +165,7 @@ export default function ImparablesPage({
   const big = words.pop() ?? event.displayName;
   const pre = words.join(" ");
   // The pill right before the group photo (2026-10-28): when, big — written
-  // the way the team writes it there, «27 de junio 2027» (2026-10-29: no «de»
+  // the way the team writes it there, «11 de julio 2027» (2026-10-29: no «de»
   // before the year only) — and under it, smaller, what it is: «Congreso virtual
   // en vivo» (the team, 2026-11-03: no «100%», no platform). No hours.
   const { date: pillDate, note: pillNote } = coverPill(event, when);
@@ -555,7 +555,7 @@ export default function ImparablesPage({
               2026-10-30: its stage's bar and the day stay on the cover. */}
           <Tiara />
           {/* «Tu momento es ahora.», the button, and the tagline last (2v's closing, on every page since 2026-10-31:
-              lib/imparables/transformacion.ts; without its line «El 27 de junio, 500 manicuristas…» since 2026-11-01). */}
+              lib/imparables/transformacion.ts; without its line «El 11 de julio, 500 manicuristas…» since 2026-11-01). */}
           <h2 className="imp-h2 imp-close-t">{TRANSFORMATION.closing.title}</h2>
           {cta}
           {closingLine}

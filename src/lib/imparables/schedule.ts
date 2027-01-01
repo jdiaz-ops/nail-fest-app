@@ -1,6 +1,6 @@
 // When Manicuristas Imparables happens, the way its page says it: "Domingo 27
-// de junio de 2027 · 8:00 a. m. a 6:30 p. m. · hora Colombia" (one day since
-// 2026-10-29; two read "Domingo 27 y lunes 28 de junio de 2027"), from the
+// de julio de 2027 · 8:00 a. m. a 6:30 p. m. · hora Colombia" (one day since
+// 2026-10-29; two read "Domingo 11 y lunes 12 de julio de 2027"), from the
 // event's own days (Event.scheduleDays, else startsAt–endsAt), and
 // the instant of each line of its program, so a visitor in another country
 // sees her own hour next to Colombia's. Names and hours are written here,
@@ -13,7 +13,7 @@ const WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
 interface LocalTime {
-  /** "2027-06-27" */
+  /** "2027-07-11" */
   date: string;
   year: number;
   month: number; // 0–11
@@ -66,7 +66,7 @@ export const PILLARS = "Mentalidad · Dinero · Marketing";
 export const COVER_HOOK = ["Empezaron desde abajo, con tus mismos miedos.", "Hoy tienen el negocio que sueñas."] as const;
 export const COVER_PROMISE = "Aprende cómo lo hicieron y replica sus estrategias para ganar.";
 
-/** The cover's pill (2026-10-28): when — «27 de junio 2027», as the team writes it there (no «de» before the year) — and
+/** The cover's pill (2026-10-28): when — «11 de julio 2027», as the team writes it there (no «de» before the year) — and
  * what it is: «Congreso virtual en vivo» (the team, 2026-11-03: no «100%», no platform). Its emails' header says the
  * same (2026-11-04). */
 export function coverPill(event: { format: string; venueName?: string | null; city: string | null }, when: Pick<EventWhen, "compact">): { date: string; note: string } {
@@ -82,17 +82,17 @@ export function kindLine(event: { format: string; city: string | null }): string
 }
 
 export interface EventWhen {
-  /** "Domingo 27 de junio de 2027" (two days: "Domingo 27 y lunes 28 de junio de 2027") */
+  /** "Domingo 11 de julio de 2027" (two days: "Domingo 11 y lunes 12 de julio de 2027") */
   dates: string;
-  /** "Domingo 27 de junio": `dates` without the year — the closing's line (2026-10-29). */
+  /** "Domingo 11 de julio": `dates` without the year — the closing's line (2026-10-29). */
   named: string;
   /** "8:00 a. m. a 6:30 p. m." when every day keeps the same hours, else null. */
   hours: string | null;
-  /** "27 de junio" */
+  /** "11 de julio" */
   short: string;
-  /** "27 de junio de 2027": the cover's, as short as it gets in plain Spanish. */
+  /** "11 de julio de 2027": the cover's, as short as it gets in plain Spanish. */
   compact: string;
-  /** Each day's date where it happens ("2027-06-27"), in order: the program's days. */
+  /** Each day's date where it happens ("2027-07-11"), in order: the program's days. */
   days: string[];
   /** The first day's opening and closing instants when every day keeps the same hours: the cover shows them in a visitor's own hour. */
   span: { opensAt: string; closesAt: string } | null;
@@ -172,7 +172,7 @@ export function eventWhen(event: { startsAt: Date; endsAt: Date | null; schedule
   };
 }
 
-/** "27 de junio de 2027", "27 y 28 de junio de 2027", "27 al 29 de junio de 2027",
+/** "11 de julio de 2027", "11 y 12 de julio de 2027", "27 al 29 de junio de 2027",
  * "30 de junio y 1 de julio de 2027" — no «&», no capitals (2026-10-27). */
 function compactDates(days: LocalTime[]): string {
   const first = days[0]!;

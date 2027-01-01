@@ -42,7 +42,7 @@ export function calendarEventOf(event: Pick<Event, "id" | "slug" | "name" | "pub
   };
 }
 
-/** «Compartir por WhatsApp»'s message when the event has none of its own: «Mira este congreso para manicuristas: Manicuristas Imparables, 27 de junio, en vivo por Zoom.» */
+/** «Compartir por WhatsApp»'s message when the event has none of its own: «Mira este congreso para manicuristas: Manicuristas Imparables, 11 de julio, en vivo por Zoom.» */
 export function defaultShareText(event: Event, timezone: string): string {
   return `Mira este congreso para manicuristas: ${coverName(publicEventName(event))}, ${eventWhen(event, timezone).short}, en vivo por Zoom.`;
 }
@@ -93,7 +93,7 @@ async function confirmationOf(
       // The event's own message («Confirmación del evento»), else the default; the page's link after it.
       url: `https://wa.me/?text=${encodeURIComponent(`${shareText?.trim() || defaultShareText(event, tz)} ${page.toString()}`)}`,
     },
-    asistire: { url: her.asistire, image: `${base}/imparables/asistire-muestra-27-junio.jpg` },
+    asistire: { url: her.asistire, image: `${base}/imparables/asistire-muestra-11-julio.jpg` },
     // Her kit, by email before the congress (the team, 2026-11-04); the profile frame opens from her «Asistiré» link.
     kit: her.asistire
       ? {

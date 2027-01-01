@@ -46,7 +46,7 @@ export async function imparablesEventEmailFrame(event: Event): Promise<Imparable
       url: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${page.toString()}`)}`,
     },
     helpUrl: helpWhatsappUrl(digits),
-    images: { header: `${base}/imparables/correo-cabecera.png`, logo: `${base}/imparables/logo-negro.png`, asistire: `${base}/imparables/asistire-muestra-27-junio.jpg` },
+    images: { header: `${base}/imparables/correo-cabecera.png`, logo: `${base}/imparables/logo-negro.png`, asistire: `${base}/imparables/asistire-muestra-11-julio.jpg` },
     kit: { wallpapers: KIT.wallpapers.map(link) },
     site: { url: base, host: new URL(base).host.replace(/^www\./, "") },
   };

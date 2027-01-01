@@ -13,9 +13,9 @@ export interface ImparablesClosing {
   firstName: string;
   /** «Manicuristas Imparables» */
   eventName: string;
-  /** Under the cover's mark: «27 de junio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
+  /** Under the cover's mark: «11 de julio 2027», «Congreso virtual en vivo» (schedule.ts coverPill). */
   cover: { date: string; note: string };
-  /** Her recordings page, and the last day it shows them: «martes 27 de julio». */
+  /** Her recordings page, and the last day it shows them: «martes 10 de agosto». */
   recordings: { url: string; until: string };
   /** Her diploma, to download. */
   diploma: { url: string } | null;

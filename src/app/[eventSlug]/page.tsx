@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: { eventSlug: string
     description,
     ...eventIcons(event),
     ...(base ? { metadataBase: new URL(base) } : {}),
-    openGraph: { title: name, description, images: [{ url: "/imparables/og-27-junio-conferencistas.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: name, description, images: [{ url: "/imparables/og-11-julio-conferencistas.jpg", width: 1200, height: 630 }] },
   };
 }
 

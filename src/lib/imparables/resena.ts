@@ -18,7 +18,7 @@ export const IMPARABLES_REVIEW_TEXTS: Partial<ReviewPageTexts> = {
   rewardText: "",
 };
 
-/** Before the congress ends: «Tu reseña se abre al terminar el congreso, el domingo 27 de junio.» */
+/** Before the congress ends: «Tu reseña se abre al terminar el congreso, el domingo 11 de julio.» */
 export function reviewNotYet(day: string): string {
   return `Tu reseña se abre al terminar el congreso, el ${day}.`;
 }
