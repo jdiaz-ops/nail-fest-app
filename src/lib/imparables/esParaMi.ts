@@ -18,10 +18,9 @@ export const ES_PARA_MI = {
  * 2026-11-03; these words, as written, the same day): what goes between ** ** in bold. */
 export const FRANJA = "Congreso virtual de **mentalidad, dinero y marketing** para **manicuristas**";
 
-/** What the strip says on the page (the team, 2027-01-02: «Primer congreso virtual» first, in the display face, then the
- * line without «de» and with a capital). FRANJA stays as it was for the diploma's text. */
-export const FRANJA_TITULO = "Primer congreso virtual";
-export const FRANJA_LINEA = "Primer Congreso Virtual de Negocio para **Manicuristas**";
+/** What the strip says on the page (the team, 2027-01-02): one line in the display face between two stars. FRANJA stays
+ * as it was for the diploma's text. */
+export const FRANJA_TITULO = "Primer congreso virtual de negocio para manicuristas";
 
 /** "a **b** c" → [{ text: "a ", bold: false }, { text: "b", bold: true }, { text: " c", bold: false }]: the strip's words. */
 export function boldParts(text: string): { text: string; bold: boolean }[] {

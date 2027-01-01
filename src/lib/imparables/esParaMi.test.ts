@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRANJA, FRANJA_LINEA, FRANJA_TITULO, boldParts } from "./esParaMi";
+import { FRANJA, FRANJA_TITULO, boldParts } from "./esParaMi";
 
 describe("the gold strip", () => {
   it("says the three words and «manicuristas» in bold", () => {
@@ -11,12 +11,8 @@ describe("the gold strip", () => {
     ]);
   });
 
-  it("opens the page with «Primer congreso virtual» and the light line", () => {
-    expect(FRANJA_TITULO).toBe("Primer congreso virtual");
-    expect(boldParts(FRANJA_LINEA)).toEqual([
-      { text: "Primer Congreso Virtual de Negocio para ", bold: false },
-      { text: "Manicuristas", bold: true },
-    ]);
+  it("says «Primer congreso virtual de negocio para manicuristas» on the page", () => {
+    expect(FRANJA_TITULO).toBe("Primer congreso virtual de negocio para manicuristas");
   });
 
   it("leaves text without marks as it is", () => {

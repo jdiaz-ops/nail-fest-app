@@ -17,7 +17,7 @@ import ImpTitle from "./ImpTitle";
 import ImpWaitlistForm from "./ImpWaitlistForm";
 import { GuaranteeLine, Shield } from "./ImpTiers";
 import { TRANSFORMATION } from "@/lib/imparables/transformacion";
-import { ES_PARA_MI, FRANJA_LINEA, FRANJA_TITULO, boldParts } from "@/lib/imparables/esParaMi";
+import { ES_PARA_MI, FRANJA_TITULO } from "@/lib/imparables/esParaMi";
 import { stubDate } from "@/lib/imparables/boleta";
 import ImpBoleta from "./ImpBoleta";
 import type { ExtraSection } from "./ImparablesBlocks";
@@ -423,10 +423,6 @@ export default function ImparablesPage({
           {FRANJA_TITULO}
           <Star />
         </b>
-        <span className="imp-strip-sep" aria-hidden="true">
-          |
-        </span>
-        {boldParts(FRANJA_LINEA).map((part, i) => (part.bold ? <b key={i}>{part.text}</b> : <span key={i}>{part.text}</span>))}
       </p>
 
       {special && (
