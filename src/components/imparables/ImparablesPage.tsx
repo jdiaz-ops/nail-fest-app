@@ -123,6 +123,9 @@ function secondsUntil(to: Date, now: Date): number {
 /** «Este congreso es para ti si…» is left out for now (the team, 2026-12-30: simplify the page): set to true to bring it back. */
 const SHOW_ES_PARA_MI = false;
 
+/** «¿Dudas? Escríbenos por WhatsApp» in the footer (hidden 2027-01-02, the team). */
+const SHOW_FOOTER_WHATSAPP = false;
+
 export default function ImparablesPage({
   event,
   blocks,
@@ -418,11 +421,7 @@ export default function ImparablesPage({
 
       {/* Who it's for, before anything else: the gold strip (the team's boceto, 2026-11-03: lib/imparables/esParaMi.ts). */}
       <p className="imp-strip">
-        <b className="imp-strip-title">
-          <Star />
-          {FRANJA_TITULO}
-          <Star />
-        </b>
+        <b className="imp-strip-title">{FRANJA_TITULO}</b>
       </p>
 
       {special && (
@@ -575,7 +574,8 @@ export default function ImparablesPage({
         <nav>
           <a href="/terminos">Términos</a>
           <a href="/privacidad">Privacidad</a>
-          {whatsappUrl && (
+          {/* Hidden for now (the team, 2027-01-02): SHOW_FOOTER_WHATSAPP brings it back. */}
+          {SHOW_FOOTER_WHATSAPP && whatsappUrl && (
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               ¿Dudas? Escríbenos por WhatsApp
             </a>
@@ -670,14 +670,6 @@ export default function ImparablesPage({
 }
 
 /** The stopwatch beside a countdown in the sticky bar. */
-function Star() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.4 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
-    </svg>
-  );
-}
-
 function Clock() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

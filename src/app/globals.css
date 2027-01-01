@@ -5721,18 +5721,12 @@ body:has(.imp) {
 .imp-strip b {
   font-weight: 800;
 }
-/* One line in the page's own face (the team, 2027-01-02: «no la fuente»), between two stars; two lines on a phone if it needs them. */
+/* One line in the page's own face (the team, 2027-01-02: «no la fuente»), two lines on a phone if it needs them. */
 .imp-strip-title {
   font-weight: 800;
   font-size: 1.04em;
   letter-spacing: 0.01em;
   text-wrap: balance;
-}
-.imp-strip-title svg {
-  width: 0.75em;
-  height: 0.75em;
-  margin: 0 0.6em;
-  vertical-align: 0.02em;
 }
 @media (min-width: 900px) {
   .imp-strip {
