@@ -20,7 +20,7 @@ export const FRANJA = "Congreso virtual de **mentalidad, dinero y marketing** pa
 
 /** What the strip says on the page (the team, 2027-01-02): one line in the display face between two stars. FRANJA stays
  * as it was for the diploma's text. */
-export const FRANJA_TITULO = "Primer congreso virtual de negocio para manicuristas";
+export const FRANJA_TITULO = "Congreso virtual de negocio para manicuristas";
 
 /** "a **b** c" → [{ text: "a ", bold: false }, { text: "b", bold: true }, { text: " c", bold: false }]: the strip's words. */
 export function boldParts(text: string): { text: string; bold: boolean }[] {

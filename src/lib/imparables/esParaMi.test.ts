@@ -11,8 +11,8 @@ describe("the gold strip", () => {
     ]);
   });
 
-  it("says «Primer congreso virtual de negocio para manicuristas» on the page", () => {
-    expect(FRANJA_TITULO).toBe("Primer congreso virtual de negocio para manicuristas");
+  it("says «Congreso virtual de negocio para manicuristas» on the page", () => {
+    expect(FRANJA_TITULO).toBe("Congreso virtual de negocio para manicuristas");
   });
 
   it("leaves text without marks as it is", () => {
