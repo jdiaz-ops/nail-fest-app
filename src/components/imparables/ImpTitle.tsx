@@ -17,14 +17,24 @@ export default function ImpTitle({ pre, big, pillars }: { pre: string; big: stri
       if (!el) return;
       el.style.fontSize = "";
       const size = parseFloat(getComputedStyle(el).fontSize);
-      if (el.scrollWidth > el.clientWidth) el.style.fontSize = `${Math.max(26, Math.floor((size * el.clientWidth) / el.scrollWidth))}px`;
+      if (el.scrollWidth > el.clientWidth) el.style.fontSize = `${Math.max(26, Math.floor((size * el.clientWidth) / el.scrollWidth) - 1)}px`;
     }
     fit();
-    // Once the display face arrives the word gets wider than its fallback.
+    // Once the display face arrives the word gets wider than its fallback: «ready» can come before the face is even
+    // asked for, so it also refits when a face finishes loading and when the page has (an in-app browser, 2027-01-02,
+    // left «IMPARABLES» cut at the right edge).
     document.fonts?.ready.then(fit).catch(() => {});
+    document.fonts?.addEventListener?.("loadingdone", fit);
+    window.addEventListener("load", fit);
+    const late = window.setTimeout(fit, 600);
     const observer = new ResizeObserver(fit);
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener?.("loadingdone", fit);
+      window.removeEventListener("load", fit);
+      window.clearTimeout(late);
+    };
   }, [big]);
 
   // The paragraph's words, without the paragraph: a line of the name.

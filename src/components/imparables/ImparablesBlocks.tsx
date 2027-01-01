@@ -1,3 +1,4 @@
+import { SHOW_BRANDS } from "@/lib/imparables/brands";
 import type {
   AgendaRow,
   CardLandingBlock,
@@ -645,7 +646,8 @@ function AgendaLine({
   if (isPause) {
     // A band of its own (2026-11-01, the team): its hour, how long it is, its theme and what it brings and, when a brand
     // brings it («Patrocinado» with its «Marca» or its logo in the admin), «Presentada por» and the brand's logo.
-    const sponsor = row.sponsored && (row.brand.trim() || row.brandLogoUrl);
+    // Hidden while SHOW_BRANDS is off (the team, 2026-12-30; lib/imparables/brands.ts).
+    const sponsor = SHOW_BRANDS && row.sponsored && (row.brand.trim() || row.brandLogoUrl);
     // Who guides it (2026-11-02, the team), from its «Quién la da» — «@ssanchezacademy · manicurista y fisioterapeuta»:
     // «Guiada por», like «Presentada por», then the round photo, the first part in bold and the rest under it.
     const [guide, ...guideNote] = row.instructor.trim().split(" · ");

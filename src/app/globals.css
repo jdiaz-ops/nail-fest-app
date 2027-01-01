@@ -3992,7 +3992,7 @@ body:has(.imp) {
   font-family: var(--imp-display), Georgia, serif;
   font-weight: 900;
   /* About the width "IMPARABLES" needs; ImpTitle.tsx fits any other word. */
-  font-size: min(112px, calc((100vw - 44px) * 0.165));
+  font-size: min(112px, calc((100vw - 44px) * 0.15));
   line-height: 1.02;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -5721,13 +5721,11 @@ body:has(.imp) {
 .imp-strip b {
   font-weight: 800;
 }
-/* One line in the display face, spaced, between two stars (2027-01-02); two lines on a phone if it needs them. */
+/* One line in the page's own face (the team, 2027-01-02: «no la fuente»), between two stars; two lines on a phone if it needs them. */
 .imp-strip-title {
-  font-family: var(--imp-display), Georgia, serif;
-  font-weight: 900;
-  font-size: 0.86em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.04em;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 .imp-strip-title svg {
