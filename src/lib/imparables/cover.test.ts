@@ -29,7 +29,7 @@ describe("the counter", () => {
 
 describe("under the cover's button", () => {
   it("before the counter, one line: the places at this price, and nothing about the next price", () => {
-    expect(coverDeal(sales(0), TZ)).toEqual({ kind: "first", places: `Solo ${nb("200 cupos")}`, offer: "a este precio" });
+    expect(coverDeal(sales(0), TZ)).toEqual({ kind: "first", places: "Tarifa especial", offer: "de preventa" });
   });
 
   it("the counter: what's left of the first 200, then the stage, its date and the next price", () => {

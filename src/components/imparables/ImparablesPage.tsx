@@ -120,6 +120,9 @@ function secondsUntil(to: Date, now: Date): number {
   return Math.max(0, Math.floor((to.getTime() - now.getTime()) / 1000));
 }
 
+/** «Este congreso es para ti si…» is left out for now (the team, 2026-12-30: simplify the page): set to true to bring it back. */
+const SHOW_ES_PARA_MI = false;
+
 export default function ImparablesPage({
   event,
   blocks,
@@ -309,7 +312,7 @@ export default function ImparablesPage({
       : progress
         ? `${progress.left === 1 ? "Queda 1 cupo" : `Quedan ${progress.left} cupos`} a este precio`
         : current.cap !== null
-          ? `Solo ${current.cap} cupos a este precio`
+          ? "Tarifa especial de preventa"
           : current.closesAt && next
             ? `Hasta el ${untilDay(current.closesAt, timezone)}`
             : null;
@@ -512,6 +515,7 @@ export default function ImparablesPage({
 
       {/* «Este congreso es para ti si…» (the team, 2026-11-03): between the cover and «¿Qué tienen en común…?», who
           it's for — the gold card — and the closing line under it, word for word (lib/imparables/esParaMi.ts). */}
+      {SHOW_ES_PARA_MI && (
       <section className="imp-sec imp-forwho" aria-labelledby="imp-forwho-t">
         <div className="imp-sec-in">
           <h2 className="imp-h2" id="imp-forwho-t">
@@ -527,6 +531,7 @@ export default function ImparablesPage({
           <p className="imp-forwho-close">{ES_PARA_MI.closing}</p>
         </div>
       </section>
+      )}
 
       {intro && (
         // Right under the cover, in its colors (2026-10-29): what all the speakers have in common.
@@ -610,7 +615,7 @@ export default function ImparablesPage({
                     ? special.label
                     : !sellsLevels && !progress && current.cap !== null
                       ? // Until the counter shows, what the cover says (the team, 2026-10-31).
-                        `Solo ${current.cap}\u00a0cupos a este precio`
+                        "Tarifa especial de preventa"
                       : current.name}
                   {/* «Etapa Creyente · 200 cupos» on a version that sells the levels, until its counter shows. */}
                   {sellsLevels && !progress && current.cap !== null && ` · ${current.cap} cupos`}

@@ -10,7 +10,7 @@ import type {
 } from "@/lib/landingBlocks/types";
 import { youtubeVideo } from "@/lib/landingBlocks/types";
 import { agendaInstant, type EventWhen } from "@/lib/imparables/schedule";
-import { dayMonth, pesos, saving, stageLine, stagesSummary, type SalesState } from "@/lib/imparables/stages";
+import { dayMonth, pesos, saving, stageLine, stagesSummary, untilDay, type SalesState } from "@/lib/imparables/stages";
 import { isPanelCard, listNames, namesIn, panelGuestsOf } from "@/lib/imparables/blocks";
 import { INCLUYE, isTicketIncludesTitle } from "@/lib/imparables/incluye";
 import { ImpIcon, Silhouette, iconForPoint, initials, type ImpIconName } from "./ImpArt";
@@ -262,6 +262,15 @@ function renderBlock(block: LandingBlock, key: number, context: ImparablesContex
 
     case "faq": {
       const items = block.items.filter((item) => item.question.trim() || item.answer.trim());
+      // «¿Hasta cuándo es la tarifa especial de preventa?» (the team, 2026-12-30): today's stage says until when it holds and what
+      // the price is after — from its own date and the next stage's price —, unless a question already talks about it.
+      const { current, next } = context.sales;
+      if (context.sales.mode === "sale" && current?.closesAt && next && !items.some((item) => /preventa/i.test(`${item.question} ${item.answer}`))) {
+        items.push({
+          question: "¿Hasta cuándo es la tarifa especial de preventa?",
+          answer: `La tarifa especial de preventa (${pesos(current.price)}) va hasta el ${untilDay(current.closesAt, context.timezone)}. Después de esa fecha el precio es ${pesos(next.price)}.`,
+        });
+      }
       return items.length > 0 ? (
         <div key={key} className="imp-faq">
           {block.title && <h3 className="imp-h3">{block.title}</h3>}

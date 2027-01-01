@@ -25,7 +25,7 @@ export default function ImpBoleta({
   stub: string;
   price: number;
   struck: number | null;
-  /** "Solo 200 cupos a este precio", the places left, or a version's special price. */
+  /** "Tarifa especial de preventa", the places left, or a version's special price. */
   line: string | null;
   /** "El precio sube a … en …", in the stage's last weeks. */
   rise?: React.ReactNode;

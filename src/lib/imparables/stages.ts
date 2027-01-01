@@ -264,7 +264,7 @@ export function showsCounter(sales: Pick<SalesState, "current">): boolean {
 }
 
 export type CoverDeal =
-  /** Before the counter, one line (the team, 2026-10-31): «Solo 200 cupos» «a este precio» — no next price: the
+  /** Before the counter, one line (the team, 2026-10-31; its words 2026-12-30): «Tarifa especial» «de preventa» — no next price: the
    * team struck it the same day. The stage's name stays on the fixed bar. */
   | { kind: "first"; places: string; offer: string }
   /** The counter over its bar: «Quedan 127 de las primeras 200 a $90.000», then «Etapa Creyente · hasta el 18 de abril ·
@@ -289,7 +289,8 @@ export function coverDeal(sales: Pick<SalesState, "current" | "next" | "remainin
     const terms = [stage.name, until].filter(Boolean).join(" · ") + then;
     return { kind: "counter", title, terms: terms || null };
   }
-  return { kind: "first", places: `Solo ${together(`${stage.cap} cupos`)}`, offer: "a este precio" };
+  // «Tarifa especial de preventa» (the team, 2026-12-30): the fare is sold by its date, not by its places.
+  return { kind: "first", places: "Tarifa especial", offer: "de preventa" };
 }
 
 /** The three weeks before today's stage closes on its date with another after it: «El precio sube a $120.000 en…»,
