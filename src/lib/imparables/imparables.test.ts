@@ -597,10 +597,10 @@ describe("the sponsors' logos on the cover (2026-11-01)", () => {
 
   it("come from the gallery under «Con el apoyo de», even while that section is hidden", () => {
     const blocks = [heading("Agenda", ""), heading("Con el apoyo de", "Nuestros patrocinadores", true), gallery(["/a.png", " ", "/b.png"], true)];
-    expect(sponsorLogosOf(blocks).map((s) => s.url)).toEqual(["/a.png", "/b.png"]);
+    expect(sponsorLogosOf(blocks, true).map((s) => s.url)).toEqual(["/a.png", "/b.png"]);
   });
 
   it("none without that section", () => {
-    expect(sponsorLogosOf([heading("Galería", "Fotos"), gallery(["/x.png"])])).toEqual([]);
+    expect(sponsorLogosOf([heading("Galería", "Fotos"), gallery(["/x.png"])], true)).toEqual([]);
   });
 });

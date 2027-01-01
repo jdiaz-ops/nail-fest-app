@@ -1,4 +1,5 @@
 import type { CardLandingBlock, GalleryItem, HeadingLandingBlock, ImageLandingBlock, LandingBlock, PeopleLandingBlock, TextLandingBlock } from "@/lib/landingBlocks/types";
+import { SHOW_BRANDS } from "./brands";
 
 // How Manicuristas Imparables' page reads an event's blocks
 // (components/imparables/ImparablesBlocks.tsx): an image before the first
@@ -79,7 +80,8 @@ export function castLine(blocks: LandingBlock[]): { names: string; also: string 
 
 /** The sponsors' logos (the team, 2026-11-01): the gallery under the heading «Con el apoyo de» / «Nuestros
  * patrocinadores», read even while that section is hidden — the cover shows them under «Organiza». */
-export function sponsorLogosOf(blocks: LandingBlock[]): GalleryItem[] {
+export function sponsorLogosOf(blocks: LandingBlock[], show: boolean = SHOW_BRANDS): GalleryItem[] {
+  if (!show) return [];
   for (let i = 0; i < blocks.length - 1; i++) {
     const block = blocks[i]!;
     const next = blocks[i + 1]!;

@@ -61,7 +61,8 @@ describe("diplomaDataOf", () => {
       speakers: ["Jimena Montalban", "Paula Chacón", "Oskar Garzón"],
       code: "3F9K2L1Q",
       stamp: "27 · 06 · 2027",
-      sponsors: [1, 2, 3, 4].map((n) => ({ name: `Marca ${n}`, url: `/imparables/marcas/marca-${n}.png` })),
+      // The brands are hidden for now (lib/imparables/brands.ts): the diploma carries none.
+      sponsors: [],
     });
   });
 });
