@@ -17,7 +17,7 @@ import ImpTitle from "./ImpTitle";
 import ImpWaitlistForm from "./ImpWaitlistForm";
 import { GuaranteeLine, Shield } from "./ImpTiers";
 import { TRANSFORMATION } from "@/lib/imparables/transformacion";
-import { ES_PARA_MI, FRANJA, boldParts } from "@/lib/imparables/esParaMi";
+import { ES_PARA_MI, FRANJA_LINEA, FRANJA_TITULO, boldParts } from "@/lib/imparables/esParaMi";
 import { stubDate } from "@/lib/imparables/boleta";
 import ImpBoleta from "./ImpBoleta";
 import type { ExtraSection } from "./ImparablesBlocks";
@@ -418,7 +418,15 @@ export default function ImparablesPage({
 
       {/* Who it's for, before anything else: the gold strip (the team's boceto, 2026-11-03: lib/imparables/esParaMi.ts). */}
       <p className="imp-strip">
-        {boldParts(FRANJA).map((part, i) => (part.bold ? <b key={i}>{part.text}</b> : <span key={i}>{part.text}</span>))}
+        <b className="imp-strip-title">
+          <Star />
+          {FRANJA_TITULO}
+          <Star />
+        </b>
+        <span className="imp-strip-sep" aria-hidden="true">
+          |
+        </span>
+        {boldParts(FRANJA_LINEA).map((part, i) => (part.bold ? <b key={i}>{part.text}</b> : <span key={i}>{part.text}</span>))}
       </p>
 
       {special && (
@@ -666,6 +674,14 @@ export default function ImparablesPage({
 }
 
 /** The stopwatch beside a countdown in the sticky bar. */
+function Star() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.4 5.8 20.9l1.6-7L2 9.2l7.1-.6z" />
+    </svg>
+  );
+}
+
 function Clock() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
