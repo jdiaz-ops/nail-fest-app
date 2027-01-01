@@ -11,6 +11,7 @@ import { getValidFbc, track } from "@/components/tracking";
 import { openWompiWidget } from "@/components/wompiWidget";
 import PayPalButtons from "@/components/PayPalButtons";
 import { forgetCheckoutMemory, readCheckoutMemory, writeCheckoutMemory, type CheckoutPrefill } from "@/lib/imparables/checkoutMemory";
+import { BOLETA } from "@/lib/imparables/boleta";
 import { Tiara } from "./ImpArt";
 
 // Manicuristas Imparables' one-page checkout (2026-10-29), after
@@ -657,6 +658,25 @@ export default function ImpCheckout({ eventSlug, backHref, name, dates, format, 
           {format}
         </p>
       </div>
+      {!(levels && choices.length > 0) && (
+        // What the ticket brings, the same lines as the page's «Boleta Imparable» (the team, 2027-01-02). Not where she
+        // picks among levels: those say what each one brings.
+        <div className="imp-co-inc">
+          <p className="imp-co-inc-h">Tu boleta incluye</p>
+          <ul>
+            {BOLETA.lines.map((text) => (
+              <li key={text}>
+                <span className="imp-bt-ok" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 12.5l4 4L18 8.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {ticket.max > 1 && (
         <div className="imp-co-line">
           <b>Cupos</b>
