@@ -62,13 +62,13 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     photoUrl: PHOTO("pau"),
   },
   {
-    name: "Oskar Garzón",
-    handle: "@oskarivanquebelleza",
-    tag: "Del humor de la mesa de trabajo creó un personaje que siguen cientos de miles en todo Latam. Se convirtió en la voz del gremio con un solo mensaje: con esta profesión cualquiera puede sobresalir.",
-    // His talk as the team approved it (2026-10-29).
-    talk: "Atrévete y piensa en grande",
-    subtitle: "Redes, actitud y orgullo por tu oficio: lo que necesitas para dejar de pensar en pequeño.",
-    photoUrl: PHOTO("oskar"),
+    name: "Alejandro Salinas",
+    handle: "@salinas.beautybusiness",
+    tag: "Asesor de negocios de belleza con la certificación IA for Business de IE University Madrid. Más de 300 cursos presenciales en 11 países y más de 500 capacitaciones en línea. Te enseña a usar la inteligencia artificial en tu negocio de uñas.",
+    // His talk as the team approved it (2027-01-02): IA, in the slot Oskar had.
+    talk: "IA para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
+    subtitle: "Herramientas y prompts listos para usar desde mañana.",
+    photoUrl: PHOTO("salinas"),
   },
   {
     name: "Juan Tenorio",
@@ -79,12 +79,13 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     photoUrl: PHOTO("juan"),
   },
   {
-    name: "Karen Pinzón",
-    handle: "@karenw.trainer",
-    tag: "Su lema es: «La vida es una historia, escribe la tuya». Karen escribió la suya: de la mesa pasó a maestra, y hoy más de 150 mil la siguen para aprender de ella.",
-    talk: "Tu esencia es tu marca: deja de copiar y crea tu sello",
-    subtitle: "Descubre lo que te hace única y conviértelo en una marca que tus clientas reconozcan y busquen.",
-    photoUrl: PHOTO("karen"),
+    name: "The Luna Nails",
+    handle: "@thelunanails_",
+    tag: "Creadora de contenido de uñas con un mensaje claro: conviértete en la influencer de tu propio negocio. Habla de él, muéstralo, recomiéndalo y siéntete orgullosa de lo que haces.",
+    // Her talk as the team approved it (2027-01-02), in the slot Karen had. No photo yet: her card shows her initials.
+    talk: "Sin pena: conviértete en la influencer de tu propio negocio",
+    subtitle: "Habla de tu negocio, muéstralo y recomiéndalo: cómo pasar de la pena a la visibilidad.",
+    photoUrl: "",
   },
   {
     name: "Fabi Pinillo Martínez",
@@ -95,12 +96,13 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     photoUrl: PHOTO("fabi"),
   },
   {
-    name: "Alejandro Salinas",
-    handle: "@salinas.beautybusiness",
-    tag: "«El Señor Finanzas». 9 años dentro de la cadena de uñas más grande de México, 6 certificaciones oficiales de belleza desarrolladas con el gobierno y más de 2.000 negocios capacitados en 8 países. Si no sabes cuánto ganas, él te enseña a saberlo.",
-    talk: "Ordena tu plata: precios, costos y cuánto te queda de verdad",
-    subtitle: "Sal sabiendo cuánto cobrar, cuánto gastas y cuánto te queda, con herramientas sencillas que puedes usar desde mañana.",
-    photoUrl: PHOTO("salinas"),
+    name: "Diana",
+    handle: "@finanzas_cond",
+    tag: "Creadora de contenido de finanzas para manicuristas, con más de 32 mil seguidoras. Enseña a calcular precios y a organizar el dinero del negocio con plantillas y una calculadora de precios.",
+    // Her talk as the team approved it (2027-01-02), in the slot Alejandro had. No photo yet: her card shows her initial.
+    talk: "Glow up financiero para manicuristas: organiza tu dinero desde hoy",
+    subtitle: "Cuánto cobrar, cuánto gastas y cuánto te queda: un método sencillo para ordenar tu dinero desde hoy.",
+    photoUrl: "",
   },
 ];
 
@@ -229,12 +231,12 @@ export const IMPARABLES_BLOCKS: LandingBlock[] = [
       session("12:40 p. m.", { topic: "1 hora de almuerzo", text: "De 12:40 a 1:45 p. m." }),
       day("Tarde", "", "1:45 p. m. a 7:00 p. m.", ""),
       // No tag on the talks (the team, 2026-10-29).
-      speaker("1:45 p. m.", "Alejandro Salinas"),
-      speaker("2:50 p. m.", "Karen Pinzón"),
+      speaker("1:45 p. m.", "Diana"),
+      speaker("2:50 p. m.", "The Luna Nails"),
       pause("3:50 p. m."),
       speaker("4:05 p. m.", "Fabi Pinillo Martínez"),
       speaker("5:10 p. m.", "Juan Tenorio"),
-      speaker("6:15 p. m.", "Oskar Garzón"),
+      speaker("6:15 p. m.", "Alejandro Salinas"),
       withHost("6:45 p. m.", "Cierre y sorteo", "Con Heidy Aristizábal"),
     ],
   },
@@ -252,7 +254,7 @@ export const IMPARABLES_BLOCKS: LandingBlock[] = [
         text: "Contenido que atrae, una marca con tu sello y clientas que vuelven y te recomiendan.",
         noteLabel: "Sales sabiendo",
         note: "qué publicar primero.",
-        who: "Karen Pinzón, Fabi Pinillo Martínez y Juan Tenorio",
+        who: "The Luna Nails, Fabi Pinillo Martínez y Juan Tenorio",
         icon: "none",
       },
       {
@@ -261,7 +263,7 @@ export const IMPARABLES_BLOCKS: LandingBlock[] = [
         text: "Cuánto cobrar, cuánto ahorrar y cómo hablar de plata con tus clientas.",
         noteLabel: "Sales sabiendo",
         note: "cuánto debe dejarte cada servicio.",
-        who: "Paula Chacón y Alejandro Salinas",
+        who: "Paula Chacón y Diana",
         icon: "none",
       },
       {

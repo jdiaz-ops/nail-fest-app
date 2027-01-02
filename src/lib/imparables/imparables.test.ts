@@ -296,7 +296,7 @@ describe("how the page reads the blocks", () => {
 
   it("names who is under the group photo", () => {
     expect(castLine(IMPARABLES_BLOCKS)).toEqual({
-      names: "Cristina Sierra, Jimena Montalban, Paula Chacón, Oskar Garzón, Juan Tenorio, Karen Pinzón, Fabi Pinillo Martínez y Alejandro Salinas",
+      names: "Cristina Sierra, Jimena Montalban, Paula Chacón, Alejandro Salinas, Juan Tenorio, The Luna Nails, Fabi Pinillo Martínez y Diana",
       also: "con Heidy Aristizábal y el panel «El día que decidí cambiar»",
     });
   });
@@ -386,13 +386,14 @@ describe("the template", () => {
       "Cristina Sierra",
       "Jimena Montalban",
       "Paula Chacón",
-      "Oskar Garzón",
-      "Juan Tenorio",
-      "Karen Pinzón",
-      "Fabi Pinillo Martínez",
       "Alejandro Salinas",
+      "Juan Tenorio",
+      "The Luna Nails",
+      "Fabi Pinillo Martínez",
+      "Diana",
     ]);
-    expect(speakers.every((s) => s.photoUrl)).toBe(true);
+    // The two new ones (2027-01-02) show their initials until their photos arrive.
+    expect(speakers.filter((s) => !s.photoUrl).map((s) => s.name)).toEqual(["The Luna Nails", "Diana"]);
     expect(panels).toBe(1);
     const photos = JSON.stringify(IMPARABLES_BLOCKS).match(/\/imparables\/[a-z]+\.jpg/g) ?? [];
     expect(photos.length).toBeGreaterThan(8);
@@ -494,19 +495,19 @@ describe("the template", () => {
   it("makes the afternoon its five talks from 1:45, with no tag on them (2026-10-29), and the closing last", () => {
     const { afternoon } = agendaOf(IMPARABLES_BLOCKS);
     expect(afternoon.map((r) => [r.chip, r.instructor || r.topic])).toEqual([
-      ["1:45 p. m.", "Alejandro Salinas"],
-      ["2:50 p. m.", "Karen Pinzón"],
+      ["1:45 p. m.", "Diana"],
+      ["2:50 p. m.", "The Luna Nails"],
       ["3:50 p. m.", "Pausa activa"],
       ["4:05 p. m.", "Fabi Pinillo Martínez"],
       ["5:10 p. m.", "Juan Tenorio"],
-      ["6:15 p. m.", "Oskar Garzón"],
+      ["6:15 p. m.", "Alejandro Salinas"],
       ["6:45 p. m.", "Cierre y sorteo"],
     ]);
     expect(afternoon.filter((r) => r.label)).toEqual([]);
-    // Oskar's talk as the team approved it (2026-10-29).
-    expect(afternoon.find((r) => r.instructor === "Oskar Garzón")).toMatchObject({
-      topic: "Atrévete y piensa en grande",
-      text: "Redes, actitud y orgullo por tu oficio: lo que necesitas para dejar de pensar en pequeño.",
+    // Alejandro's talk as the team approved it (2027-01-02): IA, in the slot Oskar had.
+    expect(afternoon.find((r) => r.instructor === "Alejandro Salinas")).toMatchObject({
+      topic: "IA para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
+      text: "Herramientas y prompts listos para usar desde mañana.",
     });
   });
 
@@ -535,9 +536,10 @@ describe("the template", () => {
     expect(shown).not.toMatch(/\bspeakers?\b|nail artist/i);
   });
 
-  it("says nothing on the page about artificial intelligence or the next edition, nor the days' old titles", () => {
+  it("says nothing on the page about the next edition, nor the days' old titles (artificial intelligence only in Alejandro's talk, since 2027-01-02)", () => {
     const shown = JSON.stringify(IMPARABLES_BLOCKS.filter((b) => !b.hidden));
-    expect(shown).not.toMatch(/inteligencia artificial|\bIA\b/i);
+    const sinCharla = shown.replace(/IA para tu negocio de uñas[^"]*|la certificación IA for Business[^"]*|inteligencia artificial en tu negocio de uñas/g, "");
+    expect(sinCharla).not.toMatch(/inteligencia artificial|\bIA\b/i);
     expect(shown).not.toMatch(/próxima edición/i);
     for (const old of ["De la mesa a empresaria", "Sobresalir y pasar a la acción", "Hazte ver y pasa a la acción", "Así lo lograron", "Repaso", "Cierre del día"]) expect(shown).not.toContain(old);
   });
