@@ -296,7 +296,7 @@ describe("how the page reads the blocks", () => {
 
   it("names who is under the group photo", () => {
     expect(castLine(IMPARABLES_BLOCKS)).toEqual({
-      names: "Cristina Sierra, Jimena Montalban, Paula Chacón, Alejandro Salinas, Juan Tenorio, The Luna Nails, Fabi Pinillo Martínez y Diana",
+      names: "Cristina Sierra, Jimena Montalban, Paula Chacón, Alejandro Salinas, Juan Tenorio, Naomi Hernandez, Fabi Pinillo Martínez y Diana",
       also: "con Heidy Aristizábal y el panel «El día que decidí cambiar»",
     });
   });
@@ -388,12 +388,12 @@ describe("the template", () => {
       "Paula Chacón",
       "Alejandro Salinas",
       "Juan Tenorio",
-      "The Luna Nails",
+      "Naomi Hernandez",
       "Fabi Pinillo Martínez",
       "Diana",
     ]);
     // The two new ones (2027-01-02) show their initials until their photos arrive.
-    expect(speakers.filter((s) => !s.photoUrl).map((s) => s.name)).toEqual(["The Luna Nails", "Diana"]);
+    expect(speakers.filter((s) => !s.photoUrl).map((s) => s.name)).toEqual(["Naomi Hernandez", "Diana"]);
     expect(panels).toBe(1);
     const photos = JSON.stringify(IMPARABLES_BLOCKS).match(/\/imparables\/[a-z]+\.jpg/g) ?? [];
     expect(photos.length).toBeGreaterThan(8);
@@ -496,7 +496,7 @@ describe("the template", () => {
     const { afternoon } = agendaOf(IMPARABLES_BLOCKS);
     expect(afternoon.map((r) => [r.chip, r.instructor || r.topic])).toEqual([
       ["1:45 p. m.", "Diana"],
-      ["2:50 p. m.", "The Luna Nails"],
+      ["2:50 p. m.", "Naomi Hernandez"],
       ["3:50 p. m.", "Pausa activa"],
       ["4:05 p. m.", "Fabi Pinillo Martínez"],
       ["5:10 p. m.", "Juan Tenorio"],

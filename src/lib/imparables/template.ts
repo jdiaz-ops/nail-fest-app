@@ -79,10 +79,11 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     photoUrl: PHOTO("juan"),
   },
   {
-    name: "The Luna Nails",
-    handle: "@thelunanails_",
-    tag: "Creadora de contenido de uñas con un mensaje claro: conviértete en la influencer de tu propio negocio. Habla de él, muéstralo, recomiéndalo y siéntete orgullosa de lo que haces.",
-    // Her talk as the team approved it (2027-01-02), in the slot Karen had. No photo yet: her card shows her initials.
+    name: "Naomi Hernandez",
+    handle: "@naomihdezk",
+    tag: "Manicurista, educadora y empresaria digital. Enseña a crecer tu negocio de uñas con marketing y a crear nuevas fuentes de ingreso, y la siguen más de 12 mil manicuristas.",
+    // Her talk as the team approved it (2027-01-02, first for The Luna Nails; Naomi took her place and kept the idea), in the
+    // slot Karen had. No photo yet: her card shows her initials.
     talk: "Sin pena: conviértete en la influencer de tu propio negocio",
     subtitle: "Habla de tu negocio, muéstralo y recomiéndalo: cómo pasar de la pena a la visibilidad.",
     photoUrl: "",
@@ -232,7 +233,7 @@ export const IMPARABLES_BLOCKS: LandingBlock[] = [
       day("Tarde", "", "1:45 p. m. a 7:00 p. m.", ""),
       // No tag on the talks (the team, 2026-10-29).
       speaker("1:45 p. m.", "Diana"),
-      speaker("2:50 p. m.", "The Luna Nails"),
+      speaker("2:50 p. m.", "Naomi Hernandez"),
       pause("3:50 p. m."),
       speaker("4:05 p. m.", "Fabi Pinillo Martínez"),
       speaker("5:10 p. m.", "Juan Tenorio"),
@@ -254,7 +255,7 @@ export const IMPARABLES_BLOCKS: LandingBlock[] = [
         text: "Contenido que atrae, una marca con tu sello y clientas que vuelven y te recomiendan.",
         noteLabel: "Sales sabiendo",
         note: "qué publicar primero.",
-        who: "The Luna Nails, Fabi Pinillo Martínez y Juan Tenorio",
+        who: "Naomi Hernandez, Fabi Pinillo Martínez y Juan Tenorio",
         icon: "none",
       },
       {
