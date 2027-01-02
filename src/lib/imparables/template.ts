@@ -66,7 +66,7 @@ export const IMPARABLES_SPEAKERS: ImparablesSpeaker[] = [
     handle: "@salinas.beautybusiness",
     tag: "Asesor de negocios de belleza con la certificación IA for Business de IE University Madrid. Más de 300 cursos presenciales en 11 países y más de 500 capacitaciones en línea. Te enseña a usar la inteligencia artificial en tu negocio de uñas.",
     // His talk as the team approved it (2027-01-02): IA, in the slot Oskar had.
-    talk: "IA para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
+    talk: "Inteligencia artificial para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
     subtitle: "Herramientas y prompts listos para usar desde mañana.",
     photoUrl: PHOTO("salinas"),
   },

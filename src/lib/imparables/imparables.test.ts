@@ -506,7 +506,7 @@ describe("the template", () => {
     expect(afternoon.filter((r) => r.label)).toEqual([]);
     // Alejandro's talk as the team approved it (2027-01-02): IA, in the slot Oskar had.
     expect(afternoon.find((r) => r.instructor === "Alejandro Salinas")).toMatchObject({
-      topic: "IA para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
+      topic: "Inteligencia artificial para tu negocio de uñas: responde, vende y organízate en la mitad del tiempo",
       text: "Herramientas y prompts listos para usar desde mañana.",
     });
   });
@@ -538,7 +538,7 @@ describe("the template", () => {
 
   it("says nothing on the page about the next edition, nor the days' old titles (artificial intelligence only in Alejandro's talk, since 2027-01-02)", () => {
     const shown = JSON.stringify(IMPARABLES_BLOCKS.filter((b) => !b.hidden));
-    const sinCharla = shown.replace(/IA para tu negocio de uñas[^"]*|la certificación IA for Business[^"]*|inteligencia artificial en tu negocio de uñas/g, "");
+    const sinCharla = shown.replace(/Inteligencia artificial para tu negocio de uñas[^"]*|la certificación IA for Business[^"]*|inteligencia artificial en tu negocio de uñas/g, "");
     expect(sinCharla).not.toMatch(/inteligencia artificial|\bIA\b/i);
     expect(shown).not.toMatch(/próxima edición/i);
     for (const old of ["De la mesa a empresaria", "Sobresalir y pasar a la acción", "Hazte ver y pasa a la acción", "Así lo lograron", "Repaso", "Cierre del día"]) expect(shown).not.toContain(old);
